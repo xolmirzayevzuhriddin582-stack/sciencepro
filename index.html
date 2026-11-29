@@ -528,6 +528,27 @@
   .ggrp b{flex:1;font-family:var(--display);font-size:16px}
   .ggrp em{font-style:normal;color:var(--hint);font-size:13px}
   .ggrpi{display:grid;gap:8px;padding-left:14px;border-left:3px solid var(--line);margin-left:8px}
+  .lwrap{display:grid;grid-template-columns:1.6fr 1fr;gap:10px;margin-top:12px}
+  .lmain,.lside{position:relative;border-radius:20px;overflow:hidden;background:#05070f;box-shadow:var(--shadow)}
+  .lmain canvas{display:block;width:100%;height:clamp(300px,52vh,560px);touch-action:none;cursor:grab}
+  .lside canvas{display:block;width:100%;height:clamp(300px,52vh,560px)}
+  .lhint{position:absolute;left:10px;bottom:8px;font-size:12px;color:rgba(255,255,255,.7);background:rgba(0,0,0,.35);border-radius:999px;padding:3px 10px;pointer-events:none}
+  .lcap{position:absolute;left:0;right:0;top:8px;text-align:center;font-size:12px;color:rgba(255,255,255,.7);pointer-events:none}
+  @media (max-width:760px){.lwrap{grid-template-columns:1fr}.lmain canvas{height:340px}.lside canvas{height:230px}}
+  .lctl{display:grid;gap:10px}
+  .lrow{display:grid;grid-template-columns:96px 1fr 92px;align-items:center;gap:10px;font-weight:600;font-size:14px}
+  .lrow input{width:100%;accent-color:#4F46E5;height:28px}
+  .lrow b{text-align:right;font-variant-numeric:tabular-nums}
+  .lbtns{display:flex;gap:8px;flex-wrap:wrap}
+  .lbtn{border:0;border-radius:12px;padding:10px 14px;font:inherit;font-weight:700;background:#4F46E5;color:#fff;cursor:pointer}
+  .lbtn.ghost{background:var(--soft);color:var(--text)}
+  .linfo .lev{font:700 18px/1.3 var(--display);color:#4F46E5}
+  [data-theme="dark"] .linfo .lev{color:#A5B4FC}
+  .linfo .lev.hot{color:#E08A1E}
+  .lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:10px}
+  .lgrid div{background:var(--soft);border-radius:12px;padding:8px 10px}
+  .lgrid small{display:block;color:var(--hint);font-size:11.5px;line-height:1.3}
+  .lgrid b{font-size:15px}
   #fx{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
   @media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
   .opt.rv{cursor:default;position:relative;flex-wrap:wrap}
@@ -915,7 +936,7 @@ function render() {
   const inExam = route.v === "exam" || route.v === "game" || route.v === "dnk";
   $nav.style.display = inExam ? "none" : "";
   [...$nav.children].forEach(b => b.classList.toggle("on", b.dataset.go === route.v ||
-    (b.dataset.go === "home" && ["section", "chapter", "intro", "kurslar", "natijalar", "testlar", "biz", "aloqa", "premium"].includes(route.v))));
+    (b.dataset.go === "home" && ["section", "chapter", "intro", "kurslar", "natijalar", "testlar", "biz", "aloqa", "premium", "lab"].includes(route.v))));
   if (tg && tg.BackButton) (["home", "rating", "me"].includes(route.v) ? tg.BackButton.hide() : tg.BackButton.show());
   if (tg) { try { inExam ? tg.enableClosingConfirmation() : tg.disableClosingConfirmation(); } catch (e) {} }
   // Testning mavzuli foni (masalan, Quyosh sistemasi) — faqat shu test ochiq paytda
@@ -923,7 +944,7 @@ function render() {
   document.documentElement.classList.toggle("th-space", !!(ct && ct.theme === "space"));
   if (route.v !== "natijalar") { const rb = document.getElementById("rbg"); if (rb) rb.remove(); clearInterval(window._rsl); }
   FX.set(route.v === "game" || route.v === "dnk" || (route.v === "natijalar" && (DATA.results_bg || []).length) || (route.v === "exam" && !(ct && ct.theme === "space")) ? "off" : ct && ct.theme === "space" ? "space" : "soft");
-  ({premium: viewPremium, testlar: viewTests, biz: viewAbout, aloqa: viewContact, kurslar: viewCourses, natijalar: viewResults, dnk: viewDnk, game: viewGame, home: viewHome, section: viewSection, chapter: viewChapter, intro: viewIntro, exam: viewExam, review: viewReview, rating: viewRating, me: viewMe})[route.v]();
+  ({lab: viewLab, premium: viewPremium, testlar: viewTests, biz: viewAbout, aloqa: viewContact, kurslar: viewCourses, natijalar: viewResults, dnk: viewDnk, game: viewGame, home: viewHome, section: viewSection, chapter: viewChapter, intro: viewIntro, exam: viewExam, review: viewReview, rating: viewRating, me: viewMe})[route.v]();
 }
 
 
@@ -1088,6 +1109,7 @@ function viewHome() {
     <div class="stiles">
       ${stile("mock", "🧪", "var(--c-mock)", "Mock Exam", mockOpen ? `${mockOpen} ta imtihon ochiq` : "Imtihon formatida sinov")}
       ${stile("testlar", "📝", "var(--c-sinf5)", "Testlar", `${totalTests} ta ochiq test`)}
+      ${stile("lab", "🔭", "#4F46E5", "Kosmik laboratoriya", "Yer, Oy, tutilishlar — o'zing harakatlantir")}
       ${stile("kurslar", "🎓", "#2D7FC1", "Kurslar", (DATA.courses || []).length ? `${DATA.courses.length} ta kurs · yozilish` : "Tayyorlov kurslari")}
       ${stile("natijalar", "🏆", "#E08A1E", "Natijalar", res.length ? `${res.length} ta o'quvchi qabul qilindi` : "O'quvchilar yutuqlari")}
       ${stile("biz", "🏫", "var(--c-dnk)", "Maktabimiz", "Biz haqimizda")}
@@ -1126,7 +1148,7 @@ function goPage(k) {
   if (k === "game") return go("game");
   go(k);
 }
-const MENU = [["home", "🏠", "Bosh sahifa"], ["mock", "🧪", "Mock Exam"], ["testlar", "📝", "Testlar"], ["kurslar", "🎓", "Kurslar"], ["natijalar", "🏆", "Natijalar"],
+const MENU = [["home", "🏠", "Bosh sahifa"], ["mock", "🧪", "Mock Exam"], ["testlar", "📝", "Testlar"], ["lab", "🔭", "Kosmik laboratoriya"], ["kurslar", "🎓", "Kurslar"], ["natijalar", "🏆", "Natijalar"],
   ["rating", "🏅", "Reyting"], ["premium", "💎", "Premium"], ["biz", "🏫", "Maktabimiz"], ["aloqa", "💬", "Bog'lanish"], ["me", "👤", "Profil"]];
 function openMenu() {
   haptic("sel");
@@ -1163,6 +1185,356 @@ function heroMolecules() {
   };
   requestAnimationFrame(step);
 }
+
+// ---------------- 🔭 Kosmik laboratoriya: Yer harakati, Oy fazalari, tutilishlar ----------------
+const OYLAR = ["yanvar", "fevral", "mart", "aprel", "may", "iyun", "iyul", "avgust", "sentabr", "oktabr", "noyabr", "dekabr"];
+const MDAYS = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+const doy = dt => { let d = dt.getDate(); for (let i = 0; i < dt.getMonth(); i++) d += MDAYS[i]; return d; };
+const LAB = {tab: "yer", d: doy(new Date()), h: 12, a: 3, m: 0.6, node: 0.3, play: false, raf: 0, last: 0, drag: false};
+const TILT = 23.44, LAT = 41.3, SYN = 29.53;
+const rad = x => x * Math.PI / 180, deg = x => x * 180 / Math.PI;
+function dateTxt(d) { d = ((Math.round(d) - 1) % 365 + 365) % 365 + 1; let m = 0; while (d > MDAYS[m]) { d -= MDAYS[m]; m++; } return `${d}-${OYLAR[m]}`; }
+const decl = d => TILT * Math.sin(2 * Math.PI * (d - 80) / 365.25);
+function season(d) {
+  const k = ((Math.round(d) - 1) % 365 + 365) % 365 + 1;
+  return k >= 80 && k < 172 ? ["Bahor", "Kuz"] : k >= 172 && k < 266 ? ["Yoz", "Qish"] : k >= 266 && k < 355 ? ["Kuz", "Bahor"] : ["Qish", "Yoz"];
+}
+const hm2 = h => `${Math.floor(h)}:${String(Math.round((h % 1) * 60) % 60).padStart(2, "0")}`;
+const PHASES = ["Yangi oy", "O'sib boruvchi o'roq (hilol)", "Birinchi chorak", "O'sib boruvchi qavariq oy", "To'lin oy",
+  "Kamayib boruvchi qavariq oy", "Oxirgi chorak", "Kamayib boruvchi o'roq"];
+
+function viewLab() {
+  cancelAnimationFrame(LAB.raf);
+  const tabs = [["yer", "🌍 Yer harakati"], ["oy", "🌗 Oy fazalari"], ["tut", "🌑 Tutilishlar"]];
+  const ctl = {
+    yer: `<label class="lrow"><span>📅 Kun</span><input type="range" id="ls1" min="1" max="365" step="1" value="${LAB.d}"><b id="lv1"></b></label>
+          <label class="lrow"><span>🕐 Soat</span><input type="range" id="ls2" min="0" max="24" step="0.25" value="${LAB.h}"><b id="lv2"></b></label>`,
+    oy: `<label class="lrow"><span>🌙 Oy yoshi</span><input type="range" id="ls1" min="0" max="${SYN}" step="0.1" value="${LAB.a}"><b id="lv1"></b></label>`,
+    tut: `<label class="lrow"><span>🌙 Oy</span><input type="range" id="ls1" min="0" max="360" step="0.5" value="${(deg(LAB.m) + 360) % 360}"><b id="lv1"></b></label>
+          <label class="lrow"><span>🔄 Tugunlar</span><input type="range" id="ls2" min="0" max="360" step="1" value="${(deg(LAB.node) + 360) % 360}"><b id="lv2"></b></label>`}[LAB.tab];
+  $app.innerHTML = `<div class="titlebar" style="--c:#4F46E5"><div class="badge" style="font-size:22px">🔭</div><h1>Kosmik laboratoriya</h1></div>
+    <div class="secs" id="ltab" style="margin:10px 0 0">${tabs.map(([k, t]) => `<button data-v="${k}" class="${LAB.tab === k ? "on" : ""}">${t}</button>`).join("")}</div>
+    <div class="lwrap"><div class="lmain"><canvas id="lc1"></canvas><div class="lhint">👆 ${LAB.tab === "yer" ? "Yerni orbita bo'ylab suring" : "Oyni orbita bo'ylab suring"}</div></div>
+      <div class="lside"><canvas id="lc2"></canvas><div class="lcap" id="lcap"></div></div></div>
+    <div class="card lctl">${ctl}
+      <div class="lbtns"><button class="lbtn" id="lplay">${LAB.play ? "⏸ To'xtatish" : "▶ Harakatlantirish"}</button>
+        ${LAB.tab === "yer" ? `<button class="lbtn ghost" data-jump="80">21-mart</button><button class="lbtn ghost" data-jump="172">22-iyun</button>
+          <button class="lbtn ghost" data-jump="266">23-sentabr</button><button class="lbtn ghost" data-jump="356">22-dekabr</button>` : ""}
+        ${LAB.tab === "tut" ? `<button class="lbtn ghost" data-ecl="lunar">🌕 Oy tutilishi</button><button class="lbtn ghost" data-ecl="solar">☀️ Quyosh tutilishi</button>` : ""}</div></div>
+    <div class="card linfo" id="linfo"></div>
+    <p class="meta" style="text-align:center;margin:8px 0 0">⚠️ Masofa va o'lchamlar haqiqiy masshtabda emas — tushunarli bo'lishi uchun kattalashtirilgan.</p>`;
+  $app.querySelectorAll("#ltab button").forEach(b => b.onclick = () => { haptic("sel"); LAB.tab = b.dataset.v; LAB.play = false; viewLab(); });
+  const s1 = document.getElementById("ls1"), s2 = document.getElementById("ls2");
+  s1.oninput = () => { LAB.play = false; syncPlay(); if (LAB.tab === "yer") LAB.d = +s1.value; else if (LAB.tab === "oy") LAB.a = +s1.value; else LAB.m = rad(+s1.value); };
+  if (s2) s2.oninput = () => { if (LAB.tab === "yer") LAB.h = +s2.value; else LAB.node = rad(+s2.value); };
+  const pb = document.getElementById("lplay");
+  const syncPlay = () => { pb.textContent = LAB.play ? "⏸ To'xtatish" : "▶ Harakatlantirish"; };
+  pb.onclick = () => { haptic("sel"); LAB.play = !LAB.play; syncPlay(); };
+  $app.querySelectorAll("[data-jump]").forEach(b => b.onclick = () => { haptic("sel"); LAB.play = false; syncPlay(); LAB.d = +b.dataset.jump; });
+  $app.querySelectorAll("[data-ecl]").forEach(b => b.onclick = () => {
+    haptic("sel"); LAB.play = false; syncPlay(); LAB.m = b.dataset.ecl === "lunar" ? 0 : Math.PI; LAB.node = LAB.m;
+  });
+  // Barmoq bilan surish
+  const c1 = document.getElementById("lc1");
+  const pick = e => {
+    const r = c1.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, W = r.width, H = r.height;
+    if (LAB.tab === "yer") {
+      const g = yerGeom(W, H), th = Math.atan2(-(y - g.cy) / g.ry, (x - g.cx) / g.rx);
+      LAB.d = ((th / (2 * Math.PI)) * 365.25 + 172 + 365.25) % 365.25 || 365;
+    } else if (LAB.tab === "oy") {
+      const al = Math.atan2(-(y - H / 2), x - W / 2);
+      LAB.a = (((al - Math.PI) / (2 * Math.PI)) * SYN % SYN + SYN) % SYN;
+    } else {
+      const g = tutGeom(W, H); LAB.m = Math.atan2(-(y - g.ey), x - g.ex);
+    }
+  };
+  c1.addEventListener("pointerdown", e => { LAB.drag = true; LAB.play = false; syncPlay(); c1.setPointerCapture(e.pointerId); pick(e); });
+  c1.addEventListener("pointermove", e => { if (LAB.drag) pick(e); });
+  c1.addEventListener("pointerup", () => { LAB.drag = false; });
+  c1.addEventListener("pointercancel", () => { LAB.drag = false; });
+  LAB.last = performance.now();
+  const loop = now => {
+    if (route.v !== "lab" || !document.getElementById("lc1")) return;
+    LAB.raf = requestAnimationFrame(loop);
+    const dt = Math.min(.1, (now - LAB.last) / 1000); LAB.last = now;
+    if (LAB.play) {
+      if (LAB.tab === "yer") { LAB.h = (LAB.h + dt * 4) % 24; LAB.d = (LAB.d + dt * 14) % 365.25 || 365; }
+      else if (LAB.tab === "oy") LAB.a = (LAB.a + dt * 2.2) % SYN;
+      else { LAB.m = (LAB.m + dt * 0.9) % (2 * Math.PI); LAB.node = (LAB.node - dt * 0.07) % (2 * Math.PI); }
+    }
+    labDraw();
+  };
+  LAB.raf = requestAnimationFrame(loop);
+}
+
+function fitCv(cv) {
+  const r = cv.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1);
+  const w = Math.round(r.width * dpr), h = Math.round(r.height * dpr);
+  if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
+  const ctx = cv.getContext("2d"); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  return [ctx, r.width, r.height];
+}
+function space(ctx, W, H) {
+  const g = ctx.createRadialGradient(W * .3, H * .4, 10, W * .5, H * .5, Math.max(W, H));
+  g.addColorStop(0, "#14204a"); g.addColorStop(1, "#05070f"); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  let s = 11; const R = () => (s = s * 16807 % 2147483647) / 2147483647;
+  ctx.fillStyle = "#fff";
+  for (let i = 0; i < W * H / 1800; i++) { ctx.globalAlpha = .25 + R() * .6; ctx.fillRect(R() * W, R() * H, R() < .9 ? 1 : 2, R() < .9 ? 1 : 2); }
+  ctx.globalAlpha = 1;
+}
+function sunAt(ctx, x, y, r) {
+  const g = ctx.createRadialGradient(x, y, r * .2, x, y, r * 2.6);
+  g.addColorStop(0, "rgba(255,220,120,.9)"); g.addColorStop(.4, "rgba(255,170,60,.25)"); g.addColorStop(1, "rgba(255,150,40,0)");
+  ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r * 2.6, 0, 7); ctx.fill();
+  const g2 = ctx.createRadialGradient(x - r * .3, y - r * .3, 1, x, y, r);
+  g2.addColorStop(0, "#fffbe0"); g2.addColorStop(.6, "#ffd45a"); g2.addColorStop(1, "#ff9a1f");
+  ctx.fillStyle = g2; ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill();
+}
+// Shar: yorug' tomoni "lx,ly" yo'nalishida (Quyosh tomonga)
+function ball(ctx, x, y, r, lx, ly, col, dark = "#0b1020") {
+  ctx.save(); ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.clip();
+  ctx.fillStyle = col; ctx.fillRect(x - r, y - r, 2 * r, 2 * r);
+  const a = Math.atan2(ly, lx);
+  ctx.translate(x, y); ctx.rotate(a);
+  ctx.fillStyle = dark; ctx.globalAlpha = .82; ctx.fillRect(-r * 1.2, -r * 1.2, r * 1.2, r * 2.4);   // orqa (tun) yarmi
+  ctx.globalAlpha = 1; ctx.restore();
+  ctx.strokeStyle = "rgba(255,255,255,.25)"; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.stroke();
+}
+function earthBall(ctx, x, y, r, lx, ly) {
+  ball(ctx, x, y, r, lx, ly, "#2f7fd8");
+  ctx.save(); ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.clip(); ctx.fillStyle = "rgba(76,175,80,.55)";
+  ctx.beginPath(); ctx.ellipse(x - r * .25, y - r * .2, r * .45, r * .3, .6, 0, 7); ctx.fill();
+  ctx.beginPath(); ctx.ellipse(x + r * .35, y + r * .35, r * .3, r * .22, -.4, 0, 7); ctx.fill(); ctx.restore();
+}
+// Oy ko'rinishi (Yerdan): yosh -> faza
+function moonFace(ctx, x, y, r, age, tint) {
+  const ph = 2 * Math.PI * age / SYN, k = (1 - Math.cos(ph)) / 2, wax = ph < Math.PI, lit = tint || "#f1ecd8", dk = "#1d2233";
+  ctx.save(); ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.clip();
+  ctx.fillStyle = dk; ctx.fillRect(x - r, y - r, 2 * r, 2 * r);
+  ctx.fillStyle = lit; ctx.beginPath();
+  if (wax) ctx.arc(x, y, r, -Math.PI / 2, Math.PI / 2); else ctx.arc(x, y, r, Math.PI / 2, Math.PI * 1.5);
+  ctx.fill();
+  ctx.fillStyle = k > .5 ? lit : dk; ctx.beginPath(); ctx.ellipse(x, y, Math.max(.01, r * Math.abs(Math.cos(ph))), r, 0, 0, 7); ctx.fill();
+  ctx.fillStyle = "rgba(0,0,0,.08)";
+  [[-.3, -.2, .18], [.25, .25, .14], [.1, -.4, .1], [-.2, .35, .12]].forEach(([a, b, c]) => { ctx.beginPath(); ctx.arc(x + a * r, y + b * r, c * r, 0, 7); ctx.fill(); });
+  ctx.restore();
+  ctx.strokeStyle = "rgba(255,255,255,.18)"; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.stroke();
+}
+function label(ctx, t, x, y, col = "rgba(255,255,255,.85)", size = 12, align = "center") {
+  ctx.font = `600 ${size}px system-ui,sans-serif`; ctx.fillStyle = col; ctx.textAlign = align; ctx.textBaseline = "middle"; ctx.fillText(t, x, y);
+}
+
+// --- 1. Yer harakati ---
+const yerGeom = (W, H) => { const rx = Math.min(W * .4, H * .95), ry = rx * .42; return {cx: W / 2, cy: H / 2 + 6, rx, ry}; };
+function drawYer(ctx, W, H) {
+  space(ctx, W, H);
+  const g = yerGeom(W, H), th = 2 * Math.PI * (LAB.d - 172) / 365.25;
+  ctx.strokeStyle = "rgba(255,255,255,.28)"; ctx.setLineDash([4, 5]); ctx.beginPath(); ctx.ellipse(g.cx, g.cy, g.rx, g.ry, 0, 0, 7); ctx.stroke(); ctx.setLineDash([]);
+  [[172, "22-iyun"], [266, "23-sentabr"], [356, "22-dekabr"], [80, "21-mart"]].forEach(([d, t]) => {
+    const a = 2 * Math.PI * (d - 172) / 365.25, x = g.cx + g.rx * Math.cos(a), y = g.cy - g.ry * Math.sin(a);
+    ctx.fillStyle = "rgba(255,255,255,.5)"; ctx.beginPath(); ctx.arc(x, y, 2.5, 0, 7); ctx.fill();
+    label(ctx, t, x + (Math.cos(a) > .5 ? 0 : Math.cos(a) < -.5 ? 0 : 0), y + (Math.sin(a) > 0 ? -16 : 18), "rgba(255,255,255,.6)", 11);
+  });
+  const ex = g.cx + g.rx * Math.cos(th), ey = g.cy - g.ry * Math.sin(th), back = Math.sin(th) > 0;
+  const sr = Math.max(14, g.rx * .14), er = Math.max(9, g.rx * .07) * (back ? .88 : 1.08);
+  const earth = () => {
+    ctx.strokeStyle = "rgba(255,210,120,.35)"; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(g.cx, g.cy); ctx.lineTo(ex, ey); ctx.stroke();
+    earthBall(ctx, ex, ey, er, g.cx - ex, g.cy - ey);
+    const ax = Math.sin(rad(TILT)) * er * 1.7, ay = Math.cos(rad(TILT)) * er * 1.7;     // o'q doim bir tomonga qaragan
+    ctx.strokeStyle = "#ff6b6b"; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(ex + ax, ey + ay); ctx.lineTo(ex - ax, ey - ay); ctx.stroke();
+    label(ctx, "N", ex - ax * 1.25, ey - ay * 1.25, "#ff8a8a", 10);
+  };
+  if (back) earth();
+  sunAt(ctx, g.cx, g.cy, sr);
+  if (!back) earth();
+  label(ctx, dateTxt(LAB.d), ex, ey + er + 14, "#fff", 12);
+}
+function drawYerSide(ctx, W, H) {
+  space(ctx, W, H);
+  const R = Math.min(W, H) * .33, cx = W * .56, cy = H * .5, dl = decl(LAB.d);
+  // Quyosh nurlari (chapdan)
+  ctx.strokeStyle = "rgba(255,214,110,.5)"; ctx.lineWidth = 1.5;
+  for (let i = -3; i <= 3; i++) { const y = cy + i * R * .3; ctx.beginPath(); ctx.moveTo(4, y); ctx.lineTo(cx - R * 1.1, y); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(cx - R * 1.1, y); ctx.lineTo(cx - R * 1.1 - 7, y - 4); ctx.moveTo(cx - R * 1.1, y); ctx.lineTo(cx - R * 1.1 - 7, y + 4); ctx.stroke(); }
+  label(ctx, "☀️ Quyosh nurlari", 8, H - 14, "#ffd56b", 11, "left");
+  ctx.save(); ctx.beginPath(); ctx.arc(cx, cy, R, 0, 7); ctx.clip();
+  ctx.fillStyle = "#2f7fd8"; ctx.fillRect(cx - R, cy - R, 2 * R, 2 * R);
+  ctx.translate(cx, cy); ctx.rotate(-rad(dl));          // shimoliy qutb Quyoshga (chapga) og'adi
+  ctx.fillStyle = "rgba(76,175,80,.5)"; ctx.beginPath(); ctx.ellipse(-R * .1, -R * .35, R * .45, R * .25, 0, 0, 7); ctx.fill();
+  ctx.beginPath(); ctx.ellipse(R * .15, R * .35, R * .25, R * .3, 0, 0, 7); ctx.fill();
+  ctx.strokeStyle = "rgba(255,255,255,.35)"; ctx.lineWidth = 1;
+  [-60, -30, 0, 30, 60].forEach(L => { const y = -R * Math.sin(rad(L)), w = R * Math.cos(rad(L)); ctx.beginPath(); ctx.moveTo(-w, y); ctx.lineTo(w, y); ctx.stroke(); });
+  ctx.strokeStyle = "rgba(255,230,120,.7)"; ctx.setLineDash([3, 3]);
+  [TILT, -TILT].forEach(L => { const y = -R * Math.sin(rad(L)), w = R * Math.cos(rad(L)); ctx.beginPath(); ctx.moveTo(-w, y); ctx.lineTo(w, y); ctx.stroke(); });
+  ctx.setLineDash([]); ctx.strokeStyle = "rgba(255,255,255,.6)";
+  const ly = -R * Math.sin(rad(LAT)), lw = R * Math.cos(rad(LAT));
+  ctx.lineWidth = 2; ctx.strokeStyle = "rgba(255,170,80,.9)"; ctx.beginPath(); ctx.moveTo(-lw, ly); ctx.lineTo(lw, ly); ctx.stroke();
+  ctx.restore();
+  // tun tomoni (o'ng yarmi)
+  ctx.save(); ctx.beginPath(); ctx.arc(cx, cy, R, 0, 7); ctx.clip(); ctx.fillStyle = "rgba(5,8,25,.72)"; ctx.fillRect(cx, cy - R, R, 2 * R); ctx.restore();
+  ctx.strokeStyle = "rgba(255,255,255,.3)"; ctx.beginPath(); ctx.arc(cx, cy, R, 0, 7); ctx.stroke();
+  // o'q
+  const ax = Math.sin(-rad(dl)) * R * 1.25, ay = -Math.cos(rad(dl)) * R * 1.25;
+  ctx.strokeStyle = "#ff6b6b"; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(cx - ax, cy - ay); ctx.lineTo(cx + ax, cy + ay); ctx.stroke();
+  label(ctx, "N", cx + ax * 1.12, cy + ay * 1.12, "#ff8a8a", 11);
+  // Toshkent nuqtasi: soat bo'yicha aylanadi
+  const hA = rad((LAB.h - 12) * 15), px = -lw * Math.cos(hA), pz = lw * Math.sin(hA);
+  const c = Math.cos(-rad(dl)), s = Math.sin(-rad(dl));
+  const wx = cx + px * c - ly * s, wy = cy + px * s + ly * c;
+  const front = pz <= 0, day = wx < cx;
+  ctx.globalAlpha = front ? 1 : .35; ctx.fillStyle = day ? "#ffcc33" : "#9aa7ff";
+  ctx.beginPath(); ctx.arc(wx, wy, 6, 0, 7); ctx.fill(); ctx.strokeStyle = "#fff"; ctx.lineWidth = 2; ctx.stroke(); ctx.globalAlpha = 1;
+  label(ctx, "Toshkent", wx + (wx < cx ? -8 : 8), wy - 13, "#ffd08a", 11, wx < cx ? "right" : "left");
+  label(ctx, "Kun", cx - R * .8, cy - R * .95, "#ffe08a", 12); label(ctx, "Tun", cx + R * .8, cy - R * .95, "#9aa7ff", 12);
+  return {day};
+}
+function yerInfo(day) {
+  const dl = decl(LAB.d), [n, s] = season(LAB.d);
+  const H0 = Math.acos(Math.max(-1, Math.min(1, -Math.tan(rad(LAT)) * Math.tan(rad(dl))))), dayLen = 2 * deg(H0) / 15;
+  const alt = 90 - LAT + dl;
+  const ev = Math.abs(LAB.d - 172) < 2 ? "☀️ Yozgi quyosh turishi — eng uzun kun" : Math.abs(LAB.d - 356) < 2 ? "🌙 Qishki quyosh turishi — eng qisqa kun"
+    : Math.abs(LAB.d - 80) < 2 || Math.abs(LAB.d - 266) < 2 ? "⚖️ Kun-tun tengligi — kun va tun 12 soatdan" : "";
+  return `${ev ? `<div class="lev">${ev}</div>` : ""}<div class="lgrid">
+    <div><small>Sana</small><b>${dateTxt(LAB.d)}</b></div>
+    <div><small>Fasl (shimoliy yarim shar)</small><b>${n}</b></div>
+    <div><small>Janubiy yarim sharda</small><b>${s}</b></div>
+    <div><small>Toshkentda kun uzunligi</small><b>${hm2(dayLen)} soat</b></div>
+    <div><small>Tun uzunligi</small><b>${hm2(24 - dayLen)} soat</b></div>
+    <div><small>Tushda Quyosh balandligi</small><b>${Math.round(alt)}°</b></div>
+    <div><small>Toshkent hozir (soat ${hm2(LAB.h)})</small><b>${day ? "☀️ Kunduz" : "🌙 Tun"}</b></div>
+    <div><small>Quyosh nurlari tik tushadigan kenglik</small><b>${Math.abs(dl).toFixed(1)}° ${dl >= 0 ? "sh.k." : "j.k."}</b></div></div>
+    <p class="meta" style="margin:10px 0 0">💡 Yer o'qi (qizil chiziq) doim <b>23,5°</b> og'gan va bir tomonga qaragan. Shuning uchun Yer Quyosh atrofida aylanganda
+    nurlar goh shimoliy, goh janubiy yarim sharga tikroq tushadi — <b>fasllar</b> shu sababli almashadi. Yer o'z o'qi atrofida 24 soatda aylanadi — <b>kun va tun</b>.</p>`;
+}
+
+// --- 2. Oy fazalari ---
+function drawOy(ctx, W, H) {
+  space(ctx, W, H);
+  const cx = W / 2, cy = H / 2, R = Math.min(W, H) * .3, er = Math.max(12, R * .2), mr = Math.max(7, R * .09);
+  ctx.strokeStyle = "rgba(255,214,110,.45)"; ctx.lineWidth = 1.5;
+  for (let i = -4; i <= 4; i++) { const y = cy + i * H * .1; ctx.beginPath(); ctx.moveTo(2, y); ctx.lineTo(28, y); ctx.stroke(); ctx.beginPath(); ctx.moveTo(28, y); ctx.lineTo(22, y - 4); ctx.moveTo(28, y); ctx.lineTo(22, y + 4); ctx.stroke(); }
+  label(ctx, "☀️ Quyosh nurlari", 8, 14, "#ffd56b", 11, "left");
+  ctx.strokeStyle = "rgba(255,255,255,.25)"; ctx.setLineDash([4, 5]); ctx.beginPath(); ctx.arc(cx, cy, R, 0, 7); ctx.stroke(); ctx.setLineDash([]);
+  // 8 faza: Yerdan ko'rinishi
+  for (let i = 0; i < 8; i++) {
+    const age = i * SYN / 8, al = Math.PI + 2 * Math.PI * age / SYN, x = cx + (R + mr * 3.4) * Math.cos(al), y = cy - (R + mr * 3.4) * Math.sin(al);
+    moonFace(ctx, x, y, mr * 1.15, age);
+  }
+  earthBall(ctx, cx, cy, er, -1, 0);
+  const al = Math.PI + 2 * Math.PI * LAB.a / SYN, mx = cx + R * Math.cos(al), my = cy - R * Math.sin(al);
+  ctx.strokeStyle = "rgba(255,255,255,.18)"; ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(mx, my); ctx.stroke();
+  ball(ctx, mx, my, mr * 1.4, -1, 0, "#eae4cf", "#151a28");
+  ctx.strokeStyle = "#ffd56b"; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(mx, my, mr * 1.4 + 4, 0, 7); ctx.stroke();
+  label(ctx, "Yer", cx, cy + er + 12, "#9fd0ff", 11);
+}
+function drawOyFace(ctx, W, H) {
+  space(ctx, W, H);
+  const r = Math.min(W, H) * .32; moonFace(ctx, W / 2, H / 2 - 8, r, LAB.a);
+  label(ctx, "Yerdan ko'rinishi", W / 2, H - 14, "rgba(255,255,255,.7)", 12);
+}
+function oyInfo() {
+  const i = Math.round(LAB.a / SYN * 8) % 8, k = Math.round((1 - Math.cos(2 * Math.PI * LAB.a / SYN)) / 2 * 100);
+  return `<div class="lev">${PHASES[i]}</div><div class="lgrid">
+    <div><small>Oy yoshi</small><b>${LAB.a.toFixed(1)} kun</b></div><div><small>Yoritilgan qismi</small><b>${k}%</b></div>
+    <div><small>Keyingi to'lin oygacha</small><b>${((SYN / 2 - LAB.a + SYN) % SYN).toFixed(1)} kun</b></div>
+    <div><small>Keyingi yangi oygacha</small><b>${(SYN - LAB.a).toFixed(1)} kun</b></div></div>
+    <p class="meta" style="margin:10px 0 0">💡 Oyning doim Quyoshga qaragan yarmi yoritilgan. Oy Yer atrofida <b>29,5 kunda</b> aylanib chiqqanda biz yoritilgan qismini
+    turli burchakdan ko'ramiz — shuning uchun Oy «o'sib», «kamayib» boradi. Yangi oyda Oy Quyosh va Yer orasida, to'lin oyda Yerning orqasida bo'ladi.</p>`;
+}
+
+// --- 3. Tutilishlar ---
+const tutGeom = (W, H) => ({ex: W * .62, ey: H * .42, R: Math.min(H * .26, W * .24)});
+const INC = 5.1;
+function tutState() {
+  const lat = INC * Math.sin(LAB.m - LAB.node);                 // Oyning ekliptikadan og'ishi (°)
+  const toFull = deg(Math.atan2(Math.sin(LAB.m), Math.cos(LAB.m)));       // 0 — Oy Yerning orqasida (to'lin)
+  const toNew = deg(Math.atan2(Math.sin(LAB.m - Math.PI), Math.cos(LAB.m - Math.PI)));
+  const dF = Math.hypot(toFull / 6, lat), dN = Math.hypot(toNew / 6, lat);
+  let kind = null, part = null;
+  if (dF < 1.05) { kind = "lunar"; part = dF < .45 ? "to'liq" : "qisman"; }
+  else if (dN < 1.2) { kind = "solar"; part = dN < .3 ? "to'liq" : "qisman"; }
+  return {lat, toFull, toNew, kind, part};
+}
+function drawTut(ctx, W, H) {
+  space(ctx, W, H);
+  const g = tutGeom(W, H), er = Math.max(12, g.R * .2), mr = Math.max(6, g.R * .08), st = tutState();
+  const sr = H * .5; sunAt(ctx, -sr * .55, g.ey, sr * .8);
+  // Yer soyasi (umbra va penumbra)
+  const L = W - g.ex;
+  ctx.fillStyle = "rgba(0,0,0,.55)"; ctx.beginPath(); ctx.moveTo(g.ex, g.ey - er); ctx.lineTo(g.ex + L, g.ey - er * .35); ctx.lineTo(g.ex + L, g.ey + er * .35); ctx.lineTo(g.ex, g.ey + er); ctx.fill();
+  ctx.fillStyle = "rgba(0,0,0,.25)"; ctx.beginPath(); ctx.moveTo(g.ex, g.ey - er); ctx.lineTo(g.ex + L, g.ey - er * 2.1); ctx.lineTo(g.ex + L, g.ey + er * 2.1); ctx.lineTo(g.ex, g.ey + er); ctx.fill();
+  label(ctx, "Yer soyasi", g.ex + Math.min(L * .7, g.R * 1.5), g.ey - er * 2.4, "rgba(255,255,255,.55)", 11);
+  ctx.strokeStyle = "rgba(255,255,255,.25)"; ctx.setLineDash([4, 5]); ctx.beginPath(); ctx.arc(g.ex, g.ey, g.R, 0, 7); ctx.stroke(); ctx.setLineDash([]);
+  const mx = g.ex + g.R * Math.cos(LAB.m), my = g.ey - g.R * Math.sin(LAB.m);
+  // Oy soyasi Yerga (Quyosh tutilishi)
+  if (Math.cos(LAB.m) < -.6) {
+    ctx.fillStyle = `rgba(0,0,0,${st.kind === "solar" ? .6 : .3})`; ctx.beginPath();
+    ctx.moveTo(mx, my - mr); ctx.lineTo(g.ex, my + (g.ey - my) * .2 + st.lat * er * .35 - er * .25); ctx.lineTo(g.ex, my + (g.ey - my) * .2 + st.lat * er * .35 + er * .25); ctx.lineTo(mx, my + mr); ctx.fill();
+  }
+  earthBall(ctx, g.ex, g.ey, er, -1, 0);
+  const red = st.kind === "lunar" && st.part === "to'liq";
+  ball(ctx, mx, my, mr * 1.4, -1, 0, red ? "#c0502f" : "#eae4cf", st.kind === "lunar" ? "#3a1a12" : "#151a28");
+  ctx.strokeStyle = "#ffd56b"; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(mx, my, mr * 1.4 + 4, 0, 7); ctx.stroke();
+  label(ctx, "Yer", g.ex, g.ey + er + 12, "#9fd0ff", 11);
+  // Yon ko'rinish: Oy ekliptikadan yuqori/pastda
+  const sy = H * .86, sx0 = 16, sx1 = W - 16;
+  ctx.fillStyle = "rgba(255,255,255,.06)"; ctx.fillRect(0, sy - H * .1, W, H * .2);
+  ctx.strokeStyle = "rgba(255,214,110,.6)"; ctx.beginPath(); ctx.moveTo(sx0, sy); ctx.lineTo(sx1, sy); ctx.stroke();
+  label(ctx, "Yon ko'rinish: ekliptika tekisligi", sx0, sy - H * .085, "rgba(255,255,255,.55)", 10, "left");
+  const ex2 = W * .62, ox = ex2 + (g.R * .9) * Math.cos(LAB.m), oy = sy - st.lat * H * .016;
+  ctx.fillStyle = "rgba(0,0,0,.5)"; ctx.fillRect(ex2, sy - 4, W - ex2, 8);
+  ctx.fillStyle = "#2f7fd8"; ctx.beginPath(); ctx.arc(ex2, sy, 6, 0, 7); ctx.fill();
+  ctx.fillStyle = red ? "#c0502f" : "#eae4cf"; ctx.beginPath(); ctx.arc(ox, oy, 4.5, 0, 7); ctx.fill();
+  label(ctx, `${st.lat >= 0 ? "+" : ""}${st.lat.toFixed(1)}°`, ox, oy + (st.lat >= 0 ? -10 : 11), "#fff", 10);
+}
+function drawTutView(ctx, W, H) {
+  const st = tutState(), cx = W / 2, cy = H / 2 - 8, r = Math.min(W, H) * .28;
+  space(ctx, W, H);
+  if (Math.cos(LAB.m) < 0 && Math.abs(st.toNew) < 25) {          // Quyosh va Oy disklari
+    if (st.part === "to'liq") { const g = ctx.createRadialGradient(cx, cy, r, cx, cy, r * 2.2); g.addColorStop(0, "rgba(220,235,255,.8)"); g.addColorStop(1, "rgba(220,235,255,0)"); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, r * 2.2, 0, 7); ctx.fill(); }
+    sunAt(ctx, cx, cy, r);
+    const dx = st.toNew / 6 * r * 1.0, dy = -st.lat * r * .9;
+    ctx.fillStyle = "#0c0f1a"; ctx.beginPath(); ctx.arc(cx - dx, cy + dy, r * 1.02, 0, 7); ctx.fill();
+    label(ctx, "Yerdan: Quyosh", W / 2, H - 14, "rgba(255,255,255,.7)", 12);
+  } else {
+    const age = ((LAB.m - Math.PI) / (2 * Math.PI) * SYN % SYN + SYN) % SYN;
+    moonFace(ctx, cx, cy, r, age, st.kind === "lunar" ? (st.part === "to'liq" ? "#b4512f" : "#f1ecd8") : null);
+    if (st.kind === "lunar" && st.part !== "to'liq") {
+      ctx.save(); ctx.beginPath(); ctx.arc(cx, cy, r, 0, 7); ctx.clip();
+      ctx.fillStyle = "rgba(60,20,10,.85)"; ctx.beginPath(); ctx.arc(cx - st.toFull / 6 * r * 1.6, cy + st.lat * r * 1.4, r * 1.35, 0, 7); ctx.fill(); ctx.restore();
+    }
+    label(ctx, "Yerdan: Oy", W / 2, H - 14, "rgba(255,255,255,.7)", 12);
+  }
+}
+function tutInfo() {
+  const st = tutState();
+  const head = st.kind === "solar" ? `☀️ Quyosh tutilishi — ${st.part}` : st.kind === "lunar" ? `🌕 Oy tutilishi — ${st.part}`
+    : Math.abs(st.toFull) < 12 || Math.abs(st.toNew) < 12 ? `Tutilish yo'q: Oy ekliptikadan ${st.lat > 0 ? "yuqorida" : "pastda"} (${Math.abs(st.lat).toFixed(1)}°)` : "Tutilish yo'q";
+  return `<div class="lev${st.kind ? " hot" : ""}">${head}</div>
+    <p style="margin:8px 0 0">${st.kind === "solar" ? "Oy Quyosh va Yer orasida turibdi, Oyning soyasi Yerga tushyapti. Bu faqat <b>yangi oy</b> paytida bo'ladi."
+      : st.kind === "lunar" ? `Oy Yerning soyasiga kirdi. Bu faqat <b>to'lin oy</b> paytida bo'ladi.${st.part === "to'liq" ? " To'liq tutilishda Oy qizg'ish ko'rinadi — Yer atmosferasidan o'tgan qizil nurlar tushadi." : ""}`
+      : "Oyni Quyosh–Yer chizig'iga olib keling yoki pastdagi tugmalarni bosing."}</p>
+    <p class="meta" style="margin:10px 0 0">💡 Oy orbitasi Yer orbitasiga nisbatan <b>5°</b> og'gan. Shuning uchun har yangi oyda Quyosh tutilishi, har to'lin oyda Oy
+    tutilishi bo'lavermaydi — Oy ayni paytda ekliptika tekisligi yaqinida (tugunda) bo'lishi kerak. «🔄 Tugunlar» bilan shuni sinab ko'ring.</p>`;
+}
+
+function labDraw() {
+  const c1 = document.getElementById("lc1"), c2 = document.getElementById("lc2"); if (!c1 || !c2) return;
+  const [a, W, H] = fitCv(c1), [b, W2, H2] = fitCv(c2);
+  let info = "";
+  if (LAB.tab === "yer") { drawYer(a, W, H); const r = drawYerSide(b, W2, H2); info = yerInfo(r.day); }
+  else if (LAB.tab === "oy") { drawOy(a, W, H); drawOyFace(b, W2, H2); info = oyInfo(); }
+  else { drawTut(a, W, H); drawTutView(b, W2, H2); info = tutInfo(); }
+  const el = document.getElementById("linfo"); if (el && el._h !== info) { el.innerHTML = info; el._h = info; }
+  const s1 = document.getElementById("ls1"), s2 = document.getElementById("ls2"), v1 = document.getElementById("lv1"), v2 = document.getElementById("lv2");
+  if (LAB.tab === "yer") { if (!LAB.drag || true) s1.value = Math.round(LAB.d); s2.value = LAB.h; v1.textContent = dateTxt(LAB.d); v2.textContent = hm2(LAB.h); }
+  else if (LAB.tab === "oy") { s1.value = LAB.a; v1.textContent = LAB.a.toFixed(1) + " kun"; }
+  else { s1.value = (deg(LAB.m) + 360) % 360; s2.value = (deg(LAB.node) + 360) % 360; v1.textContent = Math.round((deg(LAB.m) + 360) % 360) + "°"; v2.textContent = Math.round((deg(LAB.node) + 360) % 360) + "°"; }
+  const cap = document.getElementById("lcap");
+  const ct = LAB.tab === "yer" ? "Yon tomondan: o'q og'ishi, kun va tun" : LAB.tab === "oy" ? "" : "";
+  if (cap && cap.textContent !== ct) cap.textContent = ct;
+}
+
 
 // ---------------- 💎 Premium ----------------
 function viewPremium() {
