@@ -2356,12 +2356,17 @@ function gameSetup() {
     saveTeams(); st.disabled = true; st.textContent = T("g_loading");
     const meta = tests.find(t => t.code === G.sel);
     try {
-      const test = await (await fetch(`tests/${meta.code}/test.json?v=${encodeURIComponent(DATA.updated)}`, {cache: "no-cache"})).json();
+      const r = await fetch(`tests/${meta.code}/test.json?v=${encodeURIComponent(DATA.updated)}`, {cache: "no-cache"});
+      if (r.status === 404) throw new Error("nofile");
+      const test = await r.json();
       G.key = await decryptKey(G.dk, meta.code, meta.e);
       G.test = test; G.meta = meta; G.items = test.questions; G.i = 0; G.scores = [0, 0];
       G.phase = "play"; startRound(); render();
       if (canFS() && !tg.isFullscreen) { try { tg.requestFullscreen(); } catch (e) {} }
-    } catch (e) { st.disabled = false; st.textContent = T("load_fail"); }
+    } catch (e) {
+      st.disabled = false;
+      st.textContent = e.message === "nofile" ? `⚠️ Bu test savollari hali yuklanmagan (kod ${meta.code}) — boshqasini tanlang` : T("load_fail");
+    }
   };
 }
 
