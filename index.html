@@ -816,6 +816,28 @@
   .rcu b{font:700 15px/1.25 var(--display)}.rcu small{color:var(--hint);font-size:12px}
   .rcu .pbar{display:block;height:5px;border-radius:9px;background:var(--bg2);margin-top:6px;overflow:hidden}.rcu .pbar i{display:block;height:100%;background:#2D7FC1}
   .rnum{width:28px;color:var(--hint);font-size:12px;text-align:right;flex:none}
+
+  .rstat{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px;font-weight:700;font-size:13px}
+  .rstat span{padding:6px 10px;border-radius:999px;background:var(--bg2);border:1px solid var(--line)}
+  .rstat span.ok{background:color-mix(in srgb,var(--good) 25%,transparent);border-color:var(--good)}
+  .lbox{border:1.5px solid rgba(255,211,110,.45);background:rgba(255,211,110,.07);border-radius:16px;padding:10px 14px;margin:12px 0}
+  .lbox h3{margin-top:4px!important}
+  .lgal{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:10px 0}
+  .lgal figure{margin:0;text-align:center}.lgal img{margin:0 auto 4px!important;border-radius:10px}
+  .lgal figcaption{font-size:12.5px;color:var(--hint)}
+  #cks.locked{opacity:.45;pointer-events:none;filter:grayscale(.6)}
+  .ckc.good{border:2px solid var(--good)!important}.ckc.bad{border:2px solid var(--bad)!important}
+  .ckq{font:800 15.5px/1.3 var(--display);margin:0 0 10px}
+  .chips2{display:grid;gap:6px}.ch{text-align:left;border:1px solid var(--line);background:var(--bg2);color:var(--text);border-radius:12px;padding:10px;cursor:pointer;font:inherit}
+  .ch.used{opacity:.4}.seqline{margin-top:10px;font-weight:800}.seqline span{display:inline-block;padding:2px 8px;border-radius:8px;background:var(--soft);margin:0 2px}
+  .mright{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}.mright span{background:var(--bg2);border-radius:10px;padding:5px 9px;font-size:13px}
+  .mrow,.tfrow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+  .mrow select,.ltab select{background:var(--bg2);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:6px;font:inherit;max-width:100%}
+  .tfb{display:flex;gap:6px;flex:none}.tfb button{width:42px;height:38px;border-radius:10px;border:1px solid var(--line);background:var(--bg2);color:var(--text);font:800 18px/1 var(--display);cursor:pointer}
+  .tfb button.on{background:linear-gradient(135deg,#FF5FA2,#7C5CFF);color:#fff;border-color:transparent}
+  .nrow p{margin:6px 0}.nin{display:flex;gap:8px;flex-wrap:wrap}.nin label{display:flex;flex-direction:column;font-size:12px;color:var(--hint);gap:3px}
+  .nin input{width:110px;background:var(--bg2);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:8px;font:700 16px/1 inherit}
+  .scta:disabled{opacity:.55;cursor:not-allowed}
 </style>
 </head>
 <body>
@@ -4067,6 +4089,39 @@ async function lessonFile(k, b, typ) {
   try { return await (await fetch(`lessons/${k}/${b}/${typ}.json?v=${L[1]}`)).json(); } catch (e) { return null; }
 }
 const limg = (k, b, n) => `lessons/${k}/${b}/${encodeURIComponent(n)}`;
+function renderBlocks(bl, k, b) {
+  let html = "", inList = false;
+  for (const x of bl) {
+    if (x.li != null && !inList) { html += "<ul>"; inList = true; } else if (x.li == null && inList) { html += "</ul>"; inList = false; }
+    if (x.h) html += `<h3>${esc(x.h)}</h3>`;
+    else if (x.p) html += `<p>${safe(x.p)}</p>`;
+    else if (x.li != null) html += `<li>${safe(x.li)}</li>`;
+    else if (x.img) html += `<img class="qimg" src="${limg(k, b, x.img)}" alt="" loading="lazy">`;
+    else if (x.box) html += `<div class="lbox">${renderBlocks(x.box, k, b)}</div>`;
+    else if (x.gal) html += `<div class="lgal">${x.gal.map(([im, cap]) => `<figure>${im ? `<img class="qimg" src="${limg(k, b, im)}" alt="" loading="lazy">` : ""}${cap ? `<figcaption>${esc(cap)}</figcaption>` : ""}</figure>`).join("")}</div>`;
+    else if (x.table) html += `<div class="ltab"><table>${x.table.map((r, i) => `<tr>${r.map(c => i ? `<td>${safe(c)}</td>` : `<th>${safe(c)}</th>`).join("")}</tr>`).join("")}</table></div>`;
+  }
+  if (inList) html += "</ul>";
+  return html;
+}
+const fnv = s => { let h = 0x811c9dc5; for (const c of new TextEncoder().encode(s)) { h ^= c; h = Math.imul(h, 0x01000193) >>> 0; } return h.toString(16).padStart(8, "0"); };
+function checkHtml(c, i, dr) {
+  const v = dr[i] || "";
+  if (c.t === "order") {
+    const seq = v.split("").filter(Boolean);
+    return `<div class="chips2">${c.items.map(([l, t]) => `<button class="ch ${seq.includes(l) ? "used" : ""}" data-ord="${i}" data-l="${l}"><b>${l})</b> ${esc(t)}</button>`).join("")}</div>
+      <div class="seqline">Javob: ${seq.length ? seq.map(l => `<span>${l}</span>`).join("→") : "<i>tartib bilan bosing</i>"} ${seq.length ? `<button class="lnk" data-reset="${i}">↺ qaytadan</button>` : ""}</div>`;
+  }
+  if (c.t === "match") return `<div class="mright">${c.right.map(([l, t]) => `<span><b>${l})</b> ${esc(t)}</span>`).join("")}</div>
+    ${c.left.map((t, j) => `<div class="mrow"><span>${j + 1}) ${esc(t)}</span><select data-m="${i}" data-j="${j}"><option value="">—</option>${c.right.map(([l]) => `<option ${v[j] === l ? "selected" : ""}>${l}</option>`).join("")}</select></div>`).join("")}`;
+  if (c.t === "tf") return c.items.map((t, j) => `<div class="tfrow"><span>${j + 1}) ${esc(t)}</span><span class="tfb">
+    <button data-tf="${i}" data-j="${j}" data-v="+" class="${v[j] === "+" ? "on" : ""}">+</button><button data-tf="${i}" data-j="${j}" data-v="-" class="${v[j] === "-" ? "on" : ""}">−</button></span></div>`).join("");
+  if (c.t === "num") { const vals = v ? v.split(",") : []; let n = 0;
+    return c.items.map(([q, labels], j) => `<div class="nrow"><p>${j + 1}) ${esc(q)}</p><div class="nin">${labels.map(lb => `<label>${esc(lb)}<input inputmode="numeric" data-num="${i}" data-n="${n}" value="${esc(vals[n++] || "")}"></label>`).join("")}</div></div>`).join(""); }
+  if (c.t === "grid") { let n = 0;
+    return `<div class="ltab"><table><tr><th></th>${c.cols.map(x => `<th>${esc(x)}</th>`).join("")}</tr>${c.rows.map(([rn, opts]) => `<tr><th>${esc(rn)}</th>${c.cols.map(() => { const cur = v[n]; const s = `<td><select data-g="${i}" data-n="${n}"><option value="">—</option>${opts.map(([id, t]) => `<option value="${id}" ${cur === id ? "selected" : ""}>${esc(t)}</option>`).join("")}</select></td>`; n++; return s; }).join("")}</tr>`).join("")}</table></div>`; }
+  return "";
+}
 async function viewProDars() {
   const {k, b} = route;
   $app.innerHTML = `<div class="card"><div class="empty">${T("loading")}</div></div>`;
@@ -4074,24 +4129,78 @@ async function viewProDars() {
   if (route.v !== "pro_dars") return;
   if (!d) { $app.innerHTML = `<div class="card"><div class="empty">${T("load_fail")}</div></div>`; return; }
   const name = ((DATA.chapters[k] || []).find(x => x[0] === b) || [])[1] || "";
-  let html = "", inList = false;
-  for (const x of d.b) {
-    if (x.li != null && !inList) { html += "<ul>"; inList = true; } else if (x.li == null && inList) { html += "</ul>"; inList = false; }
-    if (x.h) html += `<h3>${esc(x.h)}</h3>`;
-    else if (x.p) html += `<p>${safe(x.p)}</p>`;
-    else if (x.li != null) html += `<li>${safe(x.li)}</li>`;
-    else if (x.img) html += `<img class="qimg" src="${limg(k, b, x.img)}" alt="" loading="lazy">`;
-    else if (x.table) html += `<div class="ltab"><table>${x.table.map((r, i) => `<tr>${r.map(c => i ? `<td>${safe(c)}</td>` : `<th>${safe(c)}</th>`).join("")}</tr>`).join("")}</table></div>`;
-  }
-  if (inList) html += "</ul>";
-  const was = progOf(k, b).dars;
+  const was = progOf(k, b).dars, need = d.min || 0, ck = d.check || [];
+  const kT = `pro:rt:${k}:${b}`, kE = `pro:re:${k}:${b}`, kD = `pro:cd:${k}:${b}`, kW = `pro:cw:${k}:${b}`;
+  const dr = store.get(kD, []);
+  const readOk = () => was || (store.get(kT, 0) >= need && store.get(kE, false));
   $app.innerHTML = `<div class="gtop"><span class="gpill">📖 1-bosqich · Mavzu matni</span></div>
-    <article class="card lesson"><h2>${esc(name || b + "-bob")}</h2>${html}</article>
-    <button class="scta wide pro" id="ldone">${was ? "✓ O'qilgan — orqaga" : "✅ O'qib chiqdim — keyingi bosqich"}</button>`;
+    <div class="rstat" id="rstat"></div>
+    <article class="card lesson"><h2>${esc(name || b + "-bob")}</h2>${renderBlocks(d.b, k, b)}</article>
+    <div id="lend"></div>
+    ${ck.length ? `<h2 class="sec" style="margin:18px 2px 8px">📝 Tekshiruv topshiriqlari</h2>
+      <p class="meta" style="margin:0 4px 10px">Hamma topshiriqni to'g'ri bajarsangiz — yozma ish ochiladi.</p>
+      <div id="cks">${ck.map((c, i) => `<div class="card ckc" data-ci="${i}"><h3 class="ckq">${esc(c.q)} <span class="ckst"></span></h3><div class="ckb">${checkHtml(c, i, dr)}</div></div>`).join("")}</div>` : ""}
+    <div class="ckres" id="ckres"></div>
+    <button class="scta wide pro" id="ldone"></button>`;
   $app.querySelectorAll(".lesson img").forEach(im => im.onclick = () => typeof openViewer === "function" && openViewer(im.src));
-  document.getElementById("ldone").onclick = () => {
-    if (!was) { setProg(k, b, "dars"); haptic("success"); confetti(); toast("⭐ 1-bosqich bajarildi!"); }
-    back();
+  const btn = document.getElementById("ldone"), rs = document.getElementById("rstat");
+  function paint() {
+    const t = store.get(kT, 0), end = store.get(kE, false), ok = readOk();
+    rs.innerHTML = was ? "✅ Bosqich bajarilgan" : `<span class="${t >= need ? "ok" : ""}">⏱ O'qish: ${fmtTime(Math.min(t, need))} / ${fmtTime(need)}</span><span class="${end ? "ok" : ""}">${end ? "✅" : "⬇️"} Oxirigacha o'qish</span>`;
+    const cks = document.getElementById("cks"); if (cks) cks.classList.toggle("locked", !ok);
+    const wait = Math.max(0, (store.get(kW, 0) - Date.now()) / 1000);
+    btn.disabled = !was && (!ok || wait > 0);
+    btn.textContent = was ? "✓ Bajarilgan — orqaga" : !ok ? `🔒 Avval matnni to'liq o'qing` : wait > 0 ? `⏳ Qayta urinish: ${Math.ceil(wait)} s` : ck.length ? "✅ Tekshirish" : "✅ O'qib chiqdim — keyingi bosqich";
+  }
+  paint();
+  const tick = setInterval(() => {
+    if (route.v !== "pro_dars" || !btn.isConnected) { clearInterval(tick); return; }
+    if (!document.hidden && !was) store.set(kT, store.get(kT, 0) + 1);
+    paint();
+  }, 1000);
+  const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { store.set(kE, true); paint(); io.disconnect(); } });
+  io.observe(document.getElementById("lend"));
+  const save = (i, v) => { dr[i] = v; store.set(kD, dr); };
+  const cks = document.getElementById("cks");
+  if (cks) {
+    cks.onclick = e => {
+      const o = e.target.closest("[data-ord]"), r = e.target.closest("[data-reset]"), tf = e.target.closest("[data-tf]");
+      if (o) { const i = +o.dataset.ord, s = dr[i] || ""; if (!s.includes(o.dataset.l)) { save(i, s + o.dataset.l); rerender(i); } }
+      if (r) { save(+r.dataset.reset, ""); rerender(+r.dataset.reset); }
+      if (tf) { const i = +tf.dataset.tf, a = (dr[i] || "").padEnd(ck[i].items.length, " ").split(""); a[+tf.dataset.j] = tf.dataset.v; save(i, a.join("")); rerender(i); }
+    };
+    cks.onchange = cks.oninput = e => {
+      const m = e.target.closest("[data-m],[data-g]"), n = e.target.closest("[data-num]");
+      if (m) { const i = +(m.dataset.m ?? m.dataset.g), len = ck[i].t === "match" ? ck[i].left.length : ck[i].cols.length * ck[i].rows.length;
+        const a = (dr[i] || "").padEnd(len, " ").split(""); a[+(m.dataset.j ?? m.dataset.n)] = m.value || " "; save(i, a.join("")); }
+      if (n) { const i = +n.dataset.num, a = (dr[i] || "").split(","); a[+n.dataset.n] = n.value.replace(/[^\d]/g, ""); save(i, a.join(",")); }
+    };
+  }
+  function rerender(i) { const el = $app.querySelector(`.ckc[data-ci="${i}"] .ckb`); el.innerHTML = checkHtml(ck[i], i, dr); el.closest(".ckc").classList.remove("bad", "good"); }
+  btn.onclick = () => {
+    if (was) { back(); return; }
+    if (!readOk()) return;
+    if (!ck.length) { setProg(k, b, "dars"); haptic("success"); confetti(); toast("⭐ 1-bosqich bajarildi!"); back(); return; }
+    let bad = 0;
+    ck.forEach((c, i) => {
+      let a = (dr[i] || "");
+      if (c.t === "num") a = a.split(",").map(x => x.trim()).join(",");
+      const ok = fnv(`${k}:${b}:${i + 1}:${a}`) === c.h;
+      const el = $app.querySelector(`.ckc[data-ci="${i}"]`); el.classList.toggle("good", ok); el.classList.toggle("bad", !ok);
+      el.querySelector(".ckst").textContent = ok ? "✅" : "❌";
+      if (!ok) bad++;
+    });
+    const res = document.getElementById("ckres");
+    if (!bad) {
+      setProg(k, b, "dars"); store.del(kD); haptic("success"); confetti();
+      res.innerHTML = `<div class="gwin">🎉 Hammasi to'g'ri! ✍️ Yozma ish ochildi.</div>`;
+      btn.textContent = "Keyingi bosqich ›"; btn.disabled = false; btn.onclick = () => back();
+    } else {
+      haptic("error"); store.set(kW, Date.now() + 30000);
+      res.innerHTML = `<div class="tip">❌ ${bad} ta topshiriqda xato bor. Matnni qayta o'qib, xato topshiriqlarni tuzating. Yozma ish hali yopiq 🔒</div>`;
+      $app.querySelector(".ckc.bad").scrollIntoView({behavior: "smooth", block: "center"});
+    }
+    paint();
   };
 }
 async function viewProYozma() {
