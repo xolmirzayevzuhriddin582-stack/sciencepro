@@ -599,6 +599,101 @@
   html.th-space .ebar{background:rgba(8,12,32,.9);border-top-color:rgba(255,255,255,.12)}
   .author{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600;opacity:.85;margin:4px 0 0}
   .ehead .author{margin:0 0 6px;font-size:12px}
+
+  /* ===== 🎄 Yangi yil ===== */
+  #snow{position:fixed;inset:0;width:100%;height:100%;z-index:40;pointer-events:none}
+  #mus{position:fixed;right:14px;bottom:calc(78px + env(safe-area-inset-bottom));z-index:45;width:46px;height:46px;border-radius:50%;border:0;cursor:pointer;
+    font-size:20px;background:linear-gradient(135deg,#C62F3E,#8E1B2A);color:#fff;box-shadow:0 8px 22px -8px rgba(198,47,62,.8)}
+  #mus.on{animation:mpulse 1.6s ease-in-out infinite}
+  @keyframes mpulse{50%{box-shadow:0 0 0 8px rgba(198,47,62,.15),0 8px 22px -8px rgba(198,47,62,.8)}}
+  .garl{display:flex;justify-content:space-between;margin:calc(-6px) -6px 6px;height:16px;position:relative}
+  .garl::before{content:"";position:absolute;left:0;right:0;top:3px;height:6px;border-top:1.5px solid rgba(60,90,60,.55);border-radius:50%}
+  .garl i{width:9px;height:13px;border-radius:50% 50% 45% 45%;margin-top:4px;background:var(--b);box-shadow:0 0 8px var(--b);animation:blink 1.4s var(--d) ease-in-out infinite alternate}
+  .garl i:nth-child(4n+1){--b:#FF4D5E}.garl i:nth-child(4n+2){--b:#FFC93C}.garl i:nth-child(4n+3){--b:#3DDC84}.garl i:nth-child(4n){--b:#4FA8FF}
+  @keyframes blink{from{opacity:.35;box-shadow:none}to{opacity:1}}
+  .nyc{display:flex;align-items:center;gap:12px;margin-top:12px;padding:12px 14px;border-radius:20px;color:#fff;
+    background:linear-gradient(120deg,#8E1B2A,#C62F3E 55%,#E0607E);box-shadow:0 14px 30px -18px rgba(142,27,42,.9);position:relative;overflow:hidden}
+  .nyc::after{content:"❄ ✦ ❄";position:absolute;right:10px;top:-2px;font-size:22px;opacity:.18;letter-spacing:8px}
+  .nyc > span{font-size:30px}
+  .nyc b{display:block;font:800 15px/1.2 var(--display)}
+  .nyc small{opacity:.85;font-size:12px}
+  .nyt{margin-left:auto;display:flex;gap:6px}
+  .nyt div{background:rgba(255,255,255,.16);border-radius:12px;padding:5px 8px;text-align:center;min-width:44px}
+  .nyt b{font:800 18px/1.1 var(--display)}
+  .nyt small{font-size:10.5px}
+  /* bo'lim almashtirgich */
+  .sect{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:5px;margin:0 0 12px;box-shadow:var(--shadow)}
+  .sect button{border:0;background:none;border-radius:12px;padding:11px 6px;font-weight:700;font-size:14.5px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px}
+  .sect button.on{background:var(--accent);color:var(--accent-text)}
+  .sect button[data-sect="en"].on{background:linear-gradient(120deg,#1E4FA8,#C62F3E)}
+  .sect em{font-style:normal;font-size:10.5px;font-weight:800;background:#FFC93C;color:#5A3A00;border-radius:999px;padding:1px 6px}
+  /* ===== 🇬🇧 English ===== */
+  .shero.en{background:radial-gradient(120% 120% at 90% 0%,#2C5FC0,#132E6B 62%);box-shadow:0 24px 50px -30px rgba(19,46,107,.85)}
+  .shero.en h1 span{color:#FFD36E}
+  .shero.en::before{content:"";position:absolute;inset:0;background:
+    radial-gradient(circle at 12% 18%,rgba(255,255,255,.5) 0 1.5px,transparent 2px),radial-gradient(circle at 78% 64%,rgba(255,255,255,.45) 0 1.5px,transparent 2px),
+    radial-gradient(circle at 40% 88%,rgba(255,255,255,.4) 0 1.2px,transparent 2px),radial-gradient(circle at 92% 28%,rgba(255,255,255,.5) 0 2px,transparent 2.5px);pointer-events:none}
+  .enflag{font-size:40px;line-height:1}
+  .enprog{height:8px;border-radius:99px;background:rgba(255,255,255,.18);overflow:hidden;margin-top:12px}
+  .enprog i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#FFD36E,#7CF5C4)}
+  .enprog.sm{flex:1;height:6px;margin:0;background:var(--bg2)}
+  .enpt{display:block;margin-top:6px;opacity:.85;font-size:12px}
+  .entops{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+  .entop{display:flex;flex-direction:column;align-items:flex-start;gap:2px;border:1px solid var(--line);background:var(--bg);border-radius:18px;padding:12px;cursor:pointer;text-align:left;box-shadow:var(--shadow)}
+  .entop .i{font-size:26px;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 15%,transparent);margin-bottom:4px}
+  .entop b{font:700 14.5px/1.2 var(--display)}
+  .entop small{color:var(--hint);font-size:12px}
+  .entop .pbar{display:block;width:100%;height:5px;border-radius:9px;background:var(--bg2);margin-top:6px;overflow:hidden}
+  .entop .pbar i{display:block;height:100%;background:var(--c)}
+  .acts2{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+  .acts2.c{justify-content:center}
+  .acts2.two{display:grid;grid-template-columns:1fr 1fr;transition:opacity .2s}
+  .acts2.two.dim{opacity:.45}
+  .scta.alt{background:var(--bg);color:var(--text);border:1px solid var(--line)}
+  .scta.good{background:var(--good);color:#fff}.scta.bad{background:var(--bad);color:#fff}
+  .scta.wide{display:block;width:100%;margin-top:14px;padding:14px}
+  .sib.big{width:56px;height:56px;border-radius:50%;font-size:24px}
+  .enlist{padding:4px 12px}
+  .enlist.l{background:var(--bg2);border-radius:14px;margin:12px 0;text-align:left}
+  .enw{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+  .enw:first-child{border-top:0}
+  .enw .ew{flex:1;min-width:0}
+  .enw b{font-size:16px}.enw .uz{color:var(--hint)}
+  .enw small{display:block;color:var(--hint);font-style:italic;font-size:12.5px;margin-top:2px}
+  .say{border:0;background:var(--soft);border-radius:10px;width:36px;height:36px;cursor:pointer;flex:none;font-size:16px}
+  .say.s{position:absolute;right:12px;top:12px}
+  .enbar{display:flex;align-items:center;gap:10px;font-weight:700;font-size:13.5px;margin:4px 2px 14px}
+  .fcard{display:block;width:100%;height:270px;border:0;padding:0;background:none;cursor:pointer;perspective:900px;position:relative}
+  .fcard > div{position:absolute;inset:0;border-radius:26px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:20px;
+    backface-visibility:hidden;-webkit-backface-visibility:hidden;transition:transform .5s cubic-bezier(.3,.7,.3,1);box-shadow:0 20px 40px -24px rgba(19,46,107,.7)}
+  .fcard .front{background:linear-gradient(150deg,#2C5FC0,#132E6B);color:#fff}
+  .fcard .back{background:var(--bg);border:1px solid var(--line);transform:rotateY(180deg)}
+  .fcard.flip .front{transform:rotateY(-180deg)}.fcard.flip .back{transform:rotateY(0)}
+  .fcard b{font:800 clamp(30px,9vw,44px)/1.1 var(--display);text-align:center}
+  .fcard .back b{font-size:clamp(24px,7vw,34px);color:var(--accent)}
+  .fcard i{color:var(--hint);text-align:center}
+  .fcard small{opacity:.75;font-weight:600}
+  .fcard .hint{position:absolute;bottom:16px;font-size:12.5px;opacity:.7}
+  .quiz{position:relative}
+  .qword{position:relative;background:var(--bg);border-radius:22px;padding:22px 16px;text-align:center;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:6px;border:0;width:100%}
+  .qword small{color:var(--hint);font-weight:600}
+  .qword b{font:800 clamp(24px,7vw,34px)/1.15 var(--display)}
+  .qword .hint{color:var(--hint);font-size:13px}
+  .qword.lis{font-size:54px;cursor:pointer;background:linear-gradient(150deg,#8A6AD0,#5B3FA8);color:#fff}
+  .qword.lis small{color:#fff;opacity:.8;font-size:13px}
+  .qopts{display:grid;gap:8px;margin-top:12px}
+  .qo{border:1.5px solid var(--line);background:var(--bg);border-radius:16px;padding:14px;font-weight:700;font-size:16px;cursor:pointer;text-align:left}
+  .qo.ok{border-color:var(--good);background:color-mix(in srgb,var(--good) 14%,var(--bg))}
+  .qo.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 14%,var(--bg))}
+  .qo.dim{opacity:.5}
+  .qin{width:100%;margin-top:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--text);border-radius:16px;padding:14px;font-size:20px;font-weight:700;text-align:center}
+  .qres{margin-top:12px;padding:12px;border-radius:14px;text-align:center;font-weight:700}
+  .qres.ok{background:color-mix(in srgb,var(--good) 15%,transparent);color:var(--good)}
+  .qres.bad{background:color-mix(in srgb,var(--bad) 13%,transparent)}
+  .enfin{text-align:center;padding:24px 16px}
+  .enfin .big{font-size:60px}
+  .enfin h2{font:800 28px/1.2 var(--display);margin:6px 0}
+  .enfin .acts2{justify-content:center}
 </style>
 </head>
 <body>
@@ -934,9 +1029,12 @@ function render() {
   document.documentElement.lang = LANG === "ru" ? "ru" : "uz";
   $nav.querySelectorAll("[data-t]").forEach(el => el.textContent = T(el.dataset.t));
   const inExam = route.v === "exam" || route.v === "game" || route.v === "dnk";
+  if (route.v !== "en_learn") EL = null;
+  if (route.v !== "en_quiz") EQ = null;
+  SNOW.set(!inExam); MUSIC.quiet(inExam);
   $nav.style.display = inExam ? "none" : "";
   [...$nav.children].forEach(b => b.classList.toggle("on", b.dataset.go === route.v ||
-    (b.dataset.go === "home" && ["section", "chapter", "intro", "kurslar", "natijalar", "testlar", "biz", "aloqa", "premium", "lab"].includes(route.v))));
+    (b.dataset.go === "home" && ["section", "chapter", "intro", "kurslar", "natijalar", "testlar", "biz", "aloqa", "premium", "lab", "en_topics", "en_topic", "en_learn", "en_quiz"].includes(route.v))));
   if (tg && tg.BackButton) (["home", "rating", "me"].includes(route.v) ? tg.BackButton.hide() : tg.BackButton.show());
   if (tg) { try { inExam ? tg.enableClosingConfirmation() : tg.disableClosingConfirmation(); } catch (e) {} }
   // Testning mavzuli foni (masalan, Quyosh sistemasi) — faqat shu test ochiq paytda
@@ -944,7 +1042,7 @@ function render() {
   document.documentElement.classList.toggle("th-space", !!(ct && ct.theme === "space"));
   if (route.v !== "natijalar") { const rb = document.getElementById("rbg"); if (rb) rb.remove(); clearInterval(window._rsl); }
   FX.set(route.v === "game" || route.v === "dnk" || (route.v === "natijalar" && (DATA.results_bg || []).length) || (route.v === "exam" && !(ct && ct.theme === "space")) ? "off" : ct && ct.theme === "space" ? "space" : "soft");
-  ({lab: viewLab, premium: viewPremium, testlar: viewTests, biz: viewAbout, aloqa: viewContact, kurslar: viewCourses, natijalar: viewResults, dnk: viewDnk, game: viewGame, home: viewHome, section: viewSection, chapter: viewChapter, intro: viewIntro, exam: viewExam, review: viewReview, rating: viewRating, me: viewMe})[route.v]();
+  (({en_lock: viewEnLock, en_home: viewEnglish, lab: viewLab, premium: viewPremium, testlar: viewTests, biz: viewAbout, aloqa: viewContact, kurslar: viewCourses, natijalar: viewResults, dnk: viewDnk, game: viewGame, home: viewHome, section: viewSection, chapter: viewChapter, intro: viewIntro, exam: viewExam, review: viewReview, rating: viewRating, me: viewMe, en_topics: viewEnTopics, en_topic: viewEnTopic, en_learn: viewEnLearn, en_quiz: viewEnQuiz})[enLocked() ? "en_lock" : route.v === "home" && store.get("sect", "sci") === "en" ? "en_home" : route.v] || viewEnglish)();
 }
 
 
@@ -1088,12 +1186,13 @@ function viewHome() {
   const mockOpen = DATA.open.filter(t => t.kind === "mock").length;
   const totalTests = DATA.open.filter(t => t.kind !== "battle").length;
   const res = DATA.results || [];
-  $app.innerHTML = `
+  $app.innerHTML = `${garland()}
     <header class="sbar"><div class="brand"><img src="${LOGO}" alt=""><span><b>SCIENCE PRO</b><small>Ibn Sino maktabiga tayyorlov</small></span></div>
       <span class="sbt">
         <button class="sib" id="th" aria-label="Tungi rejim">${document.documentElement.dataset.theme === "dark" ? "☀️" : "🌙"}</button>
         ${canFS() ? `<button class="sib" id="fs" aria-label="To'liq ekran">${tg.isFullscreen ? "🗗" : "⛶"}</button>` : ""}
         <button class="sib" id="mn" aria-label="Menyu">☰</button></span></header>
+    ${sectSwitch()}
     <section class="shero"><canvas id="shc"></canvas>
       <span class="eyebrow">✦ Ibn Sino va ixtisoslashtirilgan maktablarga tayyorlov</span>
       ${first ? `<div class="hi">${esc(T("hello_name", {n: first}))}</div>` : ""}
@@ -1104,6 +1203,7 @@ function viewHome() {
         <div class="hst"><div><b>${tests.length}</b><small>${T("st_done")}</small></div><div><b>${tests.length ? avg + "%" : "—"}</b><small>${T("st_avg")}</small></div>
           <div><b>${best ? T("place", {n: best}) : "—"}</b><small>${T("st_best")}</small></div></div></div>
     </section>
+    ${nyCount()}
     ${DATA.banner ? `<img class="banner-img" src="${esc(DATA.banner)}" alt="" onerror="this.remove()">` : ""}
     <div class="shd"><h2>Bo'limlar</h2><p>Kerakli bo'limni tanlang</p></div>
     <div class="stiles">
@@ -1140,15 +1240,20 @@ function viewHome() {
   const fs = document.getElementById("fs");
   if (fs) fs.onclick = () => { haptic("sel"); tg.isFullscreen ? tg.exitFullscreen() : tg.requestFullscreen(); };
   document.getElementById("rf").onclick = async () => { haptic("sel"); if (await load()) { toast(T("refreshed")); render(); } };
+  $app.querySelectorAll("[data-sect]").forEach(b => b.onclick = () => {
+    if (store.get("sect", "sci") === b.dataset.sect) return;
+    haptic("sel"); store.set("sect", b.dataset.sect); history_ = []; route = {v: "home"}; render(); window.scrollTo({top: 0});
+  });
   heroMolecules();
 }
 const stile = (k, ico, c, t, d) => `<button class="stile" style="--c:${c}" data-go2="${k}"><span class="ico">${ico}</span><b>${esc(t)}</b><small>${esc(d)}</small><span class="go">Ochish →</span></button>`;
 function goPage(k) {
+  if (k === "en" || k === "sci") { store.set("sect", k); history_ = []; route = {v: "home"}; render(); window.scrollTo({top: 0}); return; }
   if (k === "mock") return go("section", {k: "mock"});
   if (k === "game") return go("game");
   go(k);
 }
-const MENU = [["home", "🏠", "Bosh sahifa"], ["mock", "🧪", "Mock Exam"], ["testlar", "📝", "Testlar"], ["lab", "🔭", "Kosmik laboratoriya"], ["kurslar", "🎓", "Kurslar"], ["natijalar", "🏆", "Natijalar"],
+const MENU = [["home", "🏠", "Bosh sahifa"], ["sci", "🔬", "Tabiiy fan"], ["en", "🇬🇧", "Ingliz tili (bepul)"], ["mock", "🧪", "Mock Exam"], ["testlar", "📝", "Testlar"], ["lab", "🔭", "Kosmik laboratoriya"], ["kurslar", "🎓", "Kurslar"], ["natijalar", "🏆", "Natijalar"],
   ["rating", "🏅", "Reyting"], ["premium", "💎", "Premium"], ["biz", "🏫", "Maktabimiz"], ["aloqa", "💬", "Bog'lanish"], ["me", "👤", "Profil"]];
 function openMenu() {
   haptic("sel");
@@ -2947,6 +3052,730 @@ function reloadSoon() {
   [60, 200, 420].forEach(sec => setTimeout(async () => {
     if (["home", "rating", "me", "section", "chapter"].includes(route.v) && await load()) render();
   }, sec * 1000));
+}
+
+// ---------------- 🇬🇧 Ingliz tili: so'zlar bazasi (A1–A2) ----------------
+// Har qator: inglizcha | o'zbekcha | misol gap
+const EN_RAW = [
+["oila", "👨‍👩‍👧", "Oila", "#E0607E", `mother|ona|My mother is a doctor.
+father|ota|My father works in Tashkent.
+sister|opa, singil|My sister is ten years old.
+brother|aka, uka|My brother plays football.
+grandmother|buvi|My grandmother makes plov.
+grandfather|bobo|My grandfather reads books.
+parents|ota-ona|My parents love me.
+son|o'g'il|They have one son.
+daughter|qiz (farzand)|Their daughter is a student.
+uncle|amaki, tog'a|My uncle lives in Samarkand.
+aunt|amma, xola|My aunt has two cats.
+cousin|amakivachcha, xolavachcha|My cousin is my best friend.
+baby|chaqaloq|The baby is sleeping.
+husband|er (turmush o'rtoq)|Her husband is a pilot.
+wife|xotin, rafiqa|His wife is a nurse.
+family|oila|I love my family.
+child|bola|The child is happy.
+children|bolalar|The children are in the park.
+twins|egizaklar|The twins look the same.
+relative|qarindosh|We visit our relatives on holidays.`],
+["uy", "🏠", "Uy", "#2D7FC1", `house|uy|We live in a big house.
+room|xona|My room is small.
+kitchen|oshxona|Mother is in the kitchen.
+bedroom|yotoqxona|The bedroom is upstairs.
+bathroom|vannaxona|The bathroom is clean.
+door|eshik|Please close the door.
+window|deraza|Open the window, please.
+table|stol|The book is on the table.
+chair|stul|Sit on the chair.
+bed|karavot|I go to bed at ten.
+sofa|divan|The cat is on the sofa.
+lamp|chiroq|Turn on the lamp.
+wall|devor|There is a clock on the wall.
+floor|pol|The floor is wet.
+roof|tom|The roof is red.
+garden|bog'|We have apples in our garden.
+key|kalit|I can't find my key.
+cup|piyola, chashka|A cup of tea, please.
+plate|likopcha|Put the plate on the table.
+mirror|ko'zgu|She looks in the mirror.`],
+["maktab", "🏫", "Maktab", "#1F9D6B", `school|maktab|I go to school by bus.
+teacher|o'qituvchi, ustoz|Our teacher is kind.
+student|o'quvchi|He is a good student.
+classroom|sinfxona|Our classroom is bright.
+lesson|dars|The lesson starts at eight.
+book|kitob|Open your book.
+notebook|daftar|Write it in your notebook.
+pen|ruchka|Can I borrow your pen?
+pencil|qalam|I draw with a pencil.
+ruler|chizg'ich|Use a ruler to draw a line.
+bag|sumka|My bag is heavy.
+desk|parta|Put your books on the desk.
+board|doska|The teacher writes on the board.
+homework|uy vazifasi|I do my homework every day.
+exam|imtihon|The exam is on Monday.
+answer|javob|Do you know the answer?
+question|savol|Can I ask a question?
+library|kutubxona|We read in the library.
+break|tanaffus|We play during the break.
+mark|baho|I got a good mark.`],
+["ovqat", "🍎", "Ovqat", "#E08A1E", `bread|non|We eat bread every day.
+water|suv|Drink more water.
+milk|sut|The milk is cold.
+tea|choy|I drink green tea.
+apple|olma|An apple a day is good for you.
+egg|tuxum|I eat two eggs for breakfast.
+meat|go'sht|Plov has meat and rice.
+rice|guruch|Rice is white.
+soup|sho'rva|The soup is hot.
+cheese|pishloq|I like cheese.
+butter|sariyog'|Put butter on the bread.
+sugar|shakar|No sugar, please.
+salt|tuz|Pass me the salt, please.
+potato|kartoshka|I like fried potatoes.
+tomato|pomidor|Tomatoes are red.
+grapes|uzum|Uzbek grapes are sweet.
+melon|qovun|This melon is very sweet.
+breakfast|nonushta|I have breakfast at seven.
+lunch|tushlik|We have lunch at school.
+dinner|kechki ovqat|Dinner is ready!`],
+["hayvon", "🐾", "Hayvonlar", "#8A6AD0", `dog|it|The dog is in the garden.
+cat|mushuk|My cat is white.
+horse|ot|The horse runs fast.
+cow|sigir|The cow gives milk.
+sheep|qo'y|There are many sheep on the farm.
+chicken|tovuq|The chicken lays eggs.
+bird|qush|The bird is singing.
+fish|baliq|Fish live in water.
+rabbit|quyon|The rabbit likes carrots.
+lion|sher|The lion is the king of animals.
+tiger|yo'lbars|Tigers have stripes.
+elephant|fil|An elephant is very big.
+monkey|maymun|The monkey eats bananas.
+bear|ayiq|The bear sleeps in winter.
+wolf|bo'ri|The wolf lives in the forest.
+fox|tulki|The fox is clever.
+camel|tuya|Camels live in the desert.
+snake|ilon|Be careful, it's a snake!
+bee|ari|Bees make honey.
+butterfly|kapalak|The butterfly is beautiful.`],
+["rang", "🎨", "Rang va shakl", "#D2466E", `colour|rang|What colour is your bag?
+red|qizil|The apple is red.
+blue|ko'k|The sky is blue.
+green|yashil|The grass is green.
+yellow|sariq|The sun is yellow.
+black|qora|My bag is black.
+white|oq|Snow is white.
+orange|to'q sariq|I have an orange T-shirt.
+pink|pushti|She likes pink flowers.
+purple|binafsha|Some grapes are purple.
+brown|jigarrang|The bear is brown.
+grey|kulrang|The sky is grey today.
+circle|doira|Draw a circle.
+square|kvadrat|A square has four sides.
+triangle|uchburchak|A triangle has three corners.
+big|katta|An elephant is big.
+small|kichik|A mouse is small.
+long|uzun|The river is long.
+short|qisqa, past (bo'y)|My hair is short.
+dark|qorong'i, to'q|It is dark at night.`],
+["tana", "💪", "Tana", "#C2526B", `head|bosh|My head hurts.
+eye|ko'z|She has blue eyes.
+ear|quloq|I hear with my ears.
+nose|burun|The clown has a red nose.
+mouth|og'iz|Open your mouth, please.
+tooth|tish|I have a bad tooth.
+hair|soch|Her hair is long.
+face|yuz|Wash your face.
+hand|qo'l (kaft)|Raise your hand.
+arm|qo'l (bilak)|He broke his arm.
+leg|oyoq|My leg is tired.
+foot|oyoq panjasi|My foot hurts.
+finger|barmoq|I have ten fingers.
+heart|yurak|The heart pumps blood.
+back|orqa, bel|My back hurts.
+neck|bo'yin|A giraffe has a long neck.
+knee|tizza|I hurt my knee.
+shoulder|yelka|Put your bag on your shoulder.
+stomach|qorin, oshqozon|My stomach is full.
+blood|qon|Blood is red.`],
+["kiyim", "👕", "Kiyim", "#0E8FA3", `shirt|ko'ylak|He wears a white shirt.
+T-shirt|futbolka|This T-shirt is new.
+trousers|shim|My trousers are blue.
+dress|ko'ylak (ayollar)|She has a beautiful dress.
+skirt|yubka|Her skirt is long.
+jacket|kurtka|Wear your jacket, it's cold.
+coat|palto|Put on your coat.
+hat|shapka, shlyapa|I wear a hat in winter.
+cap|kepka|He wears a cap.
+shoes|tufli, poyabzal|My shoes are black.
+boots|etik|I wear boots in the snow.
+socks|paypoq|Where are my socks?
+gloves|qo'lqop|Gloves keep my hands warm.
+scarf|sharf|Her scarf is red.
+sweater|sviter|This sweater is warm.
+jeans|jinsi shim|I like jeans.
+uniform|maktab formasi|We wear a school uniform.
+pocket|cho'ntak|The key is in my pocket.
+button|tugma|A button is missing.
+belt|kamar|His belt is brown.`],
+["havo", "⛅", "Ob-havo va fasllar", "#4F8FE0", `weather|ob-havo|What's the weather like today?
+sun|quyosh|The sun is shining.
+rain|yomg'ir|I don't like rain.
+snow|qor|Children play in the snow.
+wind|shamol|The wind is strong.
+cloud|bulut|There are no clouds today.
+hot|issiq|Summer is hot in Uzbekistan.
+cold|sovuq|It is cold in winter.
+warm|iliq|Spring is warm.
+cool|salqin|The evening is cool.
+spring|bahor|Flowers grow in spring.
+summer|yoz|We swim in summer.
+autumn|kuz|Leaves fall in autumn.
+winter|qish|Winter is my favourite season.
+storm|bo'ron|There is a storm tonight.
+sunny|quyoshli|It's a sunny day.
+rainy|yomg'irli|Take an umbrella, it's rainy.
+umbrella|soyabon|I have a red umbrella.
+ice|muz|The ice is slippery.
+temperature|harorat|The temperature is five degrees.`],
+["vaqt", "⏰", "Vaqt", "#5B7A2E", `day|kun|Have a nice day!
+week|hafta|There are seven days in a week.
+month|oy (vaqt)|January is the first month.
+year|yil|Happy New Year!
+today|bugun|Today is Monday.
+tomorrow|ertaga|See you tomorrow.
+yesterday|kecha (o'tgan kun)|I was at home yesterday.
+morning|ertalab|I get up early in the morning.
+afternoon|tushdan keyin|We play in the afternoon.
+evening|kechqurun|We watch TV in the evening.
+night|tun|Good night!
+hour|soat (60 daqiqa)|The lesson is one hour long.
+minute|daqiqa|Wait a minute, please.
+Monday|dushanba|School starts on Monday.
+Friday|juma|We have a test on Friday.
+Sunday|yakshanba|We rest on Sunday.
+weekend|dam olish kunlari|What do you do at the weekend?
+early|erta|I wake up early.
+late|kech|Don't be late!
+always|doim|I always do my homework.`],
+["kasb", "👩‍⚕️", "Kasblar", "#0E6E61", `job|ish, kasb|What is your job?
+doctor|shifokor|The doctor helps sick people.
+nurse|hamshira|The nurse is very kind.
+driver|haydovchi|My uncle is a taxi driver.
+farmer|fermer, dehqon|The farmer grows cotton.
+cook|oshpaz|The cook makes delicious food.
+engineer|muhandis|She wants to be an engineer.
+pilot|uchuvchi|The pilot flies a plane.
+police officer|politsiyachi|The police officer helps people.
+builder|quruvchi|Builders build houses.
+scientist|olim|A scientist works in a lab.
+artist|rassom|The artist paints pictures.
+singer|qo'shiqchi|She is a famous singer.
+dentist|tish shifokori|I go to the dentist twice a year.
+programmer|dasturchi|Programmers write code.
+shop assistant|sotuvchi|The shop assistant is friendly.
+vet|veterinar|The vet helps animals.
+firefighter|o't o'chiruvchi|Firefighters are brave.
+lawyer|huquqshunos|Her father is a lawyer.
+journalist|jurnalist|The journalist writes news.`],
+["shahar", "🏙️", "Shahar", "#E07A3E", `city|shahar|Tashkent is a big city.
+street|ko'cha|I live on Navoi Street.
+shop|do'kon|The shop opens at nine.
+market|bozor|We buy fruit at the market.
+hospital|kasalxona|The hospital is near my house.
+park|park, xiyobon|Let's go to the park.
+bank|bank|The bank is closed on Sunday.
+bus|avtobus|I take the bus to school.
+car|mashina|My father has a white car.
+train|poyezd|The train is fast.
+bridge|ko'prik|The bridge is over the river.
+museum|muzey|We visited the museum.
+mosque|masjid|There is a big mosque in our city.
+restaurant|restoran|We had dinner at a restaurant.
+pharmacy|dorixona|Buy medicine at the pharmacy.
+airport|aeroport|The airport is far from here.
+station|bekat, vokzal|The bus station is near.
+left|chap|Turn left.
+right|o'ng|Turn right at the bank.
+near|yaqin|My school is near my house.`],
+["feil", "🏃", "Fe'llar", "#2D7FC1", `go|bormoq|I go to school.
+come|kelmoq|Come here, please.
+eat|yemoq|We eat at seven.
+drink|ichmoq|I drink milk.
+read|o'qimoq|I read books every day.
+write|yozmoq|Write your name.
+speak|gapirmoq|Do you speak English?
+listen|tinglamoq|Listen to the teacher.
+see|ko'rmoq|I can see the mountains.
+play|o'ynamoq|We play football.
+run|yugurmoq|He runs fast.
+swim|suzmoq|I can swim.
+sleep|uxlamoq|Babies sleep a lot.
+open|ochmoq|Open the door.
+close|yopmoq|Close your books.
+buy|sotib olmoq|I want to buy a new phone.
+help|yordam bermoq|Can you help me?
+learn|o'rganmoq|I learn English.
+know|bilmoq|I know the answer.
+want|xohlamoq|I want some water.`],
+["sifat", "😊", "Sifatlar", "#D9901F", `good|yaxshi|This is a good book.
+bad|yomon|The weather is bad today.
+happy|xursand|I am happy today.
+sad|xafa, g'amgin|Why are you sad?
+beautiful|chiroyli|What a beautiful flower!
+new|yangi|I have a new phone.
+old|eski, keksa|This house is very old.
+young|yosh|My aunt is young.
+fast|tez|The car is fast.
+slow|sekin|The turtle is slow.
+easy|oson|This test is easy.
+difficult|qiyin|Maths is difficult for me.
+clean|toza|My room is clean.
+dirty|iflos|Your shoes are dirty.
+cheap|arzon|This pen is cheap.
+expensive|qimmat|The phone is expensive.
+strong|kuchli|He is very strong.
+tired|charchagan|I am tired after school.
+hungry|och (qorni och)|I'm hungry. Let's eat!
+kind|mehribon|My grandmother is very kind.`],
+["fan", "🔬", "Fan so'zlari", "#0F7C6E", `science|fan (tabiiy fan)|Science is my favourite subject.
+cell|hujayra|All living things are made of cells.
+plant|o'simlik|Plants need water and light.
+root|ildiz|Roots take water from the soil.
+leaf|barg|The leaf is green.
+seed|urug'|A seed grows into a plant.
+flower|gul|Bees visit flowers.
+soil|tuproq|Plants grow in soil.
+energy|energiya|The Sun gives us energy.
+light|yorug'lik|Light travels very fast.
+magnet|magnit|A magnet attracts iron.
+force|kuch|Gravity is a force.
+planet|sayyora|Earth is a planet.
+star|yulduz|The Sun is a star.
+Moon|Oy (osmondagi)|The Moon goes around the Earth.
+Earth|Yer (sayyora)|We live on the Earth.
+oxygen|kislorod|We breathe oxygen.
+experiment|tajriba|We did an experiment in the lab.
+microscope|mikroskop|We look at cells under a microscope.
+food chain|oziq zanjiri|Grass is the first link in a food chain.`],
+["yangiyil", "🎄", "Qish va Yangi yil", "#C62F3E", `New Year|Yangi yil|Happy New Year!
+holiday|bayram, ta'til|The winter holiday starts soon.
+gift|sovg'a|Thank you for the gift!
+snowman|qor odam|Let's make a snowman!
+Father Frost|Qorbobo|Father Frost brings gifts.
+Snow Maiden|Qorqiz|The Snow Maiden helps Father Frost.
+fireworks|mushakbozlik|We watch fireworks at midnight.
+celebrate|nishonlamoq|We celebrate New Year with our family.
+fir tree|archa|We decorate the fir tree.
+decorate|bezamoq|Let's decorate the room.
+candle|sham|Light the candle.
+midnight|yarim tun|The clock strikes midnight.
+wish|tilak|Make a wish!
+party|bazm|We have a party tonight.
+cake|tort|Mum made a big cake.
+sledge|chana|Children ride a sledge.
+snowflake|qor uchquni|Every snowflake is different.
+frost|ayoz|There is frost on the window.
+skate|konkida uchmoq|We skate on the ice.
+card|tabriknoma|I wrote a New Year card.`],
+];
+const EN = EN_RAW.map(([id, ico, name, c, raw]) => ({id, ico, name, c,
+  w: raw.split("\n").map(l => { const [en, uz, ex] = l.split("|"); return {en, uz, ex, t: id}; })}));
+const EN_ALL = EN.flatMap(t => t.w);
+
+// ================= 🎄 Yangi yil: qor, gulchambar, sanoq, musiqa =================
+// 15-yanvargacha yoqiq turadi, keyin o'zi o'chadi
+const NY = {end: new Date(2027, 0, 15).getTime(), target: new Date(2027, 0, 1).getTime()};
+const nyOn = () => Date.now() < NY.end;
+const garland = () => nyOn() ? `<div class="garl" aria-hidden="true">${Array.from({length: 18}, (_, i) => `<i style="--d:${(i % 4) * .35}s"></i>`).join("")}</div>` : "";
+function nyCount() {
+  if (!nyOn()) return "";
+  const ms = NY.target - Date.now();
+  if (ms <= 0) return `<div class="nyc"><span>🎆</span><div><b>Yangi yil muborak!</b><small>2027-yil sizga omad va yangi bilimlar olib kelsin ✨</small></div></div>`;
+  const d = Math.floor(ms / 864e5), h = Math.floor(ms / 36e5) % 24, m = Math.floor(ms / 6e4) % 60;
+  return `<div class="nyc"><span>🎄</span><div><b>Yangi yilgacha</b><small>2027-yil yaqinlashmoqda</small></div>
+    <div class="nyt"><div><b>${d}</b><small>kun</small></div><div><b>${h}</b><small>soat</small></div><div><b>${m}</b><small>daqiqa</small></div></div></div>`;
+}
+
+// Qor yog'ishi — butun ilova ustida, bosishlarga xalaqit bermaydi
+const SNOW = (() => {
+  const cv = document.createElement("canvas"); cv.id = "snow"; cv.setAttribute("aria-hidden", "true");
+  const ctx = cv.getContext("2d");
+  let W = 0, H = 0, F = [], raf = 0, last = 0, on = false;
+  const reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function size() {
+    const dpr = Math.min(2, devicePixelRatio || 1); W = innerWidth; H = innerHeight;
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const n = Math.round(Math.min(90, Math.max(35, W * H / 9000)));
+    F = Array.from({length: n}, () => flake(true));
+  }
+  function flake(any) {
+    const r = Math.random() < .15 ? 2.6 + Math.random() * 2.4 : .9 + Math.random() * 1.8;
+    return {x: Math.random() * W, y: any ? Math.random() * H : -10, r, vy: 18 + r * 14 + Math.random() * 12, ph: Math.random() * 6.28, sw: 10 + Math.random() * 20, o: .45 + Math.random() * .5};
+  }
+  function frame(now) {
+    raf = requestAnimationFrame(frame);
+    if (now - last < 33) return;
+    const dt = Math.min(.1, (now - last) / 1000); last = now;
+    ctx.clearRect(0, 0, W, H);
+    const dark = document.documentElement.dataset.theme === "dark";
+    for (const f of F) {
+      f.y += f.vy * dt; f.ph += dt * .9;
+      const x = f.x + Math.sin(f.ph) * f.sw;
+      if (f.y > H + 10) Object.assign(f, flake(false));
+      ctx.globalAlpha = f.o * (dark ? .9 : .95);
+      ctx.fillStyle = dark ? "#fff" : "#fff";
+      ctx.shadowColor = dark ? "rgba(255,255,255,.6)" : "rgba(60,120,160,.55)"; ctx.shadowBlur = f.r > 2.5 ? 6 : 3;
+      ctx.beginPath(); ctx.arc(x, f.y, f.r, 0, 7); ctx.fill();
+    }
+    ctx.globalAlpha = 1; ctx.shadowBlur = 0;
+  }
+  function set(v) {
+    v = v && !reduce && nyOn() && store.get("ny:snow", true);
+    if (v === on) return; on = v;
+    if (!v) { cancelAnimationFrame(raf); raf = 0; cv.remove(); return; }
+    document.body.appendChild(cv); size(); last = 0; raf = requestAnimationFrame(frame);
+  }
+  addEventListener("resize", () => { if (on) size(); });
+  document.addEventListener("visibilitychange", () => {
+    if (!on) return;
+    if (document.hidden) { cancelAnimationFrame(raf); raf = 0; } else if (!raf) raf = requestAnimationFrame(frame);
+  });
+  return {set};
+})();
+
+// Yangi yil musiqasi — Web Audio bilan o'zimiz chalamiz (fayl yuklanmaydi, internet sarflanmaydi).
+// Kuylar: "Jingle Bells" (J. Pierpont, 1857) va "We Wish You a Merry Christmas" (xalq kuyi) — mualliflik huquqi muddati o'tgan.
+const MUSIC = (() => {
+  const N = {C4: 261.63, D4: 293.66, E4: 329.63, F4: 349.23, "F#4": 369.99, G4: 392, A4: 440, B4: 493.88, C5: 523.25, D5: 587.33, E5: 659.25, G3: 196, C3: 130.81, F3: 174.61, D3: 146.83, A3: 220};
+  const song = s => s.trim().split(/\s+/).map(x => { const [n, b] = x.split(":"); return [n, +b]; });
+  const SONGS = [
+    {bpm: 168, bell: true, m: song(`E4:1 E4:1 E4:2 E4:1 E4:1 E4:2 E4:1 G4:1 C4:1.5 D4:.5 E4:4 F4:1 F4:1 F4:1.5 F4:.5 F4:1 E4:1 E4:1 E4:.5 E4:.5
+      E4:1 D4:1 D4:1 E4:1 D4:2 G4:2 E4:1 E4:1 E4:2 E4:1 E4:1 E4:2 E4:1 G4:1 C4:1.5 D4:.5 E4:4 F4:1 F4:1 F4:1.5 F4:.5 F4:1 E4:1 E4:1 E4:.5 E4:.5
+      G4:1 G4:1 F4:1 D4:1 C4:4 R:2`),
+      bass: song(`C3:4 C3:4 C3:4 C3:4 F3:4 C3:4 D3:4 G3:4 C3:4 C3:4 C3:4 C3:4 F3:4 C3:4 G3:4 C3:4 R:2`)},
+    {bpm: 150, bell: false, m: song(`D4:1 G4:1 G4:.5 A4:.5 G4:.5 F#4:.5 E4:1 E4:1 E4:1 A4:1 A4:.5 B4:.5 A4:.5 G4:.5 F#4:1 D4:1 D4:1
+      B4:1 B4:.5 C5:.5 B4:.5 A4:.5 G4:1 E4:1 D4:.5 D4:.5 E4:1 A4:1 F#4:1 G4:2 R:3`),
+      bass: song(`R:1 G3:3 C3:3 D3:3 D3:3 G3:3 C3:3 D3:3 G3:2 R:3`)},
+  ];
+  let ac = null, gain = null, playing = false, si = 0, next = 0, idx = 0, bidx = 0, bnext = 0, timer = 0, paused = false;
+  const want = () => store.get("ny:music", true) && nyOn();
+  function note(f, t, dur, vol, type) {
+    const o = ac.createOscillator(), g = ac.createGain(), o2 = ac.createOscillator();
+    o.type = type || "sine"; o.frequency.value = f; o2.type = "sine"; o2.frequency.value = f * 2;
+    const g2 = ac.createGain(); g2.gain.value = .25;
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .012); g.gain.exponentialRampToValueAtTime(.0008, t + Math.max(.25, dur * 1.6));
+    o.connect(g); o2.connect(g2); g2.connect(g); g.connect(gain);
+    o.start(t); o2.start(t); o.stop(t + dur * 1.7 + .05); o2.stop(t + dur * 1.7 + .05);
+  }
+  function jingle(t) {          // qo'ng'iroqcha (shaqildoq) — qisqa shovqin
+    const len = .06, buf = ac.createBuffer(1, Math.floor(ac.sampleRate * len), ac.sampleRate), d = buf.getChannelData(0);
+    for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / d.length, 3);
+    const s = ac.createBufferSource(), hp = ac.createBiquadFilter(), g = ac.createGain();
+    hp.type = "highpass"; hp.frequency.value = 6000; g.gain.value = .05; s.buffer = buf;
+    s.connect(hp); hp.connect(g); g.connect(gain); s.start(t);
+  }
+  function tick() {
+    if (!ac || !playing) return;
+    const S = SONGS[si], beat = 60 / S.bpm, ahead = ac.currentTime + .25;
+    while (next < ahead) {
+      const [n, b] = S.m[idx];
+      if (n !== "R") note(N[n], next, b * beat, .16, "triangle");
+      if (S.bell && Math.abs((next / beat) % 1) < .01) jingle(next);
+      next += b * beat; idx++;
+      if (idx >= S.m.length) { idx = 0; bidx = 0; si = (si + 1) % SONGS.length; const s2 = SONGS[si]; bnext = next; return void (timer = setTimeout(tick, 60)); }
+    }
+    while (bnext < ahead && bidx < S.bass.length) {
+      const [n, b] = S.bass[bidx];
+      if (n !== "R") note(N[n], bnext, b * beat * .5, .07, "sine");
+      bnext += b * beat; bidx++;
+    }
+    timer = setTimeout(tick, 60);
+  }
+  function start() {
+    if (playing || paused || !want()) return;
+    try {
+      ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+      if (!gain) { gain = ac.createGain(); gain.gain.value = .55; gain.connect(ac.destination); }
+      ac.resume();
+    } catch (e) { return; }
+    playing = true; next = bnext = ac.currentTime + .1; idx = bidx = 0; tick(); btn();
+  }
+  function stop() { playing = false; clearTimeout(timer); if (ac) try { ac.suspend(); } catch (e) {} btn(); }
+  function toggle() { haptic("sel"); store.set("ny:music", !store.get("ny:music", true)); want() ? start() : stop(); toast(want() ? "🎵 Musiqa yoqildi" : "🔇 Musiqa o'chirildi"); }
+  // Brauzer musiqani faqat birinchi bosishdan keyin ruxsat beradi
+  const first = () => { start(); removeEventListener("pointerdown", first, true); };
+  addEventListener("pointerdown", first, true);
+  document.addEventListener("visibilitychange", () => { if (document.hidden) { if (playing) { stop(); paused = "hid"; } } else if (paused === "hid") { paused = false; start(); } });
+  let $b = null;
+  function btn() {
+    if (!nyOn()) { if ($b) $b.remove(); return; }
+    if (!$b) { $b = document.createElement("button"); $b.id = "mus"; $b.setAttribute("aria-label", "Musiqa"); $b.onclick = e => { e.stopPropagation(); toggle(); }; document.body.appendChild($b); }
+    $b.textContent = playing ? "🎵" : "🔇"; $b.classList.toggle("on", playing);
+  }
+  // Test, Battle va DNK paytida musiqa va qor jim turadi
+  function quiet(q) { if (q) { if (playing) { stop(); paused = "q"; } else if (!paused) paused = "q"; } else if (paused === "q") { paused = false; start(); } btn(); if ($b) $b.style.display = q ? "none" : ""; }
+  return {quiet, start, btn};
+})();
+
+// ================= 🇬🇧 Ingliz tili bo'limi (bepul) =================
+// Kirish paroli bilan. Kod bir marta to'g'ri kiritilsa, shu telefonda eslab qolinadi.
+const EN_PIN_H = "9eb4";
+const pinHash = x => { let h = 7; for (const c of String(x)) h = (h * 131 + c.charCodeAt(0)) % 65521; return h.toString(16); };
+const enLocked = () => !store.get("en:ok", false) && ((route.v === "home" && store.get("sect", "sci") === "en") || String(route.v).startsWith("en_"));
+function viewEnLock() {
+  $app.innerHTML = `${enHeader("English — so'z boyligi")}${sectSwitch()}
+    <div class="card enfin"><div class="big">🔐</div><h2>Ingliz tili bo'limi</h2>
+      <p>Kirish uchun ustoz bergan parolni kiriting.</p>
+      <input class="qin" id="enpin" type="password" inputmode="numeric" autocomplete="off" maxlength="8" placeholder="••••">
+      <div class="qres bad" id="enbad" style="display:none">❌ Parol noto'g'ri</div>
+      <button class="scta wide" id="enok">Kirish</button></div>`;
+  bindChrome();
+  const inp = document.getElementById("enpin"), ok = () => {
+    if (pinHash(inp.value.trim()) === EN_PIN_H) { haptic("success"); store.set("en:ok", true); render(); }
+    else { haptic("error"); document.getElementById("enbad").style.display = ""; inp.value = ""; inp.focus(); }
+  };
+  document.getElementById("enok").onclick = ok; inp.onkeydown = e => { if (e.key === "Enter") ok(); };
+  setTimeout(() => inp.focus(), 80);
+}
+const EN_SRS = () => store.get("en:srs", {});
+const enKnown = w => (EN_SRS()[w.en] || {}).b >= 2;
+const enSeen = w => !!EN_SRS()[w.en];
+const BOXDAYS = [0, 1, 3, 7, 16, 35];
+function enMark(w, ok) {
+  const s = EN_SRS(), r = s[w.en] || {b: 0, due: 0};
+  r.b = ok ? Math.min(5, r.b + 1) : 0;
+  r.due = Date.now() + (ok ? BOXDAYS[r.b] * 864e5 - 36e5 : 6e5);
+  s[w.en] = r; store.set("en:srs", s); enXP(ok ? 5 : 1);
+}
+function enXP(n) {
+  store.set("en:xp", store.get("en:xp", 0) + n);
+  const days = store.get("en:days", []), today = new Date().toDateString();
+  if (!days.includes(today)) { days.push(today); store.set("en:days", days.slice(-60)); }
+}
+function enStreak() {
+  const days = new Set(store.get("en:days", [])); let n = 0;
+  for (let d = new Date(); days.has(d.toDateString()); d.setDate(d.getDate() - 1)) n++;
+  return n;
+}
+const enDue = () => { const s = EN_SRS(), now = Date.now(); return EN_ALL.filter(w => s[w.en] && s[w.en].due <= now); };
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+// Ovoz: telefonning o'z ovoz sintezatori (internet kerak emas)
+let EN_VOICE = null;
+function enVoices() {
+  try { const v = speechSynthesis.getVoices(); EN_VOICE = v.find(x => /en[-_]US/i.test(x.lang) && /Google|Samantha|Natural/i.test(x.name)) || v.find(x => /^en/i.test(x.lang)) || null; } catch (e) {}
+}
+if (window.speechSynthesis) { enVoices(); speechSynthesis.onvoiceschanged = enVoices; }
+const canSpeak = () => !!window.speechSynthesis && typeof SpeechSynthesisUtterance !== "undefined";
+function say(text, rate = .85) {
+  if (!canSpeak()) { toast("Bu qurilmada ovoz o'qish ishlamaydi 😔"); return; }
+  try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text); u.lang = "en-US"; if (EN_VOICE) u.voice = EN_VOICE; u.rate = rate; speechSynthesis.speak(u); } catch (e) {}
+}
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+function enHeader(title) {
+  return `${garland()}<header class="sbar"><div class="brand"><img src="${LOGO}" alt=""><span><b>SCIENCE PRO</b><small>${esc(title)}</small></span></div>
+    <span class="sbt"><button class="sib" id="th" aria-label="Tungi rejim">${document.documentElement.dataset.theme === "dark" ? "☀️" : "🌙"}</button>
+    <button class="sib" id="mn" aria-label="Menyu">☰</button></span></header>`;
+}
+const sectSwitch = () => {
+  const s = store.get("sect", "sci");
+  return `<div class="sect" role="tablist"><button role="tab" data-sect="sci" class="${s === "sci" ? "on" : ""}">🔬 Tabiiy fan</button>
+    <button role="tab" data-sect="en" class="${s === "en" ? "on" : ""}">🇬🇧 Ingliz tili <em>bepul</em></button></div>`;
+};
+function bindChrome() {
+  $app.querySelectorAll("[data-sect]").forEach(b => b.onclick = () => {
+    if (store.get("sect", "sci") === b.dataset.sect) return;
+    haptic("sel"); store.set("sect", b.dataset.sect); history_ = []; route = {v: "home"}; render(); window.scrollTo({top: 0});
+  });
+  const th = document.getElementById("th");
+  if (th) th.onclick = () => { haptic("sel"); store.set("theme", document.documentElement.dataset.theme === "dark" ? "light" : "dark"); applyTheme(); render(); };
+  const mn = document.getElementById("mn"); if (mn) mn.onclick = openMenu;
+}
+
+function viewEnglish() {
+  const s = EN_SRS(), known = EN_ALL.filter(enKnown).length, seen = Object.keys(s).length, due = enDue().length;
+  const xp = store.get("en:xp", 0), streak = enStreak();
+  const ing = DATA.open.filter(t => t.kind === "ingliz").length;
+  $app.innerHTML = `${enHeader("English — so'z boyligi")}
+    ${sectSwitch()}
+    <section class="shero en"><span class="eyebrow">🎁 Hozircha hammasi bepul</span>
+      <h1>Ingliz tili — <span>har kuni 10 ta so'z</span></h1>
+      <p class="lead">${EN_ALL.length} ta kerakli so'z, ${EN.length} ta mavzu: yodlash kartalari, test, eshitish va imlo mashqlari.</p>
+      <div class="acts"><button class="scta light" id="enGo">${due ? `Takrorlash (${due}) ✦` : "Yodlashni boshlash ✦"}</button><button class="scta ghost" id="enTop">Mavzular</button></div>
+      <div class="hcard"><span class="enflag">🇬🇧</span>
+        <div class="hst"><div><b>${known}</b><small>yodlangan so'z</small></div><div><b>${streak}🔥</b><small>kun ketma-ket</small></div><div><b>${xp}</b><small>XP ball</small></div></div></div>
+      <div class="enprog"><i style="width:${Math.round(100 * known / EN_ALL.length)}%"></i></div>
+      <small class="enpt">${known} / ${EN_ALL.length} so'z · ${seen - known > 0 ? `${seen - known} tasi yodlanmoqda` : "boshlang!"}</small>
+    </section>
+    ${nyCount()}
+    <div class="shd"><h2>Mashqlar</h2><p>Har biri — 10 ta savol, XP ball yig'iladi</p></div>
+    <div class="stiles">
+      ${stile("en_learn", "🃏", "#2D7FC1", "Yodlash kartalari", due ? `${due} ta so'z takrorlashni kutyapti` : "Yangi so'zlarni o'rganing")}
+      ${stile("en_quiz:tr", "✅", "#1F9D6B", "So'z testi", "Tarjimasini toping")}
+      ${stile("en_quiz:listen", "🎧", "#8A6AD0", "Eshitib top", "So'zni eshiting, tanlang")}
+      ${stile("en_quiz:spell", "✍️", "#E08A1E", "Imlo", "So'zni inglizcha yozing")}
+      ${SR ? stile("en_quiz:speak", "🎤", "#D2466E", "Talaffuz", "So'zni ovoz chiqarib ayting") : ""}
+      ${stile("en_topics", "📚", "#0E6E61", "Lug'at", `${EN.length} ta mavzu, ${EN_ALL.length} so'z`)}
+      ${stile("ingliz", "📝", "var(--c-ingliz)", "Ingliz tili testlari", ing ? `${ing} ta ochiq test` : "SUPER 100 va boshqalar")}
+    </div>
+    <div class="shd"><h2>Mavzular</h2><button class="more" data-go2="en_topics">Barchasi ›</button></div>
+    <div class="entops">${EN.slice(0, 6).map(enTopicBtn).join("")}</div>
+    <footer>🎄 Yangi yil bilan! · ${T("updated", {d: esc(DATA.updated)})}</footer>`;
+  bindChrome(); enBind();
+  document.getElementById("enGo").onclick = () => { haptic("sel"); go("en_learn"); };
+  document.getElementById("enTop").onclick = () => { haptic("sel"); go("en_topics"); };
+}
+function enTopicBtn(t) {
+  const k = t.w.filter(enKnown).length;
+  return `<button class="entop" style="--c:${t.c}" data-top="${t.id}"><span class="i">${t.ico}</span><b>${esc(t.name)}</b>
+    <small>${k}/${t.w.length} yodlangan</small><span class="pbar"><i style="width:${100 * k / t.w.length}%"></i></span></button>`;
+}
+function enBind() {
+  $app.querySelectorAll("[data-go2]").forEach(b => b.onclick = () => {
+    haptic("sel"); const k = b.dataset.go2;
+    if (k === "ingliz") return go("section", {k: "ingliz"});
+    if (k.startsWith("en_quiz:")) return go("en_quiz", {mode: k.split(":")[1]});
+    go(k);
+  });
+  $app.querySelectorAll("[data-top]").forEach(b => b.onclick = () => { haptic("sel"); go("en_topic", {t: b.dataset.top}); });
+}
+function viewEnTopics() {
+  $app.innerHTML = `<div class="titlebar" style="--c:#2D7FC1"><div class="badge" style="font-size:22px">📚</div><h1>Lug'at — mavzular</h1></div>
+    <p class="meta" style="margin:6px 4px 0">Mavzuni oching: so'zlar, tarjima va misollar. 🔊 tugmasi — talaffuz.</p>
+    <div class="entops" style="margin-top:14px">${EN.map(enTopicBtn).join("")}</div>`;
+  enBind();
+}
+function viewEnTopic() {
+  const t = EN.find(x => x.id === route.t) || EN[0], s = EN_SRS();
+  $app.innerHTML = `<div class="titlebar" style="--c:${t.c}"><div class="badge" style="font-size:22px">${t.ico}</div><h1>${esc(t.name)}</h1></div>
+    <div class="acts2"><button class="scta" id="tl">🃏 Yodlash</button><button class="scta alt" id="tq">✅ Test</button><button class="scta alt" id="ts">✍️ Imlo</button></div>
+    <div class="card enlist">${t.w.map((w, i) => `<div class="enw">
+      <button class="say" data-say="${i}" aria-label="Talaffuz">🔊</button>
+      <div class="ew"><b>${esc(w.en)}</b> <span class="uz">— ${esc(w.uz)}</span><small>${esc(w.ex)}</small></div>
+      <span class="st">${(s[w.en] || {}).b >= 2 ? "✅" : s[w.en] ? "🟡" : ""}</span></div>`).join("")}</div>
+    <p class="meta" style="text-align:center">✅ yodlangan · 🟡 yodlanmoqda</p>`;
+  $app.querySelectorAll("[data-say]").forEach(b => b.onclick = () => { const w = t.w[+b.dataset.say]; say(w.en); });
+  document.getElementById("tl").onclick = () => go("en_learn", {t: t.id});
+  document.getElementById("tq").onclick = () => go("en_quiz", {mode: "tr", t: t.id});
+  document.getElementById("ts").onclick = () => go("en_quiz", {mode: "spell", t: t.id});
+}
+
+// 🃏 Yodlash kartalari (Leitner usuli: bilsangiz — keyinroq, bilmasangiz — tezda qayta)
+let EL = null;
+function viewEnLearn() {
+  if (!EL || EL.key !== JSON.stringify(route)) {
+    const pool = route.t ? (EN.find(x => x.id === route.t) || EN[0]).w : EN_ALL;
+    const due = shuffle(enDue().filter(w => pool.includes(w))), fresh = pool.filter(w => !enSeen(w));
+    const q = due.concat(fresh).slice(0, 10);
+    EL = {key: JSON.stringify(route), q: q.length ? q : shuffle(pool).slice(0, 10), i: 0, flip: false, ok: 0, done: []};
+  }
+  const w = EL.q[EL.i];
+  if (!w) {
+    $app.innerHTML = `<div class="card enfin"><div class="big">🎉</div><h2>Barakalla!</h2>
+      <p>${EL.ok} ta so'zni bildingiz, ${EL.done.length - EL.ok} tasini yana takrorlaymiz.</p>
+      <div class="acts2"><button class="scta" id="again">Yana 10 ta</button><button class="scta alt" id="quiz">✅ Test ishlash</button></div></div>`;
+    document.getElementById("again").onclick = () => { EL = null; render(); };
+    document.getElementById("quiz").onclick = () => { history_.pop(); go("en_quiz", {mode: "tr", t: route.t}); };
+    return;
+  }
+  const t = EN.find(x => x.id === w.t);
+  $app.innerHTML = `<div class="enbar"><span>${EL.i + 1} / ${EL.q.length}</span><div class="enprog sm"><i style="width:${100 * EL.i / EL.q.length}%"></i></div><span>${t.ico}</span></div>
+    <button class="fcard ${EL.flip ? "flip" : ""}" id="fc">
+      <div class="front"><small>${esc(t.name)}</small><b>${esc(w.en)}</b><span class="hint">👆 bosing — tarjimasi</span></div>
+      <div class="back"><b>${esc(w.uz)}</b><i>${esc(w.ex)}</i><span class="hint">${esc(w.en)}</span></div></button>
+    <div class="acts2 c"><button class="sib big" id="sp" aria-label="Talaffuz">🔊</button></div>
+    <div class="acts2 two ${EL.flip ? "" : "dim"}"><button class="scta bad" id="no">🔁 Bilmayman</button><button class="scta good" id="yes">✅ Bilaman</button></div>`;
+  const fc = document.getElementById("fc");
+  fc.onclick = () => { haptic("sel"); EL.flip = !EL.flip; fc.classList.toggle("flip", EL.flip); $app.querySelector(".two").classList.toggle("dim", !EL.flip); if (EL.flip) say(w.en); };
+  document.getElementById("sp").onclick = () => say(w.en);
+  const ans = ok => {
+    haptic(ok ? "success" : "warning"); enMark(w, ok); EL.done.push(w); if (ok) EL.ok++;
+    else if (EL.q.filter(x => x === w).length < 2) EL.q.push(w);      // bilmagan so'z oxirida yana chiqadi
+    EL.i++; EL.flip = false; render();
+  };
+  document.getElementById("yes").onclick = () => ans(true);
+  document.getElementById("no").onclick = () => ans(false);
+  setTimeout(() => say(w.en), 250);
+}
+
+// ✅ Test / 🎧 Eshitish / ✍️ Imlo / 🎤 Talaffuz
+let EQ = null;
+const QNAME = {tr: "So'z testi", listen: "Eshitib top", spell: "Imlo", speak: "Talaffuz"};
+function enMakeQuiz(mode, tid) {
+  let pool = tid ? (EN.find(x => x.id === tid) || EN[0]).w : EN_ALL.filter(enSeen);
+  if (pool.length < 10) pool = pool.concat(shuffle(EN_ALL.filter(w => !pool.includes(w))).slice(0, 10 - pool.length + 10));
+  return shuffle(pool).slice(0, 10).map((w, i) => {
+    const dir = mode === "tr" ? (i % 2 ? "uz" : "en") : mode === "listen" ? "uz" : null;
+    const others = shuffle(EN_ALL.filter(x => x.en !== w.en && x.uz !== w.uz && (x.t === w.t || Math.random() < .3))).slice(0, 3);
+    return {w, dir, opts: mode === "tr" || mode === "listen" ? shuffle([w, ...others]) : null};
+  });
+}
+function viewEnQuiz() {
+  const mode = route.mode || "tr";
+  if (!EQ || EQ.key !== JSON.stringify(route)) EQ = {key: JSON.stringify(route), q: enMakeQuiz(mode, route.t), i: 0, ok: 0, picked: null, wrong: []};
+  if ((mode === "listen") && !canSpeak()) {
+    $app.innerHTML = `<div class="card"><div class="empty">🎧 Bu qurilmada ovoz o'qish ishlamaydi. «So'z testi» yoki «Imlo» ni sinab ko'ring.</div></div>`; return;
+  }
+  const it = EQ.q[EQ.i];
+  if (!it) {
+    const pct = Math.round(100 * EQ.ok / EQ.q.length);
+    $app.innerHTML = `<div class="card enfin"><div class="big">${pct >= 80 ? "🏆" : pct >= 50 ? "👍" : "📚"}</div>
+      <h2>${EQ.ok} / ${EQ.q.length}</h2><p>${pct >= 80 ? "Zo'r natija! Yangi yil sovg'asi — +" + EQ.ok * 10 + " XP 🎁" : pct >= 50 ? "Yaxshi! Yana bir oz mashq qiling." : "Kartalar bilan takrorlab, qayta urinib ko'ring."}</p>
+      ${EQ.wrong.length ? `<div class="enlist l">${EQ.wrong.map(w => `<div class="enw"><button class="say" data-say="${esc(w.en)}">🔊</button><div class="ew"><b>${esc(w.en)}</b> <span class="uz">— ${esc(w.uz)}</span></div></div>`).join("")}</div>` : ""}
+      <div class="acts2"><button class="scta" id="again">Qayta ishlash</button><button class="scta alt" id="home">🏠 Bosh sahifa</button></div></div>`;
+    $app.querySelectorAll("[data-say]").forEach(b => b.onclick = () => say(b.dataset.say));
+    document.getElementById("again").onclick = () => { EQ = null; render(); };
+    document.getElementById("home").onclick = () => { history_ = []; route = {v: "home"}; render(); };
+    return;
+  }
+  const w = it.w, head = `<div class="enbar"><span>${QNAME[mode]} · ${EQ.i + 1}/${EQ.q.length}</span><div class="enprog sm"><i style="width:${100 * EQ.i / EQ.q.length}%"></i></div><span>✅ ${EQ.ok}</span></div>`;
+  let body = "";
+  if (mode === "tr" || mode === "listen") {
+    const ask = mode === "listen" ? `<button class="qword lis" id="sp">🔊<small>Qayta eshitish</small></button>`
+      : `<div class="qword"><small>${it.dir === "en" ? "Tarjimasini toping" : "Inglizchasini toping"}</small><b>${esc(it.dir === "en" ? w.en : w.uz)}</b>${it.dir === "en" ? `<button class="say s" id="sp">🔊</button>` : ""}</div>`;
+    body = `${ask}<div class="qopts">${it.opts.map((o, i) => {
+      const lab = it.dir === "en" ? o.uz : o.en;
+      const cls = EQ.picked == null ? "" : o === w ? "ok" : EQ.picked === i ? "bad" : "dim";
+      return `<button class="qo ${cls}" data-o="${i}">${esc(lab)}</button>`; }).join("")}</div>`;
+  } else if (mode === "spell") {
+    body = `<div class="qword"><small>Inglizcha yozing</small><b>${esc(w.uz)}</b><span class="hint">${w.en.length} ta harf · "${esc(w.en[0])}…" bilan boshlanadi</span></div>
+      <input class="qin" id="qin" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="so'zni yozing…" value="${esc(EQ.typed || "")}" ${EQ.picked != null ? "disabled" : ""}>
+      ${EQ.picked != null ? `<div class="qres ${EQ.picked ? "ok" : "bad"}">${EQ.picked ? "✅ To'g'ri!" : `❌ To'g'risi: <b>${esc(w.en)}</b>`}</div>` : `<button class="scta wide" id="chk">Tekshirish</button>`}`;
+  } else {
+    body = `<div class="qword"><small>Ovoz chiqarib ayting</small><b>${esc(w.en)}</b><span class="hint">${esc(w.uz)}</span><button class="say s" id="sp">🔊</button></div>
+      ${EQ.picked != null ? `<div class="qres ${EQ.picked ? "ok" : "bad"}">${EQ.picked ? "✅ Zo'r talaffuz!" : `❌ Eshitildi: «${esc(EQ.heard || "…")}»`}</div>` : `<button class="scta wide" id="mic">🎤 Gapirish</button>`}`;
+  }
+  $app.innerHTML = head + `<div class="quiz">${body}</div>` + (EQ.picked != null ? `<button class="scta wide" id="nx">${EQ.i + 1 < EQ.q.length ? "Keyingi ›" : "Natija ›"}</button>` : "");
+  const sp = document.getElementById("sp"); if (sp) sp.onclick = () => say(w.en);
+  const done = ok => {
+    EQ.picked = ok === true ? true : ok; const right = ok === true || (typeof ok === "number" && it.opts[ok] === w);
+    if (right) { EQ.ok++; enXP(10); haptic("success"); } else { EQ.wrong.push(w); haptic("error"); }
+    enMark(w, right); render();
+  };
+  $app.querySelectorAll("[data-o]").forEach(b => b.onclick = () => { if (EQ.picked == null) done(+b.dataset.o); });
+  const qin = document.getElementById("qin");
+  if (qin && EQ.picked == null) {
+    const norm = s => s.toLowerCase().replace(/[^a-z]/g, "");
+    const chk = () => { if (!qin.value.trim()) return; EQ.typed = qin.value.trim(); done(norm(qin.value) === norm(w.en)); };
+    document.getElementById("chk").onclick = chk; qin.onkeydown = e => { if (e.key === "Enter") chk(); };
+    setTimeout(() => qin.focus(), 50);
+  }
+  const mic = document.getElementById("mic");
+  if (mic) mic.onclick = () => {
+    try {
+      const r = new SR(); r.lang = "en-US"; r.maxAlternatives = 5; mic.textContent = "🎙 Tinglayapman…"; mic.disabled = true;
+      r.onresult = e => { const alts = [...e.results[0]].map(a => a.transcript.toLowerCase().trim()); EQ.heard = alts[0];
+        done(alts.some(a => a.replace(/[^a-z ]/g, "").includes(w.en.toLowerCase()))); };
+      r.onerror = () => { mic.disabled = false; mic.textContent = "🎤 Gapirish"; toast("Mikrofon ishlamadi — ruxsat bering yoki qayta urining"); };
+      r.onend = () => { if (EQ.picked == null) { mic.disabled = false; mic.textContent = "🎤 Gapirish"; } };
+      r.start();
+    } catch (e) { toast("Bu qurilmada ovozni tanib bo'lmaydi"); }
+  };
+  const nx = document.getElementById("nx");
+  if (nx) nx.onclick = () => { EQ.i++; EQ.picked = null; EQ.heard = ""; EQ.typed = ""; render(); };
+  if (mode === "listen" && EQ.picked == null) setTimeout(() => say(w.en), 250);
+  if (mode === "tr" && it.dir === "en" && EQ.picked == null) setTimeout(() => say(w.en), 250);
 }
 
 // ---------------- Ma'lumotlarni yuklash ----------------
