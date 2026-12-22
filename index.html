@@ -1123,6 +1123,8 @@ const secName = k => { const t = T("k_" + k); return t === "k_" + k ? ((DATA.sec
 
 let DATA = null, ME = null, PROFILE = null, PREM = 0, myHash = params.get("u") || "";
 const isPrem = () => PREM > Date.now();
+// 👨‍🏫 Ustoz (bot admini): bosqich shartlari, qulflar va kodsiz — hammasi ochiq, ko'rib chiqish uchun
+const isTeacher = () => !!(DATA && myHash && (DATA.admins || []).includes(myHash));
 // Premium testlar GitHub'da emas — bot (API) orqali, faqat premium o'quvchiga beriladi
 const tsrc = t => t.premium ? `${DATA.api || ""}/p/${encodeURIComponent(AUTH)}/${t.code}/test.json` : t.src;
 let route = {v: "home"}, history_ = [];
@@ -3985,7 +3987,7 @@ const isPaidTest = code => { const t = DATA && DATA.open.find(x => x.code === co
 const inPro = () => (route.v === "home" && store.get("sect", "sci") === "pro") ||
   (["section", "chapter", "pro_dars", "pro_yozma"].includes(route.v) && PAID.includes(route.k)) ||
   (["intro", "exam", "review"].includes(route.v) && isPaidTest(route.code));
-const proLocked = () => inPro() && !store.get("pro:ok", false);
+const proLocked = () => inPro() && !store.get("pro:ok", false) && !isTeacher();
 function viewProLock() {
   $app.innerHTML = `${enHeader("💎 Pro kurs — pullik bo'lim")}${sectSwitch()}
     <div class="card enfin prolock"><div class="big">💎</div><h2>Pro kurs</h2>
@@ -4011,7 +4013,7 @@ function viewPro() {
     ${sectSwitch()}
     <section class="prohero">
       <div class="orbs"><i></i><i></i><i></i></div>
-      <span class="paytag big">💎 PULLIK KURS</span>
+      <span class="paytag big">💎 PULLIK KURS</span>${isTeacher() ? ` <span class="paytag big" style="background:#3DDC84;color:#063">👨‍🏫 Ustoz rejimi — hammasi ochiq</span>` : ""}
       <h1><span class="shine">SCIENCE PRO</span><br>Premium kurs</h1>
       <p>Har bir bob bo'yicha alohida testlar, MOCK PRO EXAM va shaxsiy natijalar tahlili.</p>
       <div class="pstats"><div><b>${total}</b><small>ochiq test</small></div><div><b>${PAID.reduce((a, k) => a + done(k), 0)}</b><small>ishlangan</small></div><div><b>${chs("kurs5") + chs("kurs6")}</b><small>bob</small></div></div>
@@ -4053,14 +4055,14 @@ function levelInfo(k, b) {
   const done = {dars: !!P.dars, yozma: !!P.yozma, test: open.some(t => isDone(t.code)) || fin.some(t => (t.results || []).some(r => ME && r[0] === ME.name))};
   const list = STAGES.filter(([s]) => has[s]).map(([s]) => s);
   let ok = true; const unlocked = {};
-  for (const s of list) { unlocked[s] = ok; ok = ok && done[s]; }
+  for (const s of list) { unlocked[s] = ok || isTeacher(); ok = ok && done[s]; }
   const stars = list.filter(s => done[s]).length;
   return {has, done, unlocked, list, stars, complete: list.length > 0 && list.every(s => done[s])};
 }
 function levels(k) {
   let prevOk = true;
   return ((DATA.chapters || {})[k] || []).map(([b, name]) => {
-    const inf = levelInfo(k, b), locked = !prevOk;
+    const inf = levelInfo(k, b), locked = !prevOk && !isTeacher();
     if (inf.list.length) prevOk = prevOk && inf.complete;
     return {b, name, ...inf, locked};
   });
@@ -4171,7 +4173,7 @@ async function viewProDars() {
   const was = progOf(k, b).dars, need = d.min || 0, ck = d.check || [];
   const kT = `pro:rt:${k}:${b}`, kE = `pro:re:${k}:${b}`, kD = `pro:cd:${k}:${b}`, kW = `pro:cw:${k}:${b}`;
   const dr = store.get(kD, []);
-  const readOk = () => was || (store.get(kT, 0) >= need && store.get(kE, false));
+  const readOk = () => was || isTeacher() || (store.get(kT, 0) >= need && store.get(kE, false));
   $app.innerHTML = `<div class="gtop"><span class="gpill">📖 1-bosqich · Mavzu matni</span></div>
     <div class="rstat" id="rstat"></div>
     <article class="card lesson"><h2>${esc(name || b + "-bob")}</h2>${renderBlocks(d.b, k, b)}</article>
@@ -4185,7 +4187,7 @@ async function viewProDars() {
   const btn = document.getElementById("ldone"), rs = document.getElementById("rstat");
   function paint() {
     const t = store.get(kT, 0), end = store.get(kE, false), ok = readOk();
-    rs.innerHTML = was ? "✅ Bosqich bajarilgan" : `<span class="${t >= need ? "ok" : ""}">⏱ O'qish: ${fmtTime(Math.min(t, need))} / ${fmtTime(need)}</span><span class="${end ? "ok" : ""}">${end ? "✅" : "⬇️"} Oxirigacha o'qish</span>`;
+    rs.innerHTML = was ? "✅ Bosqich bajarilgan" : isTeacher() ? "<span class='ok'>👨‍🏫 Ustoz rejimi — shartsiz ochiq</span>" : `<span class="${t >= need ? "ok" : ""}">⏱ O'qish: ${fmtTime(Math.min(t, need))} / ${fmtTime(need)}</span><span class="${end ? "ok" : ""}">${end ? "✅" : "⬇️"} Oxirigacha o'qish</span>`;
     const cks = document.getElementById("cks"); if (cks) cks.classList.toggle("locked", !ok);
     const wait = Math.max(0, (store.get(kW, 0) - Date.now()) / 1000);
     btn.disabled = !was && (!ok || wait > 0);
@@ -4359,7 +4361,7 @@ const rcPass = () => store.get("rc:pass", {});
 const rcBest = id => (rcPass()[id] || {}).best || 0;
 const rcDone = id => !!(rcPass()[id] || {}).ok;
 function rcRecord(id, ok, n) { const p = rcPass(); const r = p[id] || {}; r.best = Math.max(r.best || 0, ok); r.n = n; if (ok === n) r.ok = Date.now(); p[id] = r; store.set("rc:pass", p); }
-const partOpen = (u, j) => j === 0 || rcDone(u.parts[j - 1].id);
+const partOpen = (u, j) => j === 0 || isTeacher() || rcDone(u.parts[j - 1].id);
 const partOf = id => { if (!RC) return null; for (const u of RC.units) { const j = u.parts.findIndex(p => p.id === id); if (j >= 0) return {u, j, p: u.parts[j]}; } return null; };
 let RC = null, RC_LOADING = null;
 async function loadRC() {
