@@ -838,6 +838,17 @@
   .nrow p{margin:6px 0}.nin{display:flex;gap:8px;flex-wrap:wrap}.nin label{display:flex;flex-direction:column;font-size:12px;color:var(--hint);gap:3px}
   .nin input{width:110px;background:var(--bg2);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:8px;font:700 16px/1 inherit}
   .scta:disabled{opacity:.55;cursor:not-allowed}
+
+  .rparts{display:grid;gap:8px}
+  .rpart{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:18px;padding:12px;cursor:pointer;color:var(--text);box-shadow:var(--shadow)}
+  .rpart .rpn{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font:800 17px/1 var(--display);flex:none;background:var(--bg2)}
+  .rpart.cur{border:2px solid #2D7FC1}.rpart.cur .rpn{background:linear-gradient(135deg,#2C5FC0,#132E6B);color:#fff;animation:gpulse 1.6s ease-in-out infinite}
+  .rpart.done .rpn{background:linear-gradient(135deg,#FFE27A,#FFB020)}
+  .rpart.lock{opacity:.55}
+  .rpart .rt{flex:1;min-width:0;display:flex;flex-direction:column}.rpart b{font:700 15px/1.25 var(--display)}.rpart small{color:var(--hint);font-size:12px}
+  .rgoal{margin:12px 0 4px;padding:12px;border-radius:14px;background:var(--soft);font-size:14px}
+  .rgoal.ok{background:color-mix(in srgb,var(--good) 18%,transparent)}
+  .scta.pro2{background:linear-gradient(120deg,#2C5FC0,#C62F3E);color:#fff}
 </style>
 </head>
 <body>
@@ -1179,7 +1190,7 @@ function render() {
   SNOW.set(!inExam); MUSIC.quiet(inExam);
   $nav.style.display = inExam ? "none" : "";
   [...$nav.children].forEach(b => b.classList.toggle("on", b.dataset.go === route.v ||
-    (b.dataset.go === "home" && ["section", "chapter", "intro", "kurslar", "natijalar", "testlar", "biz", "aloqa", "premium", "lab", "en_topics", "en_topic", "en_learn", "en_quiz", "en_rc", "en_rcu", "pro_dars", "pro_yozma"].includes(route.v))));
+    (b.dataset.go === "home" && ["section", "chapter", "intro", "kurslar", "natijalar", "testlar", "biz", "aloqa", "premium", "lab", "en_topics", "en_topic", "en_learn", "en_quiz", "en_rc", "en_rcu", "en_rcp", "pro_dars", "pro_yozma"].includes(route.v))));
   if (tg && tg.BackButton) (["home", "rating", "me"].includes(route.v) ? tg.BackButton.hide() : tg.BackButton.show());
   if (tg) { try { inExam ? tg.enableClosingConfirmation() : tg.disableClosingConfirmation(); } catch (e) {} }
   // Testning mavzuli foni (masalan, Quyosh sistemasi) — faqat shu test ochiq paytda
@@ -1188,7 +1199,7 @@ function render() {
   const pro = inPro(); document.documentElement.classList.toggle("th-pro", pro);
   if (route.v !== "natijalar") { const rb = document.getElementById("rbg"); if (rb) rb.remove(); clearInterval(window._rsl); }
   FX.set(route.v === "game" || route.v === "dnk" || (route.v === "natijalar" && (DATA.results_bg || []).length) || (route.v === "exam" && !(ct && ct.theme === "space")) ? "off" : (ct && ct.theme === "space") || pro ? "space" : "soft");
-  (({pro_map: viewProMap, pro_level: viewProLevel, pro_dars: viewProDars, pro_yozma: viewProYozma, pro_lock: viewProLock, pro_home: viewPro, en_lock: viewEnLock, en_home: viewEnglish, lab: viewLab, premium: viewPremium, testlar: viewTests, biz: viewAbout, aloqa: viewContact, kurslar: viewCourses, natijalar: viewResults, dnk: viewDnk, game: viewGame, home: viewHome, section: viewSection, chapter: viewChapter, intro: viewIntro, exam: viewExam, review: viewReview, rating: viewRating, me: viewMe, en_topics: viewEnTopics, en_topic: viewEnTopic, en_learn: viewEnLearn, en_quiz: viewEnQuiz, en_rc: viewEnRC, en_rcu: viewEnRCU})[enLocked() ? "en_lock" : proLocked() ? "pro_lock" : route.v === "home" && store.get("sect", "sci") === "en" ? "en_home"
+  (({pro_map: viewProMap, pro_level: viewProLevel, pro_dars: viewProDars, pro_yozma: viewProYozma, pro_lock: viewProLock, pro_home: viewPro, en_lock: viewEnLock, en_home: viewEnglish, lab: viewLab, premium: viewPremium, testlar: viewTests, biz: viewAbout, aloqa: viewContact, kurslar: viewCourses, natijalar: viewResults, dnk: viewDnk, game: viewGame, home: viewHome, section: viewSection, chapter: viewChapter, intro: viewIntro, exam: viewExam, review: viewReview, rating: viewRating, me: viewMe, en_topics: viewEnTopics, en_topic: viewEnTopic, en_learn: viewEnLearn, en_quiz: viewEnQuiz, en_rc: viewEnRC, en_rcu: viewEnRCU, en_rcp: viewEnRCP})[enLocked() ? "en_lock" : proLocked() ? "pro_lock" : route.v === "home" && store.get("sect", "sci") === "en" ? "en_home"
     : route.v === "home" && store.get("sect", "sci") === "pro" ? "pro_home"
     : route.v === "section" && GAME_KINDS.includes(route.k) ? "pro_map" : route.v === "chapter" && GAME_KINDS.includes(route.k) ? "pro_level" : route.v] || viewEnglish)();
 }
@@ -3860,8 +3871,9 @@ function enMakeQuiz(mode, tid) {
   let pool = tid ? tw.filter(w => mode === "tr" || !w.idi) : EN_ALL.filter(enSeen);
   if (pool.length < 10) pool = pool.concat(shuffle(EN_ALL.filter(w => !pool.includes(w))).slice(0, 10 - pool.length + 10));
   const sameT = w => tw.filter(x => x.en !== w.en && x.uz !== w.uz && !!x.idi === !!w.idi);
-  return shuffle(pool).slice(0, 10).map((w, i) => {
-    const dir = mode === "tr" ? (i % 2 ? "uz" : "en") : mode === "listen" ? "uz" : null;
+  const isPart = !!(tid && (EN.find(x => x.id === tid) || {}).part);
+  return shuffle(pool).slice(0, isPart ? pool.length : 10).map((w, i) => {
+    const dir = mode === "tr" ? (isPart ? (Math.random() < .5 ? "uz" : "en") : (i % 2 ? "uz" : "en")) : mode === "listen" ? "uz" : null;
     const st = sameT(w);
     const others = (st.length >= 3 ? shuffle(st) : shuffle(BASE.filter(x => x.en !== w.en && x.uz !== w.uz && (x.t === w.t || Math.random() < .3)))).slice(0, 3);
     return {w, dir, opts: mode === "tr" || mode === "listen" ? shuffle([w, ...others]) : null};
@@ -3877,6 +3889,22 @@ function viewEnQuiz() {
   const it = EQ.q[EQ.i];
   if (!it) {
     const pct = Math.round(100 * EQ.ok / EQ.q.length);
+    const PI = route.t && partOf(route.t);
+    if (PI && mode === "tr") {
+      const n = EQ.q.length, perfect = EQ.ok === n, had = rcDone(PI.p.id);
+      if (!EQ.rec) { rcRecord(PI.p.id, EQ.ok, n); EQ.rec = true; if (perfect) { haptic("success"); confetti(); } }
+      const nxt = PI.u.parts[PI.j + 1];
+      $app.innerHTML = `<div class="card enfin"><div class="big">${perfect ? "🏆" : pct >= 80 ? "💪" : "📚"}</div>
+        <h2>${EQ.ok} / ${n}</h2>
+        <p>${perfect ? (nxt ? `Xatosiz! 🎉 <b>${esc(nxt.name)}</b> ochildi 🔓` : "Xatosiz! 🎉 Unit to'liq o'tildi 👑") : `${n - EQ.ok} ta xato. Keyingi bosqich faqat <b>xatosiz</b> natijada ochiladi — xato so'zlarni takrorlab, qayta ishlang 💪`}</p>
+        ${EQ.wrong.length ? `<div class="enlist l">${EQ.wrong.map(w => `<div class="enw"><button class="say" data-say="${esc(w.en)}">🔊</button><div class="ew"><b>${esc(w.en)}</b> <span class="uz">— ${esc(w.uz)}</span></div></div>`).join("")}</div>` : ""}
+        <div class="acts2">${perfect && nxt ? `<button class="scta pro2" id="nxt">Keyingi bosqich ›</button>` : `<button class="scta" id="again">🔁 Qayta ishlash</button>`}<button class="scta alt" id="home">‹ Bosqichlar</button></div></div>`;
+      $app.querySelectorAll("[data-say]").forEach(b => b.onclick = () => say(b.dataset.say));
+      const ag = document.getElementById("again"); if (ag) ag.onclick = () => { EQ = null; render(); };
+      const nx = document.getElementById("nxt"); if (nx) nx.onclick = () => { history_.pop(); route = {v: "en_rcp", t: nxt.id}; render(); };
+      document.getElementById("home").onclick = () => { history_ = [{v: "home"}, {v: "en_rc"}]; route = {v: "en_rcu", t: PI.u.id}; render(); };
+      return;
+    }
     $app.innerHTML = `<div class="card enfin"><div class="big">${pct >= 80 ? "🏆" : pct >= 50 ? "👍" : "📚"}</div>
       <h2>${EQ.ok} / ${EQ.q.length}</h2><p>${pct >= 80 ? "Zo'r natija! Yangi yil sovg'asi — +" + EQ.ok * 10 + " XP 🎁" : pct >= 50 ? "Yaxshi! Yana bir oz mashq qiling." : "Kartalar bilan takrorlab, qayta urinib ko'ring."}</p>
       ${EQ.wrong.length ? `<div class="enlist l">${EQ.wrong.map(w => `<div class="enw"><button class="say" data-say="${esc(w.en)}">🔊</button><div class="ew"><b>${esc(w.en)}</b> <span class="uz">— ${esc(w.uz)}</span></div></div>`).join("")}</div>` : ""}
@@ -4241,6 +4269,12 @@ async function flushYozma() {
 }
 
 // ================= 📘 Reading Challenge 1 — kitob lug'ati (20 unit) =================
+const rcPass = () => store.get("rc:pass", {});
+const rcBest = id => (rcPass()[id] || {}).best || 0;
+const rcDone = id => !!(rcPass()[id] || {}).ok;
+function rcRecord(id, ok, n) { const p = rcPass(); const r = p[id] || {}; r.best = Math.max(r.best || 0, ok); r.n = n; if (ok === n) r.ok = Date.now(); p[id] = r; store.set("rc:pass", p); }
+const partOpen = (u, j) => j === 0 || rcDone(u.parts[j - 1].id);
+const partOf = id => { if (!RC) return null; for (const u of RC.units) { const j = u.parts.findIndex(p => p.id === id); if (j >= 0) return {u, j, p: u.parts[j]}; } return null; };
 let RC = null, RC_LOADING = null;
 async function loadRC() {
   if (RC) return RC;
@@ -4256,6 +4290,14 @@ async function loadRC() {
       .concat(u.extra.map(([p, uz]) => ({en: p, uz, ex: "", t: id, idi: true})));
     u.id = id; u.allW = u.all.map(i => W[i]);
     if (!EN.find(x => x.id === id)) EN.push({id, ico: "📘", name: `Unit ${u.n}: ${u.title}`, c: "#2D7FC1", w: learn, hidden: true});
+    // 🎮 bosqichlar: 50 tadan so'z (qoldiq 20 tadan kam bo'lsa — oldingisiga qo'shiladi), oxirida iboralar
+    const ws = learn.filter(w => !w.idi), chunks = [];
+    for (let i = 0; i < ws.length; i += 50) chunks.push(ws.slice(i, i + 50));
+    if (chunks.length > 1 && chunks[chunks.length - 1].length < 20) chunks[chunks.length - 2].push(...chunks.pop());
+    const idi = learn.filter(w => w.idi);
+    u.parts = chunks.map((c, j) => ({id: `${id}-p${j}`, name: `${j + 1}-bosqich`, w: c, from: j ? chunks.slice(0, j).reduce((a, x) => a + x.length, 0) + 1 : 1}));
+    if (idi.length) u.parts.push({id: `${id}-p${chunks.length}`, name: "⭐ Iboralar", w: idi, idi: true});
+    u.parts.forEach(pt => { pt.w = pt.w.map(w => ({...w, t: pt.id})); if (!EN.find(x => x.id === pt.id)) EN.push({id: pt.id, ico: "📘", name: `Unit ${u.n} · ${pt.name}`, c: "#2D7FC1", w: pt.w, hidden: true, part: true}); });
   });
   RC = d; return RC;
 }
@@ -4270,9 +4312,9 @@ function viewEnRC() {
     $app.innerHTML = `<div class="titlebar" style="--c:#2D7FC1"><div class="badge" style="font-size:22px">📘</div><h1>Reading Challenge 1</h1></div>
       <p class="meta" style="margin:6px 4px 12px">20 ta unit · ${tot} ta so'z tarjimasi bilan · iboralar · kartalar va testlar</p>
       <div class="rclist">${d.units.map(u => {
-        const T_ = rcTopic(u.id), k = T_.w.filter(enKnown).length, n = T_.w.length;
-        return `<button class="rcu" data-u="${u.id}"><span class="rn">${u.n}</span><span class="rt"><b>${esc(u.title)}</b>
-          <small>${u.all.length} so'z · ${u.idioms.length} ibora · ${k}/${n} yodlangan</small><span class="pbar"><i style="width:${100 * k / n}%"></i></span></span><span class="chev">›</span></button>`;
+        const dn = u.parts.filter(p => rcDone(p.id)).length, n = u.parts.length;
+        return `<button class="rcu" data-u="${u.id}"><span class="rn">${dn === n ? "👑" : u.n}</span><span class="rt"><b>${esc(u.title)}</b>
+          <small>${u.all.length} so'z · ${n} bosqich · ${dn}/${n} o'tilgan</small><span class="pbar"><i style="width:${100 * dn / n}%"></i></span></span><span class="chev">›</span></button>`;
       }).join("")}</div>`;
     $app.querySelectorAll("[data-u]").forEach(b => b.onclick = () => { haptic("sel"); go("en_rcu", {t: b.dataset.u}); });
   });
@@ -4280,13 +4322,17 @@ function viewEnRC() {
 function viewEnRCU() {
   if (!RC) { $app.innerHTML = `<div class="card"><div class="empty">${T("loading")}</div></div>`; loadRC().then(() => { if (route.v === "en_rcu") render(); }); return; }
   const u = RC.units.find(x => x.id === route.t) || RC.units[0], top = rcTopic(u.id), s = EN_SRS();
-  const tab = route.tab || "all";
+  const tab = route.tab || "parts";
   const list = tab === "all" ? u.allW : tab === "idi" ? [] : top.w.filter(w => !w.idi);
   $app.innerHTML = `<div class="titlebar" style="--c:#2D7FC1"><div class="badge">${u.n}</div><div><div class="meta">Reading Challenge 1</div><h1>${esc(u.title)}</h1></div></div>
-    <div class="acts2"><button class="scta" id="tl">🃏 Yodlash</button><button class="scta alt" id="tq">✅ Test</button><button class="scta alt" id="ts">✍️ Imlo</button><button class="scta alt" id="tlis">🎧 Eshitish</button></div>
-    <div class="seg" id="rtab"><button data-tab="all" class="${tab === "all" ? "on" : ""}">Barcha so'zlar (${u.all.length})</button>
+    <div class="seg" id="rtab"><button data-tab="parts" class="${tab === "parts" ? "on" : ""}">🎮 Bosqichlar</button><button data-tab="all" class="${tab === "all" ? "on" : ""}">So'zlar (${u.all.length})</button>
       <button data-tab="idi" class="${tab === "idi" ? "on" : ""}">Iboralar (${u.idioms.length + u.extra.length})</button></div>
-    ${tab === "idi" ? `<div class="card enlist">${u.idioms.map(([i, m, uz, ctx]) => `<div class="enw"><button class="say" data-say="${esc(i.replace(/\(.*?\)/g, ""))}">🔊</button>
+    ${tab === "parts" ? `<p class="meta" style="margin:10px 4px">Har bosqichda 50 tagacha so'z. Viktorinani <b>xatosiz</b> ishlasangiz — keyingi bosqich ochiladi 🔓</p>
+      <div class="rparts">${u.parts.map((pt, j) => { const op = partOpen(u, j), dn = rcDone(pt.id), best = rcBest(pt.id);
+        return `<button class="rpart ${dn ? "done" : op ? "cur" : "lock"}" data-p="${pt.id}"><span class="rpn">${dn ? "⭐" : op ? (pt.idi ? "💬" : j + 1) : "🔒"}</span>
+          <span class="rt"><b>${esc(pt.name)}</b><small>${pt.idi ? pt.w.length + " ta ibora" : `${pt.from}–${pt.from + pt.w.length - 1}-so'zlar (${pt.w.length} ta)`}${best ? ` · eng yaxshi: ${best}/${pt.w.length}` : ""}</small></span>
+          <span class="chev">${op ? "›" : ""}</span></button>`; }).join("")}</div>`
+    : tab === "idi" ? `<div class="card enlist">${u.idioms.map(([i, m, uz, ctx]) => `<div class="enw"><button class="say" data-say="${esc(i.replace(/\(.*?\)/g, ""))}">🔊</button>
         <div class="ew"><b>${esc(i)}</b> <span class="uz">— ${esc(uz)}</span><small>${esc(m)}${ctx ? " · «" + esc(ctx.replace(/[[\]]/g, "")) + "»" : ""}</small></div><span class="st">⭐</span></div>`).join("")}
         ${u.extra.map(([p, uz]) => `<div class="enw"><button class="say" data-say="${esc(p)}">🔊</button><div class="ew"><b>${esc(p)}</b> <span class="uz">— ${esc(uz)}</span></div></div>`).join("")}</div>
         <p class="meta" style="text-align:center">⭐ — kitobdagi iboralar (Idiomatic Expressions)</p>`
@@ -4295,10 +4341,25 @@ function viewEnRCU() {
         <p class="meta" style="text-align:center">So'zlar kitob sahifasida kelgan tartibda · ✅ yodlangan · 🟡 yodlanmoqda</p>`}`;
   $app.querySelectorAll("[data-say]").forEach(b => b.onclick = () => say(b.dataset.say));
   $app.querySelectorAll("[data-tab]").forEach(b => b.onclick = () => { haptic("sel"); route.tab = b.dataset.tab; render(); });
-  document.getElementById("tl").onclick = () => go("en_learn", {t: u.id});
-  document.getElementById("tq").onclick = () => go("en_quiz", {mode: "tr", t: u.id});
-  document.getElementById("ts").onclick = () => go("en_quiz", {mode: "spell", t: u.id});
-  document.getElementById("tlis").onclick = () => go("en_quiz", {mode: "listen", t: u.id});
+  $app.querySelectorAll("[data-p]").forEach(b => b.onclick = () => {
+    if (b.classList.contains("lock")) { haptic("warning"); toast("🔒 Avval oldingi bosqich viktorinasini xatosiz ishlang"); return; }
+    haptic("sel"); go("en_rcp", {t: b.dataset.p});
+  });
+}
+function viewEnRCP() {
+  if (!RC) { $app.innerHTML = `<div class="card"><div class="empty">${T("loading")}</div></div>`; loadRC().then(() => { if (route.v === "en_rcp") render(); }); return; }
+  const P = partOf(route.t); if (!P) { back(); return; }
+  const {u, j, p} = P, s = EN_SRS(), n = p.w.length, best = rcBest(p.id), dn = rcDone(p.id);
+  $app.innerHTML = `<div class="titlebar" style="--c:#2D7FC1"><div class="badge">${p.idi ? "💬" : j + 1}</div><div><div class="meta">Unit ${u.n}: ${esc(u.title)}</div><h1>${esc(p.name)}</h1></div></div>
+    <div class="rgoal ${dn ? "ok" : ""}">${dn ? `⭐ Bosqich o'tildi! ${j + 1 < u.parts.length ? "Keyingi bosqich ochiq." : "Unit tugadi 👑"}` : `🎯 Maqsad: ${n} talik viktorinani <b>xatosiz</b> ishlash${best ? ` · hozircha eng yaxshi: <b>${best}/${n}</b>` : ""}`}</div>
+    <div class="acts2"><button class="scta pro2" id="pq">🏁 ${n} talik viktorina</button><button class="scta alt" id="pl">🃏 Kartalar</button>${p.idi ? "" : `<button class="scta alt" id="ps">✍️ Imlo</button>`}</div>
+    <div class="card enlist">${p.w.map((w, i) => `<div class="enw"><span class="rnum">${(p.from || 1) + i}</span><button class="say" data-say="${esc(w.en.replace(/\(.*?\)/g, ""))}">🔊</button>
+      <div class="ew"><b>${esc(w.en)}</b> <span class="uz">— ${esc(w.uz)}</span></div><span class="st">${(s[w.en] || {}).b >= 2 ? "✅" : s[w.en] ? "🟡" : ""}</span></div>`).join("")}</div>
+    <p class="meta" style="text-align:center">Avval so'zlarni o'qib chiqing, kartalar bilan yodlang, keyin viktorina ishlang.</p>`;
+  $app.querySelectorAll("[data-say]").forEach(b => b.onclick = () => say(b.dataset.say));
+  document.getElementById("pq").onclick = () => go("en_quiz", {mode: "tr", t: p.id});
+  document.getElementById("pl").onclick = () => go("en_learn", {t: p.id});
+  const ps = document.getElementById("ps"); if (ps) ps.onclick = () => go("en_quiz", {mode: "spell", t: p.id});
 }
 
 // ---------------- Ma'lumotlarni yuklash ----------------
