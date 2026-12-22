@@ -753,6 +753,69 @@
   .scta.pro{background:linear-gradient(120deg,#FF5FA2,#7C5CFF);color:#fff}
   :root.th-pro .qimg,:root.th-pro .rimg,:root.th-pro .cimg{background:#fff;border-radius:10px}
   :root.th-pro .chap .num,:root.th-pro .badge{background:linear-gradient(135deg,#FF5FA2,#7C5CFF)!important;color:#fff!important}
+
+  /* ===== 🎮 Pro kurs: level xaritasi ===== */
+  .gstat{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 2px 6px;font-weight:800}
+  .gstat > span{background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:6px 12px}
+  .gstat .scta{margin-left:auto;padding:9px 14px}
+  .gmap{position:relative;padding:10px 0 6px;margin-top:6px}
+  .gmap::before{content:"";position:absolute;left:50%;top:30px;bottom:30px;width:6px;margin-left:-3px;border-radius:9px;
+    background:repeating-linear-gradient(180deg,rgba(255,255,255,.35) 0 10px,transparent 10px 20px)}
+  .gnode{position:relative;display:flex;align-items:center;gap:12px;margin:0 0 18px;width:50%}
+  .gnode.l{flex-direction:row-reverse;text-align:right;margin-right:50%;padding-right:0}
+  .gnode.r{margin-left:50%}
+  .gnode.l .gball{margin-right:-34px}.gnode.r .gball{margin-left:-34px}
+  .gball{width:68px;height:68px;border-radius:50%;flex:none;border:0;cursor:pointer;position:relative;z-index:1;
+    font:800 24px/1 var(--display);color:#fff;display:grid;place-items:center;
+    background:linear-gradient(145deg,#8B7BD8,#5B4BB0);box-shadow:inset 0 -6px 0 rgba(0,0,0,.25),0 10px 22px -10px rgba(0,0,0,.8)}
+  .gnode.done .gball{background:linear-gradient(145deg,#FFE27A,#FFB020);color:#5A3A00}
+  .gnode.cur .gball{background:linear-gradient(145deg,#FF5FA2,#7C5CFF);animation:gpulse 1.6s ease-in-out infinite}
+  .gnode.lock .gball,.gnode.soon .gball{background:linear-gradient(145deg,#4A4466,#2E2A48);color:#B9AEE6;font-size:22px}
+  .gnode.soon .gball{opacity:.6}
+  @keyframes gpulse{0%,100%{box-shadow:inset 0 -6px 0 rgba(0,0,0,.25),0 0 0 0 rgba(255,95,162,.6)}50%{box-shadow:inset 0 -6px 0 rgba(0,0,0,.25),0 0 0 14px rgba(255,95,162,0)}}
+  .glab{min-width:0;flex:1}
+  .glab b{display:block;font:700 13.5px/1.25 var(--display)}
+  .glab small{color:#FFD36E;letter-spacing:2px;font-size:14px}
+  .gnode.lock .glab small,.gnode.soon .glab small{color:var(--hint);letter-spacing:0;font-size:12px}
+  .gstars{display:flex;justify-content:center;gap:6px;margin:12px 0 4px;font-size:34px;color:rgba(255,255,255,.2)}
+  .gstars .on{color:#FFD36E;text-shadow:0 0 14px rgba(255,211,110,.7)}
+  .gwin{margin:10px 0;padding:12px;border-radius:16px;text-align:center;font-weight:800;background:linear-gradient(90deg,rgba(255,211,110,.25),rgba(255,95,162,.25))}
+  .gsteps{display:grid;gap:12px;margin-top:10px;position:relative}
+  .gstep{display:flex;align-items:center;gap:14px;width:100%;text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:22px;padding:14px;cursor:pointer;color:var(--text);backdrop-filter:blur(12px)}
+  .gstep .gn{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-size:24px;flex:none;background:rgba(255,255,255,.08)}
+  .gstep.cur{border-color:rgba(255,95,162,.6);box-shadow:0 0 0 3px rgba(255,95,162,.18)}
+  .gstep.cur .gn{background:linear-gradient(135deg,#FF5FA2,#7C5CFF)}
+  .gstep.done .gn{background:linear-gradient(135deg,#FFE27A,#FFB020);color:#5A3A00;font-weight:900}
+  .gstep.lock,.gstep.soon{opacity:.55}
+  .gstep .gt{flex:1;min-width:0;display:flex;flex-direction:column}
+  .gstep small{color:var(--hint);font-weight:700;font-size:11.5px;text-transform:uppercase;letter-spacing:.5px}
+  .gstep b{font:800 17px/1.25 var(--display)}
+  .gstep em{font-style:normal;color:var(--hint);font-size:12.5px}
+  .gtop{margin:2px 0 10px}
+  .gpill{display:inline-block;font-weight:800;font-size:12.5px;padding:6px 12px;border-radius:999px;background:linear-gradient(90deg,#FF5FA2,#7C5CFF);color:#fff}
+  .lesson h2{font:800 22px/1.25 var(--display);margin:0 0 10px}
+  .lesson h3{font:800 17px/1.3 var(--display);margin:18px 0 6px;color:#FFD36E}
+  .lesson p{margin:0 0 10px;line-height:1.6}
+  .lesson ul{margin:0 0 10px;padding-left:20px}
+  .lesson img{display:block;max-width:100%;margin:10px auto}
+  .ltab{overflow-x:auto;margin:10px 0}.ltab table{border-collapse:collapse;width:100%;font-size:14px}
+  .ltab td,.ltab th{border:1px solid var(--line);padding:6px 8px;text-align:left}
+  .yq .yqt{margin-bottom:8px;line-height:1.5}
+  .yq img{display:block;max-width:100%;margin:6px 0 10px}
+  .yq textarea{width:100%;min-height:76px;resize:vertical;border:1.5px solid var(--line);background:rgba(255,255,255,.06);color:var(--text);border-radius:14px;padding:10px 12px;font:inherit}
+  .yq textarea:focus{outline:none;border-color:#FF5FA2}
+  .confetti{position:fixed;inset:0;pointer-events:none;z-index:60;overflow:hidden}
+  .confetti i{position:absolute;top:-12px;left:var(--x);width:9px;height:14px;background:var(--c);border-radius:2px;transform:rotate(var(--r));animation:cf 2.2s var(--d) cubic-bezier(.2,.6,.4,1) forwards}
+  @keyframes cf{to{transform:translateY(105vh) rotate(calc(var(--r) + 540deg))}}
+
+
+  .rclist{display:grid;gap:8px}
+  .rcu{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:18px;padding:12px;cursor:pointer;box-shadow:var(--shadow)}
+  .rcu .rn{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font:800 16px/1 var(--display);color:#fff;background:linear-gradient(135deg,#2C5FC0,#132E6B);flex:none}
+  .rcu .rt{flex:1;min-width:0;display:flex;flex-direction:column}
+  .rcu b{font:700 15px/1.25 var(--display)}.rcu small{color:var(--hint);font-size:12px}
+  .rcu .pbar{display:block;height:5px;border-radius:9px;background:var(--bg2);margin-top:6px;overflow:hidden}.rcu .pbar i{display:block;height:100%;background:#2D7FC1}
+  .rnum{width:28px;color:var(--hint);font-size:12px;text-align:right;flex:none}
 </style>
 </head>
 <body>
@@ -1094,7 +1157,7 @@ function render() {
   SNOW.set(!inExam); MUSIC.quiet(inExam);
   $nav.style.display = inExam ? "none" : "";
   [...$nav.children].forEach(b => b.classList.toggle("on", b.dataset.go === route.v ||
-    (b.dataset.go === "home" && ["section", "chapter", "intro", "kurslar", "natijalar", "testlar", "biz", "aloqa", "premium", "lab", "en_topics", "en_topic", "en_learn", "en_quiz"].includes(route.v))));
+    (b.dataset.go === "home" && ["section", "chapter", "intro", "kurslar", "natijalar", "testlar", "biz", "aloqa", "premium", "lab", "en_topics", "en_topic", "en_learn", "en_quiz", "en_rc", "en_rcu", "pro_dars", "pro_yozma"].includes(route.v))));
   if (tg && tg.BackButton) (["home", "rating", "me"].includes(route.v) ? tg.BackButton.hide() : tg.BackButton.show());
   if (tg) { try { inExam ? tg.enableClosingConfirmation() : tg.disableClosingConfirmation(); } catch (e) {} }
   // Testning mavzuli foni (masalan, Quyosh sistemasi) — faqat shu test ochiq paytda
@@ -1103,8 +1166,9 @@ function render() {
   const pro = inPro(); document.documentElement.classList.toggle("th-pro", pro);
   if (route.v !== "natijalar") { const rb = document.getElementById("rbg"); if (rb) rb.remove(); clearInterval(window._rsl); }
   FX.set(route.v === "game" || route.v === "dnk" || (route.v === "natijalar" && (DATA.results_bg || []).length) || (route.v === "exam" && !(ct && ct.theme === "space")) ? "off" : (ct && ct.theme === "space") || pro ? "space" : "soft");
-  (({pro_lock: viewProLock, pro_home: viewPro, en_lock: viewEnLock, en_home: viewEnglish, lab: viewLab, premium: viewPremium, testlar: viewTests, biz: viewAbout, aloqa: viewContact, kurslar: viewCourses, natijalar: viewResults, dnk: viewDnk, game: viewGame, home: viewHome, section: viewSection, chapter: viewChapter, intro: viewIntro, exam: viewExam, review: viewReview, rating: viewRating, me: viewMe, en_topics: viewEnTopics, en_topic: viewEnTopic, en_learn: viewEnLearn, en_quiz: viewEnQuiz})[enLocked() ? "en_lock" : proLocked() ? "pro_lock" : route.v === "home" && store.get("sect", "sci") === "en" ? "en_home"
-    : route.v === "home" && store.get("sect", "sci") === "pro" ? "pro_home" : route.v] || viewEnglish)();
+  (({pro_map: viewProMap, pro_level: viewProLevel, pro_dars: viewProDars, pro_yozma: viewProYozma, pro_lock: viewProLock, pro_home: viewPro, en_lock: viewEnLock, en_home: viewEnglish, lab: viewLab, premium: viewPremium, testlar: viewTests, biz: viewAbout, aloqa: viewContact, kurslar: viewCourses, natijalar: viewResults, dnk: viewDnk, game: viewGame, home: viewHome, section: viewSection, chapter: viewChapter, intro: viewIntro, exam: viewExam, review: viewReview, rating: viewRating, me: viewMe, en_topics: viewEnTopics, en_topic: viewEnTopic, en_learn: viewEnLearn, en_quiz: viewEnQuiz, en_rc: viewEnRC, en_rcu: viewEnRCU})[enLocked() ? "en_lock" : proLocked() ? "pro_lock" : route.v === "home" && store.get("sect", "sci") === "en" ? "en_home"
+    : route.v === "home" && store.get("sect", "sci") === "pro" ? "pro_home"
+    : route.v === "section" && GAME_KINDS.includes(route.k) ? "pro_map" : route.v === "chapter" && GAME_KINDS.includes(route.k) ? "pro_level" : route.v] || viewEnglish)();
 }
 
 
@@ -3443,6 +3507,7 @@ card|tabriknoma|I wrote a New Year card.`],
 const EN = EN_RAW.map(([id, ico, name, c, raw]) => ({id, ico, name, c,
   w: raw.split("\n").map(l => { const [en, uz, ex] = l.split("|"); return {en, uz, ex, t: id}; })}));
 const EN_ALL = EN.flatMap(t => t.w);
+const EN_BASE = EN.slice();
 
 // ================= 🎄 Yangi yil: qor, gulchambar, sanoq, musiqa =================
 // 15-yanvargacha yoqiq turadi, keyin o'zi o'chadi
@@ -3664,7 +3729,7 @@ function viewEnglish() {
     ${sectSwitch()}
     <section class="shero en"><span class="eyebrow">🎁 Hozircha hammasi bepul</span>
       <h1>Ingliz tili — <span>har kuni 10 ta so'z</span></h1>
-      <p class="lead">${EN_ALL.length} ta kerakli so'z, ${EN.length} ta mavzu: yodlash kartalari, test, eshitish va imlo mashqlari.</p>
+      <p class="lead">${EN_ALL.length} ta kerakli so'z, ${EN_BASE.length} ta mavzu: yodlash kartalari, test, eshitish va imlo mashqlari.</p>
       <div class="acts"><button class="scta light" id="enGo">${due ? `Takrorlash (${due}) ✦` : "Yodlashni boshlash ✦"}</button><button class="scta ghost" id="enTop">Mavzular</button></div>
       <div class="hcard"><span class="enflag">🇬🇧</span>
         <div class="hst"><div><b>${known}</b><small>yodlangan so'z</small></div><div><b>${streak}🔥</b><small>kun ketma-ket</small></div><div><b>${xp}</b><small>XP ball</small></div></div></div>
@@ -3679,11 +3744,12 @@ function viewEnglish() {
       ${stile("en_quiz:listen", "🎧", "#8A6AD0", "Eshitib top", "So'zni eshiting, tanlang")}
       ${stile("en_quiz:spell", "✍️", "#E08A1E", "Imlo", "So'zni inglizcha yozing")}
       ${SR ? stile("en_quiz:speak", "🎤", "#D2466E", "Talaffuz", "So'zni ovoz chiqarib ayting") : ""}
-      ${stile("en_topics", "📚", "#0E6E61", "Lug'at", `${EN.length} ta mavzu, ${EN_ALL.length} so'z`)}
+      ${stile("en_rc", "📘", "#1E4FA8", "Reading Challenge 1", DATA.rc1 ? "20 unit · kitobdagi barcha so'zlar" : "Tez orada")}
+      ${stile("en_topics", "📚", "#0E6E61", "Lug'at", `${EN_BASE.length} ta mavzu, ${EN_ALL.length} so'z`)}
       ${stile("ingliz", "📝", "var(--c-ingliz)", "Ingliz tili testlari", ing ? `${ing} ta ochiq test` : "SUPER 100 va boshqalar")}
     </div>
     <div class="shd"><h2>Mavzular</h2><button class="more" data-go2="en_topics">Barchasi ›</button></div>
-    <div class="entops">${EN.slice(0, 6).map(enTopicBtn).join("")}</div>
+    <div class="entops">${EN_BASE.slice(0, 6).map(enTopicBtn).join("")}</div>
     <footer>🎄 Yangi yil bilan! · ${T("updated", {d: esc(DATA.updated)})}</footer>`;
   bindChrome(); enBind();
   document.getElementById("enGo").onclick = () => { haptic("sel"); go("en_learn"); };
@@ -3706,7 +3772,7 @@ function enBind() {
 function viewEnTopics() {
   $app.innerHTML = `<div class="titlebar" style="--c:#2D7FC1"><div class="badge" style="font-size:22px">📚</div><h1>Lug'at — mavzular</h1></div>
     <p class="meta" style="margin:6px 4px 0">Mavzuni oching: so'zlar, tarjima va misollar. 🔊 tugmasi — talaffuz.</p>
-    <div class="entops" style="margin-top:14px">${EN.map(enTopicBtn).join("")}</div>`;
+    <div class="entops" style="margin-top:14px">${EN_BASE.map(enTopicBtn).join("")}</div>`;
   enBind();
 }
 function viewEnTopic() {
@@ -3727,6 +3793,7 @@ function viewEnTopic() {
 // 🃏 Yodlash kartalari (Leitner usuli: bilsangiz — keyinroq, bilmasangiz — tezda qayta)
 let EL = null;
 function viewEnLearn() {
+  if (String(route.t || "").startsWith("rc1") && !RC) { $app.innerHTML = `<div class="card"><div class="empty">${T("loading")}</div></div>`; loadRC().then(() => { if (route.v === "en_learn") render(); }); return; }
   if (!EL || EL.key !== JSON.stringify(route)) {
     const pool = route.t ? (EN.find(x => x.id === route.t) || EN[0]).w : EN_ALL;
     const due = shuffle(enDue().filter(w => pool.includes(w))), fresh = pool.filter(w => !enSeen(w));
@@ -3766,15 +3833,20 @@ function viewEnLearn() {
 let EQ = null;
 const QNAME = {tr: "So'z testi", listen: "Eshitib top", spell: "Imlo", speak: "Talaffuz"};
 function enMakeQuiz(mode, tid) {
-  let pool = tid ? (EN.find(x => x.id === tid) || EN[0]).w : EN_ALL.filter(enSeen);
+  const tw = tid ? (EN.find(x => x.id === tid) || EN[0]).w : [];
+  const BASE = tw.concat(EN_ALL);
+  let pool = tid ? tw.filter(w => mode === "tr" || !w.idi) : EN_ALL.filter(enSeen);
   if (pool.length < 10) pool = pool.concat(shuffle(EN_ALL.filter(w => !pool.includes(w))).slice(0, 10 - pool.length + 10));
+  const sameT = w => tw.filter(x => x.en !== w.en && x.uz !== w.uz && !!x.idi === !!w.idi);
   return shuffle(pool).slice(0, 10).map((w, i) => {
     const dir = mode === "tr" ? (i % 2 ? "uz" : "en") : mode === "listen" ? "uz" : null;
-    const others = shuffle(EN_ALL.filter(x => x.en !== w.en && x.uz !== w.uz && (x.t === w.t || Math.random() < .3))).slice(0, 3);
+    const st = sameT(w);
+    const others = (st.length >= 3 ? shuffle(st) : shuffle(BASE.filter(x => x.en !== w.en && x.uz !== w.uz && (x.t === w.t || Math.random() < .3)))).slice(0, 3);
     return {w, dir, opts: mode === "tr" || mode === "listen" ? shuffle([w, ...others]) : null};
   });
 }
 function viewEnQuiz() {
+  if (String(route.t || "").startsWith("rc1") && !RC) { $app.innerHTML = `<div class="card"><div class="empty">${T("loading")}</div></div>`; loadRC().then(() => { if (route.v === "en_quiz") render(); }); return; }
   const mode = route.mode || "tr";
   if (!EQ || EQ.key !== JSON.stringify(route)) EQ = {key: JSON.stringify(route), q: enMakeQuiz(mode, route.t), i: 0, ok: 0, picked: null, wrong: []};
   if ((mode === "listen") && !canSpeak()) {
@@ -3850,7 +3922,7 @@ const PRO = {
 };
 const isPaidTest = code => { const t = DATA && DATA.open.find(x => x.code === code); return !!(t && PAID.includes(t.kind)); };
 const inPro = () => (route.v === "home" && store.get("sect", "sci") === "pro") ||
-  (["section", "chapter"].includes(route.v) && PAID.includes(route.k)) ||
+  (["section", "chapter", "pro_dars", "pro_yozma"].includes(route.v) && PAID.includes(route.k)) ||
   (["intro", "exam", "review"].includes(route.v) && isPaidTest(route.code));
 const proLocked = () => inPro() && !store.get("pro:ok", false);
 function viewProLock() {
@@ -3904,6 +3976,222 @@ function viewPro() {
   $app.querySelectorAll("[data-pk]").forEach(b => b.onclick = () => { haptic("sel"); go("section", {k: b.dataset.pk}); });
 }
 
+// ================= 🎮 Pro kurs: bosqichma-bosqich (o'yindagidek) =================
+// Har bob = level: 📖 mavzu matni → ✍️ yozma ish → 📝 test. Oldingisini tugatmaguncha keyingisi ochilmaydi.
+const GAME_KINDS = ["kurs5", "kurs6"];
+const STAGES = [["dars", "📖", "Mavzu matni", "O'qing va tushunib oling"], ["yozma", "✍️", "Yozma ish", "Savollarga o'z so'zingiz bilan javob bering"],
+  ["test", "📝", "Test", "Bilimingizni sinang"]];
+const lessonsOf = (k, b) => ((DATA.lessons || {})[k] || {})[String(b)] || {};
+const progOf = (k, b) => (store.get("pro:prog", {})[k + ":" + b] || {});
+function setProg(k, b, st) { const p = store.get("pro:prog", {}); p[k + ":" + b] = {...(p[k + ":" + b] || {}), [st]: Date.now()}; store.set("pro:prog", p); }
+const bobTests = (k, b) => DATA.open.filter(t => t.kind === k && t.bob === b);
+const bobFin = (k, b) => ((DATA.kinds[k] || {}).tests || []).filter(t => t.bob === b);
+function levelInfo(k, b) {
+  const L = lessonsOf(k, b), P = progOf(k, b), open = bobTests(k, b), fin = bobFin(k, b);
+  const has = {dars: !!L.dars, yozma: !!L.yozma, test: open.length + fin.length > 0};
+  const done = {dars: !!P.dars, yozma: !!P.yozma, test: open.some(t => isDone(t.code)) || fin.some(t => (t.results || []).some(r => ME && r[0] === ME.name))};
+  const list = STAGES.filter(([s]) => has[s]).map(([s]) => s);
+  let ok = true; const unlocked = {};
+  for (const s of list) { unlocked[s] = ok; ok = ok && done[s]; }
+  const stars = list.filter(s => done[s]).length;
+  return {has, done, unlocked, list, stars, complete: list.length > 0 && list.every(s => done[s])};
+}
+function levels(k) {
+  let prevOk = true;
+  return ((DATA.chapters || {})[k] || []).map(([b, name]) => {
+    const inf = levelInfo(k, b), locked = !prevOk;
+    if (inf.list.length) prevOk = prevOk && inf.complete;
+    return {b, name, ...inf, locked};
+  });
+}
+function confetti() {
+  const box = document.createElement("div"); box.className = "confetti";
+  box.innerHTML = Array.from({length: 40}, (_, i) => `<i style="--x:${Math.random() * 100}vw;--d:${Math.random() * .6}s;--c:${["#FF5FA2", "#FFD36E", "#7C5CFF", "#22D3EE", "#3DDC84"][i % 5]};--r:${Math.random() * 360}deg"></i>`).join("");
+  document.body.appendChild(box); setTimeout(() => box.remove(), 2600);
+}
+
+function viewProMap() {
+  const k = route.k, P = PRO[k], L = levels(k), cur = L.find(l => !l.locked && l.list.length && !l.complete);
+  const totalStars = L.reduce((a, l) => a + l.stars, 0), maxStars = L.reduce((a, l) => a + l.list.length, 0);
+  $app.innerHTML = `<div class="titlebar"><div class="badge" style="font-size:22px">${P.ico}</div><h1>${esc(P.name)}</h1></div>
+    <div class="gstat"><span>⭐ ${totalStars}${maxStars ? " / " + maxStars : ""}</span><span>🏁 ${L.filter(l => l.complete).length} / ${L.length} bob</span>
+      ${cur ? `<button class="scta pro" id="gcont">▶ Davom etish: ${cur.b}-bob</button>` : ""}</div>
+    <div class="gmap">${L.map((l, i) => {
+      const st = l.locked ? "lock" : !l.list.length ? "soon" : l.complete ? "done" : l === cur ? "cur" : "open";
+      return `<div class="gnode ${i % 2 ? "r" : "l"} ${st}">
+        <button class="gball" data-b="${l.b}" ${st === "lock" || st === "soon" ? "data-x" : ""}>
+          <span>${st === "lock" ? "🔒" : st === "done" ? "👑" : l.b}</span></button>
+        <div class="glab"><b>${l.b}-bob${l.name ? ": " + esc(l.name) : ""}</b>
+          <small>${st === "soon" ? "Tez orada" : st === "lock" ? "Oldingi bobni tugating" : `${"★".repeat(l.stars)}${"☆".repeat(l.list.length - l.stars)}`}</small></div></div>`;
+    }).join("")}</div>
+    <p class="meta" style="text-align:center;margin-top:18px">Har bobda: 📖 mavzu → ✍️ yozma ish → 📝 test. Hammasini bajarsangiz — keyingi bob ochiladi 👑</p>`;
+  $app.querySelectorAll(".gball").forEach(b => b.onclick = () => {
+    if (b.hasAttribute("data-x")) { haptic("warning"); toast(b.closest(".gnode").classList.contains("soon") ? "Bu bob tez orada ochiladi ⏳" : "🔒 Avval oldingi bobni tugating"); return; }
+    haptic("sel"); go("chapter", {k, b: +b.dataset.b});
+  });
+  const gc = document.getElementById("gcont"); if (gc) gc.onclick = () => { haptic("sel"); go("chapter", {k, b: cur.b}); };
+  const c = $app.querySelector(".gnode.cur"); if (c) setTimeout(() => c.scrollIntoView({block: "center", behavior: "smooth"}), 150);
+}
+
+function viewProLevel() {
+  const {k, b} = route, l = levels(k).find(x => x.b === b) || {list: [], has: {}, done: {}, unlocked: {}, stars: 0};
+  const name = ((DATA.chapters[k] || []).find(x => x[0] === b) || [])[1] || "";
+  const open = bobTests(k, b), fin = bobFin(k, b);
+  $app.innerHTML = `<div class="titlebar"><div class="badge">${b}</div><div><div class="meta">${esc(PRO[k].name)}</div><h1>${esc(name || b + "-bob")}</h1></div></div>
+    <div class="gstars">${l.list.length ? l.list.map(s => `<span class="${l.done[s] ? "on" : ""}">★</span>`).join("") : ""}</div>
+    ${l.complete ? `<div class="gwin">👑 Bob to'liq yakunlandi! Keyingi bob ochildi.</div>` : ""}
+    <div class="gsteps">${STAGES.map(([s, ico, t, d], i) => {
+      const has = l.has[s], st = !has ? "soon" : l.done[s] ? "done" : l.unlocked[s] ? "cur" : "lock";
+      return `<button class="gstep ${st}" data-s="${s}"><span class="gn">${st === "done" ? "✓" : st === "lock" ? "🔒" : ico}</span>
+        <span class="gt"><small>${i + 1}-bosqich</small><b>${t}</b><em>${st === "soon" ? "Ustoz hali joylamagan" : st === "lock" ? "Oldingi bosqichni bajaring" : st === "done" ? "Bajarildi ⭐" : d}</em></span>
+        <span class="chev">›</span></button>`;
+    }).join("")}</div>
+    <div id="gtests"></div>`;
+  $app.querySelectorAll(".gstep").forEach(el => el.onclick = () => {
+    const s = el.dataset.s;
+    if (el.classList.contains("soon")) { toast("Bu bosqich hali joylanmagan ⏳"); return; }
+    if (el.classList.contains("lock")) { haptic("warning"); toast("🔒 Avval oldingi bosqichni bajaring"); return; }
+    haptic("sel");
+    if (s === "test") {
+      const box = document.getElementById("gtests");
+      box.innerHTML = `<h2 class="sec" style="margin:18px 2px 0">${T("open_tests")}</h2>${open.map(openCard).join("") || ""}
+        ${fin.length ? `<h2 class="sec" style="margin:18px 2px 0">${T("finished")}</h2>` + fin.map(finishedCard).join("") : ""}`;
+      bindCards(); box.scrollIntoView({behavior: "smooth"});
+    } else go("pro_" + s, {k, b});
+  });
+  if (l.unlocked.test && l.has.test && !l.done.test) $app.querySelector('[data-s="test"]').click();
+}
+
+async function lessonFile(k, b, typ) {
+  const L = lessonsOf(k, b)[typ]; if (!L) return null;
+  try { return await (await fetch(`lessons/${k}/${b}/${typ}.json?v=${L[1]}`)).json(); } catch (e) { return null; }
+}
+const limg = (k, b, n) => `lessons/${k}/${b}/${encodeURIComponent(n)}`;
+async function viewProDars() {
+  const {k, b} = route;
+  $app.innerHTML = `<div class="card"><div class="empty">${T("loading")}</div></div>`;
+  const d = await lessonFile(k, b, "dars");
+  if (route.v !== "pro_dars") return;
+  if (!d) { $app.innerHTML = `<div class="card"><div class="empty">${T("load_fail")}</div></div>`; return; }
+  const name = ((DATA.chapters[k] || []).find(x => x[0] === b) || [])[1] || "";
+  let html = "", inList = false;
+  for (const x of d.b) {
+    if (x.li != null && !inList) { html += "<ul>"; inList = true; } else if (x.li == null && inList) { html += "</ul>"; inList = false; }
+    if (x.h) html += `<h3>${esc(x.h)}</h3>`;
+    else if (x.p) html += `<p>${safe(x.p)}</p>`;
+    else if (x.li != null) html += `<li>${safe(x.li)}</li>`;
+    else if (x.img) html += `<img class="qimg" src="${limg(k, b, x.img)}" alt="" loading="lazy">`;
+    else if (x.table) html += `<div class="ltab"><table>${x.table.map((r, i) => `<tr>${r.map(c => i ? `<td>${safe(c)}</td>` : `<th>${safe(c)}</th>`).join("")}</tr>`).join("")}</table></div>`;
+  }
+  if (inList) html += "</ul>";
+  const was = progOf(k, b).dars;
+  $app.innerHTML = `<div class="gtop"><span class="gpill">📖 1-bosqich · Mavzu matni</span></div>
+    <article class="card lesson"><h2>${esc(name || b + "-bob")}</h2>${html}</article>
+    <button class="scta wide pro" id="ldone">${was ? "✓ O'qilgan — orqaga" : "✅ O'qib chiqdim — keyingi bosqich"}</button>`;
+  $app.querySelectorAll(".lesson img").forEach(im => im.onclick = () => typeof openViewer === "function" && openViewer(im.src));
+  document.getElementById("ldone").onclick = () => {
+    if (!was) { setProg(k, b, "dars"); haptic("success"); confetti(); toast("⭐ 1-bosqich bajarildi!"); }
+    back();
+  };
+}
+async function viewProYozma() {
+  const {k, b} = route;
+  $app.innerHTML = `<div class="card"><div class="empty">${T("loading")}</div></div>`;
+  const d = await lessonFile(k, b, "yozma");
+  if (route.v !== "pro_yozma") return;
+  if (!d) { $app.innerHTML = `<div class="card"><div class="empty">${T("load_fail")}</div></div>`; return; }
+  const key = `pro:yd:${k}:${b}`, draft = store.get(key, []), was = progOf(k, b).yozma;
+  $app.innerHTML = `<div class="gtop"><span class="gpill">✍️ 2-bosqich · Yozma ish</span></div>
+    <p class="meta" style="margin:4px 4px 10px">Har savolga o'z so'zingiz bilan to'liq javob yozing. Javoblar ustozga yuboriladi.</p>
+    ${d.q.map((q, i) => `<div class="card yq"><div class="yqt"><b>${i + 1}.</b> ${safe(q.t)}</div>
+      ${q.img ? `<img class="qimg" src="${limg(k, b, q.img)}" alt="">` : ""}
+      <textarea data-i="${i}" rows="3" placeholder="Javobingiz…" ${was ? "disabled" : ""}>${esc(draft[i] || "")}</textarea></div>`).join("")}
+    ${was ? `<div class="gwin">✅ Yozma ish ustozga yuborilgan</div><button class="scta wide alt" id="yback">‹ Orqaga</button>`
+      : `<button class="scta wide pro" id="ysend">📨 Ustozga yuborish</button>`}`;
+  const tas = [...$app.querySelectorAll("textarea")];
+  tas.forEach(t => { t.oninput = () => { store.set(key, tas.map(x => x.value)); t.style.height = "auto"; t.style.height = t.scrollHeight + "px"; }; });
+  const yb = document.getElementById("yback"); if (yb) yb.onclick = back;
+  const ys = document.getElementById("ysend");
+  if (ys) ys.onclick = async () => {
+    const a = tas.map(x => x.value.trim()), empty = a.filter(x => !x).length;
+    if (empty === a.length) { toast("Avval javob yozing ✍️"); return; }
+    if (empty && !(await confirmBox(`${empty} ta savolga javob yozilmagan. Baribir yuborasizmi?`))) return;
+    ys.disabled = true; ys.textContent = "Yuborilmoqda…";
+    const r = await apiPost({t: "yozma", kind: k, bob: b, a});
+    if (!r) { const pend = store.get("pro:ypend", []); pend.push({kind: k, bob: b, a}); store.set("pro:ypend", pend); }
+    setProg(k, b, "yozma"); store.del(key); haptic("success"); confetti();
+    toast(r ? "⭐ Yozma ish ustozga yuborildi!" : "📥 Saqlandi — bot ishlaganda ustozga o'zi yuboriladi", 3200);
+    back();
+  };
+}
+async function flushYozma() {
+  const pend = store.get("pro:ypend", []); if (!pend.length) return;
+  const left = [];
+  for (const p of pend) { if (!(await apiPost({t: "yozma", ...p}))) left.push(p); }
+  store.set("pro:ypend", left);
+}
+
+// ================= 📘 Reading Challenge 1 — kitob lug'ati (20 unit) =================
+let RC = null, RC_LOADING = null;
+async function loadRC() {
+  if (RC) return RC;
+  if (!DATA.rc1) return null;
+  RC_LOADING = RC_LOADING || fetch(`en/rc1.json?v=${DATA.rc1}`).then(r => r.ok ? r.json() : null).catch(() => null);
+  const d = await RC_LOADING; RC_LOADING = null;
+  if (!d) return null;
+  const W = d.dict.map(([en, uz]) => ({en, uz, ex: ""}));
+  d.units.forEach(u => {
+    const id = "rc1-" + u.n;
+    const learn = u.learn.map(i => ({...W[i], t: id}))
+      .concat(u.idioms.map(([i, m, uz, ctx]) => ({en: i, uz, ex: ctx.replace(/[[\]]/g, ""), t: id, idi: true})))
+      .concat(u.extra.map(([p, uz]) => ({en: p, uz, ex: "", t: id, idi: true})));
+    u.id = id; u.allW = u.all.map(i => W[i]);
+    if (!EN.find(x => x.id === id)) EN.push({id, ico: "📘", name: `Unit ${u.n}: ${u.title}`, c: "#2D7FC1", w: learn, hidden: true});
+  });
+  RC = d; return RC;
+}
+const rcTopic = id => EN.find(x => x.id === id);
+function viewEnRC() {
+  $app.innerHTML = `<div class="titlebar" style="--c:#2D7FC1"><div class="badge" style="font-size:22px">📘</div><h1>Reading Challenge 1</h1></div>
+    <div class="card"><div class="empty">${T("loading")}</div></div>`;
+  loadRC().then(d => {
+    if (route.v !== "en_rc") return;
+    if (!d) { $app.querySelector(".card").innerHTML = `<div class="empty">Kitob lug'ati hali yuklanmagan. Birozdan keyin qayta oching.</div>`; return; }
+    const tot = d.units.reduce((a, u) => a + u.all.length, 0);
+    $app.innerHTML = `<div class="titlebar" style="--c:#2D7FC1"><div class="badge" style="font-size:22px">📘</div><h1>Reading Challenge 1</h1></div>
+      <p class="meta" style="margin:6px 4px 12px">20 ta unit · ${tot} ta so'z tarjimasi bilan · iboralar · kartalar va testlar</p>
+      <div class="rclist">${d.units.map(u => {
+        const T_ = rcTopic(u.id), k = T_.w.filter(enKnown).length, n = T_.w.length;
+        return `<button class="rcu" data-u="${u.id}"><span class="rn">${u.n}</span><span class="rt"><b>${esc(u.title)}</b>
+          <small>${u.all.length} so'z · ${u.idioms.length} ibora · ${k}/${n} yodlangan</small><span class="pbar"><i style="width:${100 * k / n}%"></i></span></span><span class="chev">›</span></button>`;
+      }).join("")}</div>`;
+    $app.querySelectorAll("[data-u]").forEach(b => b.onclick = () => { haptic("sel"); go("en_rcu", {t: b.dataset.u}); });
+  });
+}
+function viewEnRCU() {
+  if (!RC) { $app.innerHTML = `<div class="card"><div class="empty">${T("loading")}</div></div>`; loadRC().then(() => { if (route.v === "en_rcu") render(); }); return; }
+  const u = RC.units.find(x => x.id === route.t) || RC.units[0], top = rcTopic(u.id), s = EN_SRS();
+  const tab = route.tab || "all";
+  const list = tab === "all" ? u.allW : tab === "idi" ? [] : top.w.filter(w => !w.idi);
+  $app.innerHTML = `<div class="titlebar" style="--c:#2D7FC1"><div class="badge">${u.n}</div><div><div class="meta">Reading Challenge 1</div><h1>${esc(u.title)}</h1></div></div>
+    <div class="acts2"><button class="scta" id="tl">🃏 Yodlash</button><button class="scta alt" id="tq">✅ Test</button><button class="scta alt" id="ts">✍️ Imlo</button><button class="scta alt" id="tlis">🎧 Eshitish</button></div>
+    <div class="seg" id="rtab"><button data-tab="all" class="${tab === "all" ? "on" : ""}">Barcha so'zlar (${u.all.length})</button>
+      <button data-tab="idi" class="${tab === "idi" ? "on" : ""}">Iboralar (${u.idioms.length + u.extra.length})</button></div>
+    ${tab === "idi" ? `<div class="card enlist">${u.idioms.map(([i, m, uz, ctx]) => `<div class="enw"><button class="say" data-say="${esc(i.replace(/\(.*?\)/g, ""))}">🔊</button>
+        <div class="ew"><b>${esc(i)}</b> <span class="uz">— ${esc(uz)}</span><small>${esc(m)}${ctx ? " · «" + esc(ctx.replace(/[[\]]/g, "")) + "»" : ""}</small></div><span class="st">⭐</span></div>`).join("")}
+        ${u.extra.map(([p, uz]) => `<div class="enw"><button class="say" data-say="${esc(p)}">🔊</button><div class="ew"><b>${esc(p)}</b> <span class="uz">— ${esc(uz)}</span></div></div>`).join("")}</div>
+        <p class="meta" style="text-align:center">⭐ — kitobdagi iboralar (Idiomatic Expressions)</p>`
+      : `<div class="card enlist">${list.map((w, i) => `<div class="enw"><span class="rnum">${i + 1}</span><button class="say" data-say="${esc(w.en)}">🔊</button>
+        <div class="ew"><b>${esc(w.en)}</b> <span class="uz">— ${esc(w.uz)}</span></div><span class="st">${(s[w.en] || {}).b >= 2 ? "✅" : s[w.en] ? "🟡" : ""}</span></div>`).join("")}</div>
+        <p class="meta" style="text-align:center">So'zlar kitob sahifasida kelgan tartibda · ✅ yodlangan · 🟡 yodlanmoqda</p>`}`;
+  $app.querySelectorAll("[data-say]").forEach(b => b.onclick = () => say(b.dataset.say));
+  $app.querySelectorAll("[data-tab]").forEach(b => b.onclick = () => { haptic("sel"); route.tab = b.dataset.tab; render(); });
+  document.getElementById("tl").onclick = () => go("en_learn", {t: u.id});
+  document.getElementById("tq").onclick = () => go("en_quiz", {mode: "tr", t: u.id});
+  document.getElementById("ts").onclick = () => go("en_quiz", {mode: "spell", t: u.id});
+  document.getElementById("tlis").onclick = () => go("en_quiz", {mode: "listen", t: u.id});
+}
+
 // ---------------- Ma'lumotlarni yuklash ----------------
 async function load() {
   try {
@@ -3933,7 +4221,7 @@ async function load() {
   const running = DATA.open.find(t => store.get("ex:" + t.code, null) && !isDone(t.code));
   if (running) { route = {v: "intro", code: running.code}; history_ = [{v: "home"}]; }
   render();
-  flushPending();
+  flushPending(); flushYozma();
   setInterval(async () => { if (!["exam", "game", "dnk"].includes(route.v)) { if (await load()) flushPending(); } }, 120000);
 })();
 </script>
