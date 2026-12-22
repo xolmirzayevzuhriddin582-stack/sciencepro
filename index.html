@@ -849,6 +849,17 @@
   .rgoal{margin:12px 0 4px;padding:12px;border-radius:14px;background:var(--soft);font-size:14px}
   .rgoal.ok{background:color-mix(in srgb,var(--good) 18%,transparent)}
   .scta.pro2{background:linear-gradient(120deg,#2C5FC0,#C62F3E);color:#fff}
+
+  .yt p{margin:6px 0}.yt img{display:block;max-width:100%;margin:8px auto;border-radius:10px;background:#fff}
+  .yp{border-top:1px solid var(--line);padding-top:8px;margin-top:8px}
+  .ypq{margin:4px 0 8px}.ypts{color:var(--hint);font-size:12px;font-weight:700}
+  .yf{display:block;margin:0 0 8px}.yf > span:first-child{display:block;font-size:12.5px;color:var(--hint);font-weight:700;margin-bottom:3px}
+  .yf textarea,.yf input{width:100%;border:1.5px solid var(--line);background:rgba(255,255,255,.06);color:var(--text);border-radius:12px;padding:8px 10px;font:inherit}
+  .yf textarea{min-height:52px;resize:vertical}
+  .ypick{display:flex;gap:6px}.ypick button{flex:1;border:1px solid var(--line);background:var(--bg2);color:var(--text);border-radius:10px;padding:8px;font-weight:700;cursor:pointer}
+  .ypick button.on{background:linear-gradient(135deg,#FF5FA2,#7C5CFF);color:#fff;border-color:transparent}
+  .ysc{float:right;font-size:13px;padding:2px 8px;border-radius:999px}.ysc.ok{background:color-mix(in srgb,var(--good) 30%,transparent)}
+  .ysc.mid{background:rgba(255,176,32,.3)}.ysc.bad{background:color-mix(in srgb,var(--bad) 30%,transparent)}
 </style>
 </head>
 <body>
@@ -3681,7 +3692,7 @@ const MUSIC = (() => {
 // Kirish paroli bilan. Kod bir marta to'g'ri kiritilsa, shu telefonda eslab qolinadi.
 const EN_PIN_H = "9eb4";
 const pinHash = x => { let h = 7; for (const c of String(x)) h = (h * 131 + c.charCodeAt(0)) % 65521; return h.toString(16); };
-const enLocked = () => !store.get("en:ok", false) && ((route.v === "home" && store.get("sect", "sci") === "en") || String(route.v).startsWith("en_"));
+const enLocked = () => false && ((route.v === "home" && store.get("sect", "sci") === "en") || String(route.v).startsWith("en_"));
 function viewEnLock() {
   $app.innerHTML = `${enHeader("English — so'z boyligi")}${sectSwitch()}
     <div class="card enfin"><div class="big">🔐</div><h2>Ingliz tili bo'limi</h2>
@@ -4231,12 +4242,87 @@ async function viewProDars() {
     paint();
   };
 }
+// ✍️ Ballik yozma ish (v2): har qism avtomatik baholanadi, 80% dan o'tsa test ochiladi
+const ynorm = s => String(s ?? "").toLowerCase().replace(/[ʻʼ‘’`'´]/g, "").replace(/[-–]/g, " ").replace(/\s+/g, " ").trim();
+function yfield(c, v) {
+  const t = c[0], n = ynorm(v);
+  if (t === "kw") { const g = c[1], need = c[2] || g.length; const m = g.filter(alts => alts.some(a => n.includes(ynorm(a)))).length; return Math.min(1, m / need); }
+  if (t === "set") { const toks = new Set((n.match(/\b[a-z]\b|\d+/g) || []).map(x => x.toUpperCase())); return toks.size === c[1].length && c[1].every(x => toks.has(x)) ? 1 : 0; }
+  if (t === "num") return (n.match(/\d+(?:[.,]\d+)?/g) || []).map(x => parseFloat(x.replace(",", "."))).includes(c[1]) ? 1 : 0;
+  if (t === "nums") { const ns = new Set((n.match(/\d+/g) || []).map(Number)); return c[1].every(x => ns.has(x)) ? 1 : 0; }
+  if (t === "seq") return (n.match(/\d/g) || []).join("").includes(c[1]) ? 1 : 0;
+  if (t === "pick") return String(v) === String(c[2]) ? 1 : 0;
+  return 0;
+}
+const ykeys = p => { try { return JSON.parse(atob(p.k).split("").reverse().join("")); } catch (e) { return []; } };
+function viewYozma2(d, k, b) {
+  const key = `pro:y2:${k}:${b}`, was = progOf(k, b).yozma, dr = store.get(key, {}), kW = `pro:y2w:${k}:${b}`;
+  const total = d.total || 60, pass = d.passing || Math.ceil(total * .8), last = store.get(key + ":r", null);
+  const fld = (id, label, chk) => {
+    const v = dr[id] ?? "";
+    if (chk && chk[0] === "pick") return `<label class="yf"><span>${esc(label)}</span><span class="ypick">${chk[1].map((o, i) => `<button data-pk="${id}" data-v="${i}" class="${String(v) === String(i) ? "on" : ""}">${esc(o)}</button>`).join("")}</span></label>`;
+    const short = chk && ["set", "num", "nums", "seq"].includes(chk[0]);
+    return `<label class="yf"><span>${esc(label)}</span>${short ? `<input data-y="${id}" value="${esc(v)}" ${was ? "disabled" : ""}>` : `<textarea data-y="${id}" rows="2" ${was ? "disabled" : ""}>${esc(v)}</textarea>`}</label>`;
+  };
+  $app.innerHTML = `<div class="gtop"><span class="gpill">✍️ 2-bosqich · Yozma ish</span></div>
+    <div class="card"><h2 style="margin:0 0 6px;font:800 20px/1.25 var(--display)">${esc(d.title || "Yozma ish")}</h2>
+      <p class="meta" style="margin:0">${d.tasks.length} ta topshiriq · ${total} ball · tavsiya etilgan vaqt ${d.mins || 80} daqiqa</p>
+      <div class="rgoal ${was ? "ok" : ""}" style="margin-top:10px">${was ? `✅ Yozma ish topshirilgan${last ? `: <b>${last.sc}/${total}</b>` : ""} — test ochiq` : `🎯 Test ochilishi uchun kamida <b>${pass} ball</b> (80%) to'plang${last ? ` · oxirgi natija: <b>${last.sc}/${total}</b>` : ""}`}</div></div>
+    ${d.tasks.map(t => `<div class="card yt" data-t="${t.n}"><h3 class="ckq">${t.n}. ${esc(t.t)} <span class="ysc" id="ysc${t.n}"></span></h3>
+      ${(t.intro || []).map(x => `<p>${esc(x)}</p>`).join("")}
+      ${t.img.map(im => `<img class="qimg" src="${limg(k, b, im)}" alt="" loading="lazy">`).join("")}
+      ${t.parts.map(p => { const ks = ykeys(p); return `<div class="yp"><p class="ypq"><b>${p.l})</b> ${esc(p.q)} <span class="ypts">[${p.pts}]</span></p>
+        ${p.f.map((lb, i) => fld(`${t.n}${p.l}${i}`, lb, ks[i])).join("")}</div>`; }).join("")}</div>`).join("")}
+    <div class="ckres" id="ckres"></div>
+    ${was ? `<button class="scta wide alt" id="yback">‹ Orqaga</button>` : `<button class="scta wide pro" id="ysend">📊 Tekshirish va ball olish</button>`}`;
+  $app.querySelectorAll(".yt img").forEach(im => im.onclick = () => typeof openViewer === "function" && openViewer(im.src));
+  const save = () => store.set(key, dr);
+  $app.querySelectorAll("[data-y]").forEach(el => el.oninput = () => { dr[el.dataset.y] = el.value; save(); });
+  $app.querySelectorAll("[data-pk]").forEach(el => el.onclick = () => { if (was) return; dr[el.dataset.pk] = el.dataset.v; save();
+    el.parentElement.querySelectorAll("button").forEach(x => x.classList.toggle("on", x === el)); });
+  const yb = document.getElementById("yback"); if (yb) yb.onclick = back;
+  const ys = document.getElementById("ysend"); if (!ys) return;
+  const paintBtn = () => { const w = Math.max(0, (store.get(kW, 0) - Date.now()) / 1000); ys.disabled = w > 0; ys.textContent = w > 0 ? `⏳ Qayta tekshirish: ${Math.ceil(w)} s` : "📊 Tekshirish va ball olish"; };
+  paintBtn(); const tm = setInterval(() => { if (!ys.isConnected) { clearInterval(tm); return; } paintBtn(); }, 1000);
+  ys.onclick = async () => {
+    const filled = Object.values(dr).filter(v => String(v).trim()).length;
+    if (filled < 5) { toast("Avval javoblarni yozing ✍️"); return; }
+    let sc = 0; const lines = [];
+    d.tasks.forEach(t => {
+      let ts = 0;
+      t.parts.forEach(p => { const ks = ykeys(p); const f = p.f.map((lb, i) => yfield(ks[i] || ["kw", [[""]]], dr[`${t.n}${p.l}${i}`]));
+        const ps = p.pts * f.reduce((a, x) => a + x, 0) / f.length; ts += ps;
+        p.f.forEach((lb, i) => { const v = dr[`${t.n}${p.l}${i}`]; const kk = ks[i]; lines.push(`${t.n}${p.l}) ${lb}: ${kk && kk[0] === "pick" ? (kk[1][v] ?? "—") : (v || "—")}`); }); });
+      ts = Math.round(ts * 2) / 2; sc += ts;
+      const max = t.parts.reduce((a, p) => a + p.pts, 0), el = document.getElementById("ysc" + t.n);
+      el.textContent = `${ts}/${max}`; el.className = "ysc " + (ts >= max ? "ok" : ts > 0 ? "mid" : "bad");
+    });
+    sc = Math.round(sc * 2) / 2; const ok = sc >= pass;
+    store.set(key + ":r", {sc, at: Date.now()});
+    ys.disabled = true; ys.textContent = "Yuborilmoqda…";
+    const payload = {t: "yozma", kind: k, bob: b, a: lines, sc, tot: total, ok};
+    const r = await apiPost(payload);
+    if (!r) { const pend = store.get("pro:ypend", []); pend.push({kind: k, bob: b, a: lines, sc, tot: total, ok}); store.set("pro:ypend", pend); }
+    const res = document.getElementById("ckres");
+    if (ok) {
+      setProg(k, b, "yozma"); haptic("success"); confetti();
+      res.innerHTML = `<div class="gwin">🎉 ${sc} / ${total} ball (${Math.round(100 * sc / total)}%) — o'tdingiz! 📝 Test ochildi.</div>`;
+      ys.disabled = false; ys.textContent = "Testga o'tish ›"; ys.onclick = () => back();
+    } else {
+      haptic("error"); store.set(kW, Date.now() + 60000);
+      res.innerHTML = `<div class="tip">📊 ${sc} / ${total} ball (${Math.round(100 * sc / total)}%). Test ochilishi uchun kamida <b>${pass} ball</b> kerak. Kam ball olgan topshiriqlarni (qizil/sariq) mavzu matnidan qayta o'qib, to'ldiring.</div>`;
+      paintBtn();
+      const first = $app.querySelector(".ysc.bad,.ysc.mid"); if (first) first.closest(".yt").scrollIntoView({behavior: "smooth", block: "start"});
+    }
+  };
+}
 async function viewProYozma() {
   const {k, b} = route;
   $app.innerHTML = `<div class="card"><div class="empty">${T("loading")}</div></div>`;
   const d = await lessonFile(k, b, "yozma");
   if (route.v !== "pro_yozma") return;
   if (!d) { $app.innerHTML = `<div class="card"><div class="empty">${T("load_fail")}</div></div>`; return; }
+  if (d.v === 2) { viewYozma2(d, k, b); return; }
   const key = `pro:yd:${k}:${b}`, draft = store.get(key, []), was = progOf(k, b).yozma;
   $app.innerHTML = `<div class="gtop"><span class="gpill">✍️ 2-bosqich · Yozma ish</span></div>
     <p class="meta" style="margin:4px 4px 10px">Har savolga o'z so'zingiz bilan to'liq javob yozing. Javoblar ustozga yuboriladi.</p>
