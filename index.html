@@ -694,6 +694,65 @@
   .enfin .big{font-size:60px}
   .enfin h2{font:800 28px/1.2 var(--display);margin:6px 0}
   .enfin .acts2{justify-content:center}
+
+  /* ===== 💎 Pro kurs — rangli "aurora" dizayn ===== */
+  .sect.s3{grid-template-columns:1fr 1fr 1fr}
+  .sect.s3 button{flex-direction:column;gap:1px;font-size:13px;padding:8px 4px;line-height:1.15}
+  .sect.s3 em{font-size:9.5px}
+  .sect em.paid{background:linear-gradient(90deg,#FF5FA2,#7C5CFF);color:#fff}
+  .sect button[data-sect="pro"].on{background:linear-gradient(120deg,#FF5FA2,#7C5CFF 55%,#22D3EE);color:#fff}
+  :root.th-pro{--page:#120B2E;--bg:rgba(36,24,84,.78);--bg2:rgba(255,255,255,.07);--text:#F4F0FF;--hint:#B9AEE6;
+    --accent:#FF5FA2;--accent-text:#fff;--line:rgba(255,255,255,.12);--soft:rgba(255,95,162,.16);--grid:rgba(255,255,255,0);
+    --shadow:0 10px 30px -16px rgba(0,0,0,.7);--c-kurs:#FF5FA2}
+  :root.th-pro{background:radial-gradient(90% 60% at 0% 0%,rgba(255,95,162,.35),transparent 60%),radial-gradient(80% 60% at 100% 20%,rgba(124,92,255,.4),transparent 60%),
+    radial-gradient(90% 70% at 50% 100%,rgba(34,211,238,.22),transparent 60%),#120B2E;background-attachment:fixed}
+  :root.th-pro .card,:root.th-pro .cat,:root.th-pro .chap,:root.th-pro .sect,:root.th-pro .nav{backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+  :root.th-pro .card,:root.th-pro .cat,:root.th-pro .chap{border:1px solid rgba(255,255,255,.12)}
+  :root.th-pro .nav{background:rgba(18,11,46,.85)}
+  :root.th-pro .titlebar h1{background:linear-gradient(90deg,#FFD36E,#FF5FA2,#A78BFA);-webkit-background-clip:text;background-clip:text;color:transparent}
+  :root.th-pro .sib{background:rgba(255,255,255,.08)}
+  .prohero{position:relative;overflow:hidden;border-radius:30px;padding:24px 18px 18px;color:#fff;isolation:isolate;
+    background:linear-gradient(130deg,#FF5FA2,#7C5CFF 45%,#22D3EE 80%,#FFD36E);background-size:300% 300%;animation:aur 12s ease infinite;
+    box-shadow:0 30px 60px -30px rgba(124,92,255,.9)}
+  @keyframes aur{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+  .prohero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,11,46,.05),rgba(18,11,46,.45));z-index:-1}
+  .prohero .orbs i{position:absolute;border-radius:50%;filter:blur(2px);background:rgba(255,255,255,.18);z-index:-1;animation:flo 9s ease-in-out infinite}
+  .prohero .orbs i:nth-child(1){width:140px;height:140px;right:-30px;top:-40px}
+  .prohero .orbs i:nth-child(2){width:70px;height:70px;left:60%;bottom:20px;animation-delay:-3s}
+  .prohero .orbs i:nth-child(3){width:40px;height:40px;left:12%;top:46%;animation-delay:-6s}
+  @keyframes flo{50%{transform:translateY(-14px) scale(1.08)}}
+  .prohero h1{font:800 clamp(28px,8vw,42px)/1.08 var(--display);margin:12px 0 8px;letter-spacing:-.6px;text-shadow:0 6px 24px rgba(0,0,0,.25)}
+  .prohero p{margin:0 0 14px;opacity:.95}
+  .shine{background:linear-gradient(90deg,#fff 0%,#FFE7A3 30%,#fff 50%,#FFE7A3 70%,#fff 100%);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shn 3.5s linear infinite}
+  @keyframes shn{to{background-position:200% center}}
+  .paytag{display:inline-flex;align-items:center;gap:4px;font:800 11px/1 var(--display);letter-spacing:1px;padding:6px 10px;border-radius:999px;color:#3A2300;
+    background:linear-gradient(90deg,#FFE7A3,#FFB020,#FFE7A3);background-size:200% auto;animation:shn 3s linear infinite;box-shadow:0 4px 14px -4px rgba(255,176,32,.8)}
+  .paytag.big{font-size:12px;padding:7px 12px}
+  .pstats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .pstats div{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.28);border-radius:16px;padding:10px 6px;text-align:center;backdrop-filter:blur(6px)}
+  .pstats b{display:block;font:800 22px/1.1 var(--display)}
+  .pstats small{font-size:11.5px;opacity:.9}
+  .ptiles{display:grid;gap:12px}
+  .ptile{position:relative;overflow:hidden;display:flex;align-items:center;gap:14px;border:0;border-radius:24px;padding:16px;cursor:pointer;text-align:left;color:#fff;
+    background:var(--g);box-shadow:0 18px 36px -20px rgba(0,0,0,.8)}
+  .ptile::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-20deg);animation:swp 4.5s ease-in-out infinite}
+  @keyframes swp{0%,60%{left:-60%}100%{left:130%}}
+  .ptile .pico{font-size:30px;width:58px;height:58px;border-radius:18px;display:grid;place-items:center;background:rgba(255,255,255,.22);flex:none}
+  .ptile .pt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+  .ptile b{font:800 17px/1.2 var(--display)}
+  .ptile small{opacity:.9;font-size:12.5px}
+  .ptile em{font-style:normal;font-weight:700;font-size:12px;background:rgba(0,0,0,.18);border-radius:999px;padding:3px 9px;align-self:flex-start;margin-top:4px}
+  .ptile .pgo{font-size:28px;opacity:.9}
+  .ptile .pbar{position:absolute;left:16px;right:16px;bottom:8px;height:4px;border-radius:9px;background:rgba(255,255,255,.25);overflow:hidden}
+  .ptile .pbar i{display:block;height:100%;background:#fff}
+  .ptile:active{transform:scale(.985)}
+  .pfeat{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .pfeat div{background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:14px;backdrop-filter:blur(12px)}
+  .pfeat span{font-size:24px}.pfeat b{display:block;font:700 14.5px/1.3 var(--display);margin-top:4px}.pfeat p{margin:4px 0 0;color:var(--hint);font-size:12.5px}
+  .prolock .big{font-size:64px;filter:drop-shadow(0 8px 20px rgba(255,95,162,.6))}
+  .scta.pro{background:linear-gradient(120deg,#FF5FA2,#7C5CFF);color:#fff}
+  :root.th-pro .qimg,:root.th-pro .rimg,:root.th-pro .cimg{background:#fff;border-radius:10px}
+  :root.th-pro .chap .num,:root.th-pro .badge{background:linear-gradient(135deg,#FF5FA2,#7C5CFF)!important;color:#fff!important}
 </style>
 </head>
 <body>
@@ -938,6 +997,7 @@ const SEC = {
   sinf6: {c: "var(--c-sinf6)", d: "d_sinf", icon: ICO('<circle cx="12" cy="12" r="1.4" fill="currentColor"/><ellipse cx="12" cy="12" rx="9.5" ry="3.8"/><ellipse cx="12" cy="12" rx="9.5" ry="3.8" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9.5" ry="3.8" transform="rotate(120 12 12)"/>')},
   ingliz:{c: "var(--c-ingliz)", d: "d_ingliz", icon: ICO('<path d="M4 5h11a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3H9l-4 3v-3a3 3 0 0 1-1-2.2V5Z"/><path d="M7.5 13l2-6 2 6M8.2 11h2.6"/><path d="M18 9h1.5A1.5 1.5 0 0 1 21 10.5V19l-2.5-2H14"/>')},
   dnk:   {c: "var(--c-dnk)", d: "d_dnk", icon: ICO('<path d="M7 3c0 6 10 6 10 12s-10 6-10 6M17 3c0 6-10 6-10 12s10 6 10 6M8 7h8M8 17h8"/>')},
+  kurs5: {c: "#FF5FA2", d: "d_sinf", icon: "🌱"}, kurs6: {c: "#7C5CFF", d: "d_sinf", icon: "⚛️"}, mockpro: {c: "#FFB020", d: "d_mock", icon: "🏆"},
   mavzu: {c: "var(--c-mavzu)", d: "d_mavzu", icon: ICO('<path d="M4 5h16M4 12h16M4 19h10"/>')},
 };
 const HERO_ART = `<svg class="art" viewBox="0 0 400 300" preserveAspectRatio="xMaxYMin slice" fill="none"
@@ -1040,9 +1100,11 @@ function render() {
   // Testning mavzuli foni (masalan, Quyosh sistemasi) — faqat shu test ochiq paytda
   const ct = ["intro", "exam", "review"].includes(route.v) && DATA && DATA.open ? DATA.open.find(x => x.code === route.code) : null;
   document.documentElement.classList.toggle("th-space", !!(ct && ct.theme === "space"));
+  const pro = inPro(); document.documentElement.classList.toggle("th-pro", pro);
   if (route.v !== "natijalar") { const rb = document.getElementById("rbg"); if (rb) rb.remove(); clearInterval(window._rsl); }
-  FX.set(route.v === "game" || route.v === "dnk" || (route.v === "natijalar" && (DATA.results_bg || []).length) || (route.v === "exam" && !(ct && ct.theme === "space")) ? "off" : ct && ct.theme === "space" ? "space" : "soft");
-  (({en_lock: viewEnLock, en_home: viewEnglish, lab: viewLab, premium: viewPremium, testlar: viewTests, biz: viewAbout, aloqa: viewContact, kurslar: viewCourses, natijalar: viewResults, dnk: viewDnk, game: viewGame, home: viewHome, section: viewSection, chapter: viewChapter, intro: viewIntro, exam: viewExam, review: viewReview, rating: viewRating, me: viewMe, en_topics: viewEnTopics, en_topic: viewEnTopic, en_learn: viewEnLearn, en_quiz: viewEnQuiz})[enLocked() ? "en_lock" : route.v === "home" && store.get("sect", "sci") === "en" ? "en_home" : route.v] || viewEnglish)();
+  FX.set(route.v === "game" || route.v === "dnk" || (route.v === "natijalar" && (DATA.results_bg || []).length) || (route.v === "exam" && !(ct && ct.theme === "space")) ? "off" : (ct && ct.theme === "space") || pro ? "space" : "soft");
+  (({pro_lock: viewProLock, pro_home: viewPro, en_lock: viewEnLock, en_home: viewEnglish, lab: viewLab, premium: viewPremium, testlar: viewTests, biz: viewAbout, aloqa: viewContact, kurslar: viewCourses, natijalar: viewResults, dnk: viewDnk, game: viewGame, home: viewHome, section: viewSection, chapter: viewChapter, intro: viewIntro, exam: viewExam, review: viewReview, rating: viewRating, me: viewMe, en_topics: viewEnTopics, en_topic: viewEnTopic, en_learn: viewEnLearn, en_quiz: viewEnQuiz})[enLocked() ? "en_lock" : proLocked() ? "pro_lock" : route.v === "home" && store.get("sect", "sci") === "en" ? "en_home"
+    : route.v === "home" && store.get("sect", "sci") === "pro" ? "pro_home" : route.v] || viewEnglish)();
 }
 
 
@@ -1184,7 +1246,7 @@ function viewHome() {
   const name = PROFILE ? PROFILE.name : "";
   const first = name ? (name.split(" ").slice(-1)[0] || name) : "";
   const mockOpen = DATA.open.filter(t => t.kind === "mock").length;
-  const totalTests = DATA.open.filter(t => t.kind !== "battle").length;
+  const totalTests = DATA.open.filter(t => t.kind !== "battle" && !PAID.includes(t.kind)).length;
   const res = DATA.results || [];
   $app.innerHTML = `${garland()}
     <header class="sbar"><div class="brand"><img src="${LOGO}" alt=""><span><b>SCIENCE PRO</b><small>Ibn Sino maktabiga tayyorlov</small></span></div>
@@ -1248,12 +1310,12 @@ function viewHome() {
 }
 const stile = (k, ico, c, t, d) => `<button class="stile" style="--c:${c}" data-go2="${k}"><span class="ico">${ico}</span><b>${esc(t)}</b><small>${esc(d)}</small><span class="go">Ochish →</span></button>`;
 function goPage(k) {
-  if (k === "en" || k === "sci") { store.set("sect", k); history_ = []; route = {v: "home"}; render(); window.scrollTo({top: 0}); return; }
+  if (k === "en" || k === "sci" || k === "pro") { store.set("sect", k); history_ = []; route = {v: "home"}; render(); window.scrollTo({top: 0}); return; }
   if (k === "mock") return go("section", {k: "mock"});
   if (k === "game") return go("game");
   go(k);
 }
-const MENU = [["home", "🏠", "Bosh sahifa"], ["sci", "🔬", "Tabiiy fan"], ["en", "🇬🇧", "Ingliz tili (bepul)"], ["mock", "🧪", "Mock Exam"], ["testlar", "📝", "Testlar"], ["lab", "🔭", "Kosmik laboratoriya"], ["kurslar", "🎓", "Kurslar"], ["natijalar", "🏆", "Natijalar"],
+const MENU = [["home", "🏠", "Bosh sahifa"], ["sci", "🔬", "Tabiiy fan"], ["en", "🇬🇧", "Ingliz tili (bepul)"], ["pro", "💎", "Pro kurs (pullik)"], ["mock", "🧪", "Mock Exam"], ["testlar", "📝", "Testlar"], ["lab", "🔭", "Kosmik laboratoriya"], ["kurslar", "🎓", "Kurslar"], ["natijalar", "🏆", "Natijalar"],
   ["rating", "🏅", "Reyting"], ["premium", "💎", "Premium"], ["biz", "🏫", "Maktabimiz"], ["aloqa", "💬", "Bog'lanish"], ["me", "👤", "Profil"]];
 function openMenu() {
   haptic("sel");
@@ -1679,7 +1741,7 @@ function viewPremium() {
 function viewTests() {
   $app.innerHTML = `<div class="titlebar" style="--c:var(--c-sinf5)"><div class="badge" style="font-size:22px">📝</div><h1>Testlar</h1></div>
     <p class="meta" style="margin:6px 4px 0">Bo'limni tanlang — testlar HEMIS uslubida, natija darhol chiqadi.</p>
-    ${DATA.sections.map(([k]) => {
+    ${DATA.sections.filter(([k]) => !PAID.includes(k)).map(([k]) => {
       const s = SEC[k] || SEC.mavzu, open = DATA.open.filter(t => t.kind === k);
       const fresh = open.filter(t => !isDone(t.code)).length;
       return `<button class="cat" style="--c:${s.c}" data-k="${k}">
@@ -3580,8 +3642,9 @@ function enHeader(title) {
 }
 const sectSwitch = () => {
   const s = store.get("sect", "sci");
-  return `<div class="sect" role="tablist"><button role="tab" data-sect="sci" class="${s === "sci" ? "on" : ""}">🔬 Tabiiy fan</button>
-    <button role="tab" data-sect="en" class="${s === "en" ? "on" : ""}">🇬🇧 Ingliz tili <em>bepul</em></button></div>`;
+  return `<div class="sect s3" role="tablist"><button role="tab" data-sect="sci" class="${s === "sci" ? "on" : ""}">🔬 Tabiiy fan</button>
+    <button role="tab" data-sect="en" class="${s === "en" ? "on" : ""}">🇬🇧 Ingliz tili <em>bepul</em></button>
+    <button role="tab" data-sect="pro" class="${s === "pro" ? "on" : ""}">💎 Pro kurs <em class="paid">pullik</em></button></div>`;
 };
 function bindChrome() {
   $app.querySelectorAll("[data-sect]").forEach(b => b.onclick = () => {
@@ -3776,6 +3839,69 @@ function viewEnQuiz() {
   if (nx) nx.onclick = () => { EQ.i++; EQ.picked = null; EQ.heard = ""; EQ.typed = ""; render(); };
   if (mode === "listen" && EQ.picked == null) setTimeout(() => say(w.en), 250);
   if (mode === "tr" && it.dir === "en" && EQ.picked == null) setTimeout(() => say(w.en), 250);
+}
+
+// ================= 💎 Pro kurs (pullik bo'lim, kod bilan) =================
+const PAID = ["kurs5", "kurs6", "mockpro"];
+const PRO = {
+  kurs5:   {name: "5-sinf Pro kurs", ico: "🌱", d: "Har bir bob bo'yicha chuqur testlar", g: "linear-gradient(135deg,#FF5FA2,#FF9A3D)"},
+  kurs6:   {name: "6-sinf Pro kurs", ico: "⚛️", d: "Har bir bob bo'yicha chuqur testlar", g: "linear-gradient(135deg,#7C5CFF,#22D3EE)"},
+  mockpro: {name: "MOCK PRO EXAM", ico: "🏆", d: "Imtihon formatidagi kuchaytirilgan sinov", g: "linear-gradient(135deg,#FFB020,#FF4D6D)"},
+};
+const isPaidTest = code => { const t = DATA && DATA.open.find(x => x.code === code); return !!(t && PAID.includes(t.kind)); };
+const inPro = () => (route.v === "home" && store.get("sect", "sci") === "pro") ||
+  (["section", "chapter"].includes(route.v) && PAID.includes(route.k)) ||
+  (["intro", "exam", "review"].includes(route.v) && isPaidTest(route.code));
+const proLocked = () => inPro() && !store.get("pro:ok", false);
+function viewProLock() {
+  $app.innerHTML = `${enHeader("💎 Pro kurs — pullik bo'lim")}${sectSwitch()}
+    <div class="card enfin prolock"><div class="big">💎</div><h2>Pro kurs</h2>
+      <span class="paytag">PULLIK</span>
+      <p>Kirish uchun ustoz bergan kodni kiriting.</p>
+      <input class="qin" id="enpin" type="password" inputmode="numeric" autocomplete="off" maxlength="8" placeholder="••••">
+      <div class="qres bad" id="enbad" style="display:none">❌ Kod noto'g'ri</div>
+      <button class="scta wide pro" id="enok">Kirish ✦</button></div>`;
+  bindChrome();
+  const inp = document.getElementById("enpin"), ok = () => {
+    if (pinHash(inp.value.trim()) === EN_PIN_H) { haptic("success"); store.set("pro:ok", true); render(); }
+    else { haptic("error"); document.getElementById("enbad").style.display = ""; inp.value = ""; inp.focus(); }
+  };
+  document.getElementById("enok").onclick = ok; inp.onkeydown = e => { if (e.key === "Enter") ok(); };
+  setTimeout(() => inp.focus(), 80);
+}
+function viewPro() {
+  const cnt = k => DATA.open.filter(t => t.kind === k).length;
+  const done = k => DATA.open.filter(t => t.kind === k && isDone(t.code)).length;
+  const chs = k => ((DATA.chapters || {})[k] || []).length;
+  const total = PAID.reduce((a, k) => a + cnt(k), 0);
+  $app.innerHTML = `${enHeader("💎 Pro kurs — pullik bo'lim")}
+    ${sectSwitch()}
+    <section class="prohero">
+      <div class="orbs"><i></i><i></i><i></i></div>
+      <span class="paytag big">💎 PULLIK KURS</span>
+      <h1><span class="shine">SCIENCE PRO</span><br>Premium kurs</h1>
+      <p>Har bir bob bo'yicha alohida testlar, MOCK PRO EXAM va shaxsiy natijalar tahlili.</p>
+      <div class="pstats"><div><b>${total}</b><small>ochiq test</small></div><div><b>${PAID.reduce((a, k) => a + done(k), 0)}</b><small>ishlangan</small></div><div><b>${chs("kurs5") + chs("kurs6")}</b><small>bob</small></div></div>
+    </section>
+    ${nyCount()}
+    <div class="shd"><h2>Kurslar</h2><p>Bo'limni tanlang</p></div>
+    <div class="ptiles">${PAID.map(k => {
+      const P = PRO[k], n = cnt(k), d = done(k);
+      return `<button class="ptile" style="--g:${P.g}" data-pk="${k}">
+        <span class="pico">${P.ico}</span><span class="pt"><b>${P.name}</b><small>${P.d}</small>
+        <em>${n ? `${n} ta test · ${d} ta ishlangan` : k === "mockpro" ? "Imtihonlar tez orada" : `${chs(k)} ta bob · testlar tez orada`}</em></span>
+        <span class="pgo">›</span>${n ? `<span class="pbar"><i style="width:${100 * d / n}%"></i></span>` : ""}</button>`;
+    }).join("")}</div>
+    <div class="shd"><h2>Pro'da nimalar bor?</h2></div>
+    <div class="pfeat">
+      <div><span>📚</span><b>Har bir bob</b><p>Darslikning har bobi uchun alohida test.</p></div>
+      <div><span>🏆</span><b>MOCK PRO</b><p>Ibn Sino formatidagi kuchli sinovlar.</p></div>
+      <div><span>📊</span><b>Tahlil</b><p>Mavzular bo'yicha foiz va xatolar.</p></div>
+      <div><span>🥇</span><b>Pro reyting</b><p>Faqat kurs o'quvchilari orasida.</p></div>
+    </div>
+    <footer>💎 Pro kurs · ${T("updated", {d: esc(DATA.updated)})}</footer>`;
+  bindChrome();
+  $app.querySelectorAll("[data-pk]").forEach(b => b.onclick = () => { haptic("sel"); go("section", {k: b.dataset.pk}); });
 }
 
 // ---------------- Ma'lumotlarni yuklash ----------------
