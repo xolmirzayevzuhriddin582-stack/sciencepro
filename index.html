@@ -4317,7 +4317,7 @@ function viewYozma2(d, k, b) {
     <div class="card"><h2 style="margin:0 0 6px;font:800 20px/1.25 var(--display)">${esc(d.title || "Yozma ish")}</h2>
       <p class="meta" style="margin:0">${d.tasks.length} ta topshiriq · ${total} ball · tavsiya etilgan vaqt ${d.mins || 80} daqiqa</p>
       <div class="rgoal ${was ? "ok" : ""}" style="margin-top:10px">${was ? `✅ Yozma ish topshirilgan${last ? `: <b>${last.sc}/${total}</b>` : ""} — test ochiq` : `🎯 Test ochilishi uchun kamida <b>${pass} ball</b> (70%) to'plang${last ? ` · oxirgi natija: <b>${last.sc}/${total}</b>` : ""}`}</div></div>
-    ${d.tasks.map(t => `<div class="card yt" data-t="${t.n}"><h3 class="ckq">${t.n}. ${esc(t.t)} <span class="ysc" id="ysc${t.n}"></span></h3>
+    ${d.tasks.map(t => `<div class="card yt" data-t="${t.n}"><h3 class="ckq">${t.no || t.n}. ${esc(t.t)} <span class="ysc" id="ysc${t.n}"></span></h3>
       ${(t.intro || []).map(x => `<p>${esc(x)}</p>`).join("")}
       ${t.img.map(im => `<img class="qimg" src="${limg(k, b, im)}" alt="" loading="lazy">`).join("")}
       ${t.parts.map(p => { const ks = ykeys(p); return `<div class="yp"><p class="ypq"><b>${p.l})</b> ${esc(p.q)} <span class="ypts">[${p.pts}]</span></p>
@@ -4342,7 +4342,7 @@ function viewYozma2(d, k, b) {
       let ts = 0;
       t.parts.forEach(p => { const ks = ykeys(p); const f = p.f.map((lb, i) => yfield(ks[i] || ["kw", [[""]]], dr[`${t.n}${p.l}${i}`]));
         const ps = p.pts * f.reduce((a, x) => a + x, 0) / f.length; ts += ps;
-        p.f.forEach((lb, i) => { const v = dr[`${t.n}${p.l}${i}`]; const kk = ks[i]; lines.push(`${t.n}${p.l}) ${lb}: ${kk && kk[0] === "pick" ? (kk[1][v] ?? "—") : (v || "—")}`); }); });
+        p.f.forEach((lb, i) => { const v = dr[`${t.n}${p.l}${i}`]; const kk = ks[i]; lines.push(`${t.no || t.n}${p.l}) ${lb}: ${kk && kk[0] === "pick" ? (kk[1][v] ?? "—") : (v || "—")}`); }); });
       ts = Math.round(ts * 2) / 2; sc += ts;
       const max = t.parts.reduce((a, p) => a + p.pts, 0), el = document.getElementById("ysc" + t.n);
       el.textContent = `${ts}/${max}`; el.className = "ysc " + (ts >= max ? "ok" : ts > 0 ? "mid" : "bad");
