@@ -1112,7 +1112,9 @@ const canSend = () => !!(tg && tg.sendData && tg.platform !== "unknown" && !(tg.
 
 const $app = document.getElementById("app"), $nav = document.getElementById("nav");
 const params = new URLSearchParams(location.search);
-const AUTH = params.get("k") || "";
+// Kalit (k) faqat «📝 Testlar» tugmasida bor. Boshqa tugmadan ochilsa ham ishlashi uchun shu telefonda eslab qolamiz.
+const AUTH = (() => { const k = params.get("k") || "", u = params.get("u") || "";
+  try { if (k && u) localStorage.setItem("sp:auth:" + u, k); return k || (u ? localStorage.getItem("sp:auth:" + u) || "" : ""); } catch (e) { return k; } })();
 // Javobni bot API'siga to'g'ridan-to'g'ri yuborish (ilova yopilmaydi). Ishlamasa — null (Telegram orqali yuboriladi).
 async function apiPost(payload) {
   if (!DATA || !DATA.api || (!AUTH && payload.t !== "live")) return null;
@@ -4051,7 +4053,7 @@ function viewProLock() {
 function viewProRating() {
   const R = DATA.prorating || [], me = R.findIndex(r => r[0] === myHash);
   $app.innerHTML = `<div class="titlebar"><div class="badge" style="font-size:22px">🏆</div><h1>Pro reyting</h1></div>
-    <div class="card" style="margin-top:12px"><p class="meta" style="margin:0">Ball qanday yig'iladi: 📖 mavzu matni va topshiriqlar — <b>10 ball</b> · ✍️ yozma ish — olgan ballingiz (60 dan) · 📝 har bir test — to'g'ri javoblar soni.
+    <div class="card" style="margin-top:12px"><p class="meta" style="margin:0">Ball qanday yig'iladi: 📖 mavzu matni va topshiriqlar — <b>10 ball</b> · ✍️ yozma ish — olgan ballingiz (30 dan) · 📝 har bir test — to'g'ri javoblar soni.
       <br>🔁 Yozma ish va testlarni qayta ishlab ballni oshirish mumkin — <b>eng yaxshi natija</b> hisoblanadi.</p></div>
     ${me >= 0 ? `<div class="prme"><span>Sizning o'rningiz</span><b>${me + 1}</b><em>${R[me][2]} ball · ${R[me][3]} bosqich</em></div>` : ""}
     <div class="prlist">${R.length ? R.map((r, i) => `<div class="prr ${i === me ? "me" : ""} ${i < 3 ? "top" : ""}"><span class="prn">${["🥇", "🥈", "🥉"][i] || i + 1}</span>
@@ -4107,7 +4109,7 @@ const STAGES = [["dars", "📖", "Mavzu matni", "O'qing va tushunib oling"], ["y
 const lessonsOf = (k, b) => ((DATA.lessons || {})[k] || {})[String(b)] || {};
 const progOf = (k, b) => (store.get("pro:prog", {})[k + ":" + b] || {});
 function setProg(k, b, st) { const p = store.get("pro:prog", {}); p[k + ":" + b] = {...(p[k + ":" + b] || {}), [st]: Date.now()}; store.set("pro:prog", p);
-  if (st !== "yozma") apiPost({t: "prog", key: k + ":" + b, st}); }
+  syncProg(); }
 const bobTests = (k, b) => DATA.open.filter(t => t.kind === k && t.bob === b);
 const bobFin = (k, b) => ((DATA.kinds[k] || {}).tests || []).filter(t => t.bob === b);
 function levelInfo(k, b) {
@@ -4424,16 +4426,21 @@ async function viewProYozma() {
     back();
   };
 }
-async function syncProg() {        // avval telefonda saqlangan bosqichlarni botga bir marta yuboramiz (reyting uchun)
-  if (!AUTH || store.get("pro:synced2", false)) return;
-  const P = store.get("pro:prog", {}); let ok = true;
-  for (const [key, v] of Object.entries(P)) {
-    if (v.dars && !(await apiPost({t: "prog", key, st: "dars"}))) ok = false;
-    const [k, b] = key.split(":"), r = store.get(`pro:y2:${k}:${b}:r`, null);
-    if (v.yozma && r && !(await apiPost({t: "prog", key, st: "yozma", sc: r.sc}))) ok = false;
-  }
-  Object.entries(rcPass()).forEach(([id, r]) => { if (r.ok) apiPost({t: "prog", key: id, st: "rc", sc: r.best}); });
-  if (ok) store.set("pro:synced2", true);
+let SYNCING = false;
+async function syncProg() {        // telefondagi bosqichlar botga yetib borguncha har safar qayta yuboriladi (reyting va ustoz paneli uchun)
+  if (!AUTH || SYNCING) return; SYNCING = true;
+  try {
+    const P = store.get("pro:prog", {}), sent = store.get("pro:sent", {});
+    for (const [key, v] of Object.entries(P)) {
+      const S = sent[key] = sent[key] || {}, [k, b] = key.split(":"), r = store.get(`pro:y2:${k}:${b}:r`, null);
+      if (v.dars && !S.dars && await apiPost({t: "prog", key, st: "dars"})) S.dars = 1;
+      if (r && r.sc > (S.ysc || 0) && await apiPost({t: "prog", key, st: v.yozma ? "yozma" : "yozma_try", sc: r.sc})) S.ysc = r.sc;
+      if (v.yozma && !S.yozma && await apiPost({t: "prog", key, st: "yozma", sc: r ? r.sc : null})) S.yozma = 1;
+      store.set("pro:sent", sent);
+    }
+    const rsent = store.get("rc:sent", {});
+    for (const [id, r] of Object.entries(rcPass())) if (r.ok && !rsent[id] && await apiPost({t: "prog", key: id, st: "rc", sc: r.best})) { rsent[id] = 1; store.set("rc:sent", rsent); }
+  } finally { SYNCING = false; }
 }
 async function flushYozma() {
   const pend = store.get("pro:ypend", []); if (!pend.length) return;
@@ -4583,12 +4590,18 @@ async function viewStaff() {
     const uniq = [...new Set(keys)].sort();
     box.innerHTML = uniq.length ? uniq.map(key => {
       const [kind, bob] = key.split(":"), list = d.prog[key] || [], tests = d.tests[key] || [];
-      const names = [...new Set(list.map(x => x.n).concat(tests.map(x => x.n)))];
-      return `<div class="card"><h3 class="ckq">${esc((PRO[kind] || {}).name || kind)} · ${bob}-bob <span class="ypts">${names.length} o'quvchi</span></h3>
+      // Testni ishlagan bo'lsa — 📖 va ✍️ ham o'tilgan (test faqat ulardan keyin ochiladi)
+      const rows = [...new Set(list.map(x => x.n).concat(tests.map(x => x.n)))].map(n => {
+        const p = list.find(x => x.n === n) || {}, ts = tests.filter(x => x.n === n);
+        const dars = !!(p.dars || p.yozma != null || ts.length), yoz = p.yozma != null || ts.length > 0;
+        return {n, p, ts, dars, yoz, lvl: (dars ? 1 : 0) + (yoz ? 1 : 0) + (ts.length ? 1 : 0)}; }).sort((a, b) => b.lvl - a.lvl || a.n.localeCompare(b.n));
+      const cnt = f => rows.filter(f).length;
+      return `<div class="card"><h3 class="ckq">${esc((PRO[kind] || {}).name || kind)} · ${bob}-bob <span class="ypts">${rows.length} o'quvchi</span></h3>
+        <div class="facts" style="margin:6px 0 10px"><div><b>${cnt(r => r.dars)}</b><span>📖 matndan o'tdi</span></div><div><b>${cnt(r => r.yoz)}</b><span>✍️ yozmadan o'tdi</span></div><div><b>${cnt(r => r.ts.length)}</b><span>📝 test ishladi</span></div></div>
         <div class="stbl"><div class="sth"><span>O'quvchi</span><span>📖</span><span>✍️</span><span>📝 test</span></div>
-        ${names.map(n => { const p = list.find(x => x.n === n) || {}, ts = tests.filter(x => x.n === n);
-          const yz = p.yozma != null ? `✅ ${p.yozma === 1 ? "" : p.yozma}` : p.yozma_try != null ? `❌ ${p.yozma_try}` : "—";
-          return `<div class="str"><b>${esc(n)}</b><span>${p.dars ? "✅" : "—"}</span><span>${yz}</span><span>${ts.length ? ts.map(t => t.s).join(", ") : "—"}</span></div>`; }).join("")}</div></div>`;
+        ${rows.map(({n, p, ts, dars, yoz}) => {
+          const yz = p.yozma != null ? `✅ ${p.yozma === 1 ? "" : p.yozma}` : yoz ? "✅" : p.yozma_try != null ? `❌ ${p.yozma_try}` : "—";
+          return `<div class="str"><b>${esc(n)}</b><span>${dars ? "✅" : "—"}</span><span>${yz}</span><span>${ts.length ? ts.map(t => t.s).join(", ") : "—"}</span></div>`; }).join("")}</div></div>`;
     }).join("") : `<div class="card"><div class="empty">Hali hech kim Pro bosqichlarini boshlamagan</div></div>`;
   }
   if (tab === "rc") {
@@ -4631,7 +4644,7 @@ async function load() {
   if (running) { route = {v: "intro", code: running.code}; history_ = [{v: "home"}]; }
   render();
   flushPending(); flushYozma(); syncProg();
-  setInterval(async () => { if (!["exam", "game", "dnk"].includes(route.v)) { if (await load()) flushPending(); } }, 120000);
+  setInterval(async () => { if (!["exam", "game", "dnk"].includes(route.v)) { if (await load()) flushPending(); flushYozma(); syncProg(); } }, 120000);
 })();
 </script>
 </body>
