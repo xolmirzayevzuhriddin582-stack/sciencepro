@@ -936,6 +936,7 @@
   .jvhero b{font:800 17px/1.2 var(--display)}.jvhero span{font-size:13.5px;line-height:1.4}.jvhero small{color:var(--hint)}
   .rcu.jv.lock{opacity:.55}.rcu.jv.done .rn{background:linear-gradient(135deg,#FFD36E,#F2A31E)}
   .trn{color:#22D3EE;font-size:12.5px;font-family:"DejaVu Sans",Arial,sans-serif;opacity:.9}
+  .enrule{padding:8px}.enrule .rimg{width:100%;border-radius:10px;display:block;margin:0 0 6px;background:#fff}
 </style>
 </head>
 <body>
@@ -1285,7 +1286,7 @@ function render() {
   SNOW.set(!inExam); MUSIC.quiet(inExam);
   $nav.style.display = inExam ? "none" : "";
   [...$nav.children].forEach(b => b.classList.toggle("on", b.dataset.go === route.v ||
-    (b.dataset.go === "home" && ["section", "chapter", "intro", "kurslar", "natijalar", "testlar", "biz", "aloqa", "premium", "lab", "en_topics", "en_topic", "en_learn", "en_quiz", "en_rc", "en_rcu", "en_rcp", "en_jv", "prorating", "staff", "pro_dars", "pro_yozma"].includes(route.v))));
+    (b.dataset.go === "home" && ["section", "chapter", "intro", "kurslar", "natijalar", "testlar", "biz", "aloqa", "premium", "lab", "en_topics", "en_topic", "en_learn", "en_quiz", "en_rc", "en_rcu", "en_rcp", "en_jv", "pro_lugat", "rcrating", "prorating", "staff", "pro_dars", "pro_yozma"].includes(route.v))));
   if (tg && tg.BackButton) (["home", "rating", "me"].includes(route.v) ? tg.BackButton.hide() : tg.BackButton.show());
   if (tg) { try { inExam ? tg.enableClosingConfirmation() : tg.disableClosingConfirmation(); } catch (e) {} }
   // Testning mavzuli foni (masalan, Quyosh sistemasi) — faqat shu test ochiq paytda
@@ -1294,7 +1295,7 @@ function render() {
   const pro = inPro(); document.documentElement.classList.toggle("th-pro", pro);
   if (route.v !== "natijalar") { const rb = document.getElementById("rbg"); if (rb) rb.remove(); clearInterval(window._rsl); }
   FX.set(route.v === "game" || route.v === "dnk" || (route.v === "natijalar" && (DATA.results_bg || []).length) || (route.v === "exam" && !(ct && ct.theme === "space")) ? "off" : (ct && ct.theme === "space") || pro ? "space" : "soft");
-  (({pro_map: viewProMap, pro_level: viewProLevel, pro_dars: viewProDars, pro_yozma: viewProYozma, pro_lock: viewProLock, pro_home: viewPro, en_lock: viewEnLock, en_home: viewEnglish, lab: viewLab, premium: viewPremium, testlar: viewTests, biz: viewAbout, aloqa: viewContact, kurslar: viewCourses, natijalar: viewResults, dnk: viewDnk, game: viewGame, home: viewHome, section: viewSection, chapter: viewChapter, intro: viewIntro, exam: viewExam, review: viewReview, rating: viewRating, me: viewMe, en_topics: viewEnTopics, en_topic: viewEnTopic, en_learn: viewEnLearn, en_quiz: viewEnQuiz, en_rc: viewEnRC, en_rcu: viewEnRCU, en_rcp: viewEnRCP, en_jv: viewEnJV, staff: viewStaff, prorating: viewProRating})[enLocked() ? "en_lock" : proLocked() ? "pro_lock" : route.v === "home" && store.get("sect", "sci") === "en" ? "en_home"
+  (({pro_map: viewProMap, pro_level: viewProLevel, pro_dars: viewProDars, pro_yozma: viewProYozma, pro_lock: viewProLock, pro_home: viewPro, en_lock: viewEnLock, en_home: viewEnglish, lab: viewLab, premium: viewPremium, testlar: viewTests, biz: viewAbout, aloqa: viewContact, kurslar: viewCourses, natijalar: viewResults, dnk: viewDnk, game: viewGame, home: viewHome, section: viewSection, chapter: viewChapter, intro: viewIntro, exam: viewExam, review: viewReview, rating: viewRating, me: viewMe, en_topics: viewEnTopics, en_topic: viewEnTopic, en_learn: viewEnLearn, en_quiz: viewEnQuiz, en_rc: viewEnRC, en_rcu: viewEnRCU, en_rcp: viewEnRCP, en_jv: viewEnJV, pro_lugat: viewProLugat, rcrating: viewRcRating, staff: viewStaff, prorating: viewProRating})[enLocked() ? "en_lock" : proLocked() ? "pro_lock" : route.v === "home" && store.get("sect", "sci") === "en" ? "en_home"
     : route.v === "home" && store.get("sect", "sci") === "pro" ? "pro_home"
     : route.v === "section" && GAME_KINDS.includes(route.k) ? "pro_map" : route.v === "chapter" && GAME_KINDS.includes(route.k) ? "pro_level" : route.v] || viewEnglish)();
 }
@@ -1934,7 +1935,7 @@ function viewPremium() {
 function viewTests() {
   $app.innerHTML = `<div class="titlebar" style="--c:var(--c-sinf5)"><div class="badge" style="font-size:22px">📝</div><h1>Testlar</h1></div>
     <p class="meta" style="margin:6px 4px 0">Bo'limni tanlang — testlar HEMIS uslubida, natija darhol chiqadi.</p>
-    ${DATA.sections.filter(([k]) => !PAID.includes(k)).map(([k]) => {
+    ${DATA.sections.filter(([k]) => !PAID.includes(k) && !EN_KINDS.includes(k)).map(([k]) => {
       const s = SEC[k] || SEC.mavzu, open = DATA.open.filter(t => t.kind === k);
       const fresh = open.filter(t => !isDone(t.code)).length;
       return `<button class="cat" style="--c:${s.c}" data-k="${k}">
@@ -3923,6 +3924,19 @@ function viewEnglish() {
       <small class="enpt">${known} / ${EN_ALL.length} so'z · ${seen - known > 0 ? `${seen - known} tasi yodlanmoqda` : "boshlang!"}</small>
     </section>
     ${nyCount()}
+    <div class="shd"><h2>Sinflar</h2><p>Bosqichma-bosqich: 📖 matn → ✍️ yozma → 📝 test → 🔤 vocabulary</p></div>
+    <div class="ptiles">${EN_KINDS.filter(k => isTeacher() || levels(k).some(l => l.list.length)).map(k => { const P = PRO[k], L = levels(k), dn = L.filter(l => l.complete).length, ready = L.filter(l => l.list.length).length;
+      return `<button class="ptile" style="--g:${P.g}" data-ek="${k}"><span class="pico">${P.ico}</span><span class="pt"><b>${P.name}</b><small>${P.d}</small>
+        <em>${ready ? `${ready} ta unit tayyor · ${dn} tasi tugatilgan` : "Unitlar tez orada"}</em></span><span class="pgo">›</span>${ready ? `<span class="pbar"><i style="width:${100 * dn / ready}%"></i></span>` : ""}</button>`; }).join("")}</div>
+    ${(() => { const R = DATA.enrating || [], me = R.findIndex(r => r[0] === myHash);
+      return `<button class="prbtn" id="enrat"><span>🏆</span><span class="pt"><b>Ingliz tili reytingi</b><small>${R.length ? `${R.length} o'quvchi · 1-o'rin: ${esc(R[0][1])} (${R[0][2]} ball)` : "Birinchi bo'lib ball to'plang!"}</small></span>${me >= 0 ? `<em>${me + 1}-o'rin</em>` : ""}<span class="pgo">›</span></button>`; })()}
+    <div class="shd"><h2>Challenge</h2><p>Kitoblar bo'yicha so'z bellashuvi — reyting bilan</p></div>
+    <div class="stiles">
+      ${stile("en_rc", "📘", "#1E4FA8", "Reading Challenge 1", DATA.rc1 ? "20 unit · kitobdagi barcha so'zlar" : "Tez orada")}
+      ${stile("en_jv", "👨‍🏫", "#0E9F6E", "Javlonbek ustoz", "36 unit · 720 so'z · grammatika lug'ati")}
+    </div>
+    ${(() => { const R = DATA.rcrating || [], me = R.findIndex(r => r[0] === myHash);
+      return `<button class="prbtn" id="rcrat"><span>🏆</span><span class="pt"><b>Challenge reytingi</b><small>${R.length ? `${R.length} o'quvchi · 1-o'rin: ${esc(R[0][1])} (${R[0][2]} ball)` : "Birinchi bo'lib ball to'plang!"}</small></span>${me >= 0 ? `<em>${me + 1}-o'rin</em>` : ""}<span class="pgo">›</span></button>`; })()}
     <div class="shd"><h2>Mashqlar</h2><p>Har biri — 10 ta savol, XP ball yig'iladi</p></div>
     <div class="stiles">
       ${stile("en_learn", "🃏", "#2D7FC1", "Yodlash kartalari", due ? `${due} ta so'z takrorlashni kutyapti` : "Yangi so'zlarni o'rganing")}
@@ -3930,8 +3944,6 @@ function viewEnglish() {
       ${stile("en_quiz:listen", "🎧", "#8A6AD0", "Eshitib top", "So'zni eshiting, tanlang")}
       ${stile("en_quiz:spell", "✍️", "#E08A1E", "Imlo", "So'zni inglizcha yozing")}
       ${SR ? stile("en_quiz:speak", "🎤", "#D2466E", "Talaffuz", "So'zni ovoz chiqarib ayting") : ""}
-      ${stile("en_jv", "👨‍🏫", "#0E9F6E", "Javlonbek ustoz", "36 unit · 720 so'z · grammatika lug'ati")}
-      ${stile("en_rc", "📘", "#1E4FA8", "Reading Challenge 1", DATA.rc1 ? "20 unit · kitobdagi barcha so'zlar" : "Tez orada")}
       ${stile("en_topics", "📚", "#0E6E61", "Lug'at", `${EN_BASE.length} ta mavzu, ${EN_ALL.length} so'z`)}
       ${stile("ingliz", "📝", "var(--c-ingliz)", "Ingliz tili testlari", ing ? `${ing} ta ochiq test` : "SUPER 100 va boshqalar")}
     </div>
@@ -3941,6 +3953,9 @@ function viewEnglish() {
   bindChrome(); enBind();
   document.getElementById("enGo").onclick = () => { haptic("sel"); go("en_learn"); };
   document.getElementById("enTop").onclick = () => { haptic("sel"); go("en_topics"); };
+  $app.querySelectorAll("[data-ek]").forEach(b => b.onclick = () => { haptic("sel"); go("section", {k: b.dataset.ek}); });
+  document.getElementById("enrat").onclick = () => { haptic("sel"); go("prorating", {g: "en"}); };
+  document.getElementById("rcrat").onclick = () => { haptic("sel"); go("rcrating"); };
 }
 function enTopicBtn(t) {
   const k = t.w.filter(enKnown).length;
@@ -3981,6 +3996,7 @@ function viewEnTopic() {
 let EL = null;
 function viewEnLearn() {
   if (String(route.t || "").startsWith("jv-")) jvBook();
+  if (String(route.t || "").startsWith("lg-") && !EN.find(x => x.id === route.t)) { lgLoad(route.t).then(() => { if (route.v === "en_learn") render(); }); $app.innerHTML = `<div class="card"><div class="empty">${T("loading")}</div></div>`; return; }
   if (String(route.t || "").startsWith("rc1") && !RC) { $app.innerHTML = `<div class="card"><div class="empty">${T("loading")}</div></div>`; loadRC().then(() => { if (route.v === "en_learn") render(); }); return; }
   if (!EL || EL.key !== JSON.stringify(route)) {
     const pool = route.t ? (EN.find(x => x.id === route.t) || EN[0]).w : EN_ALL;
@@ -4024,7 +4040,7 @@ function enMakeQuiz(mode, tid) {
   const tw = tid ? (EN.find(x => x.id === tid) || EN[0]).w : [];
   const BASE = tw.concat(EN_ALL);
   let pool = tid ? tw.filter(w => mode === "tr" || !w.idi) : EN_ALL.filter(enSeen);
-  if (pool.length < 10) pool = pool.concat(shuffle(EN_ALL.filter(w => !pool.includes(w))).slice(0, 10 - pool.length + 10));
+  if (pool.length < 10 && !(tid && (EN.find(x => x.id === tid) || {}).part)) pool = pool.concat(shuffle(EN_ALL.filter(w => !pool.includes(w))).slice(0, 10 - pool.length + 10));
   const sameT = w => tw.filter(x => x.en !== w.en && x.uz !== w.uz && !!x.idi === !!w.idi);
   const isPart = !!(tid && (EN.find(x => x.id === tid) || {}).part);
   return shuffle(pool).slice(0, isPart ? pool.length : 10).map((w, i) => {
@@ -4036,6 +4052,7 @@ function enMakeQuiz(mode, tid) {
 }
 function viewEnQuiz() {
   if (String(route.t || "").startsWith("jv-")) jvBook();
+  if (String(route.t || "").startsWith("lg-") && !EN.find(x => x.id === route.t)) { lgLoad(route.t).then(() => { if (route.v === "en_quiz") render(); }); $app.innerHTML = `<div class="card"><div class="empty">${T("loading")}</div></div>`; return; }
   if (String(route.t || "").startsWith("rc1") && !RC) { $app.innerHTML = `<div class="card"><div class="empty">${T("loading")}</div></div>`; loadRC().then(() => { if (route.v === "en_quiz") render(); }); return; }
   const mode = route.mode || "tr";
   if (!EQ || EQ.key !== JSON.stringify(route)) EQ = {key: JSON.stringify(route), q: enMakeQuiz(mode, route.t), i: 0, ok: 0, picked: null, wrong: []};
@@ -4049,7 +4066,8 @@ function viewEnQuiz() {
     if (PI && mode === "tr") {
       const n = EQ.q.length, perfect = EQ.ok === n, had = rcDone(PI.p.id);
       if (!EQ.rec) { rcRecord(PI.p.id, EQ.ok, n); EQ.rec = true; if (perfect) { haptic("success"); confetti(); } }
-      const nxt = PI.jv ? (jvBook().units[PI.ui + 1] || {parts: []}).parts[0] : PI.u.parts[PI.j + 1];
+      if (PI.lg && perfect && !progOf(PI.k, PI.b).lugat) setProg(PI.k, PI.b, "lugat");
+      const nxt = PI.lg ? null : PI.jv ? (jvBook().units[PI.ui + 1] || {parts: []}).parts[0] : PI.u.parts[PI.j + 1];
       $app.innerHTML = `<div class="card enfin"><div class="big">${perfect ? "🏆" : pct >= 80 ? "💪" : "📚"}</div>
         <h2>${EQ.ok} / ${n}</h2>
         <p>${perfect ? (nxt ? `Xatosiz! 🎉 <b>${esc(nxt.name)}</b> ochildi 🔓` : "Xatosiz! 🎉 Unit to'liq o'tildi 👑") : `${n - EQ.ok} ta xato. Keyingi bosqich faqat <b>xatosiz</b> natijada ochiladi — xato so'zlarni takrorlab, qayta ishlang 💪`}</p>
@@ -4058,7 +4076,7 @@ function viewEnQuiz() {
       $app.querySelectorAll("[data-say]").forEach(b => b.onclick = () => say(b.dataset.say));
       const ag = document.getElementById("again"); if (ag) ag.onclick = () => { EQ = null; render(); };
       const nx = document.getElementById("nxt"); if (nx) nx.onclick = () => { history_.pop(); route = {v: "en_rcp", t: nxt.id}; render(); };
-      document.getElementById("home").onclick = () => { if (PI.jv) { history_ = [{v: "home"}]; route = {v: "en_jv"}; render(); return; } history_ = [{v: "home"}, {v: "en_rc"}]; route = {v: "en_rcu", t: PI.u.id}; render(); };
+      document.getElementById("home").onclick = () => { if (PI.lg) { history_ = [{v: "home"}, {v: "section", k: PI.k}]; route = {v: "chapter", k: PI.k, b: PI.b}; render(); return; } if (PI.jv) { history_ = [{v: "home"}]; route = {v: "en_jv"}; render(); return; } history_ = [{v: "home"}, {v: "en_rc"}]; route = {v: "en_rcu", t: PI.u.id}; render(); };
       return;
     }
     $app.innerHTML = `<div class="card enfin"><div class="big">${pct >= 80 ? "🏆" : pct >= 50 ? "👍" : "📚"}</div>
@@ -4125,10 +4143,13 @@ const PRO = {
   kurs5:   {name: "5-sinf Pro kurs", ico: "🌱", d: "Har bir bob bo'yicha chuqur testlar", g: "linear-gradient(135deg,#FF5FA2,#FF9A3D)"},
   kurs6:   {name: "6-sinf Pro kurs", ico: "⚛️", d: "Har bir bob bo'yicha chuqur testlar", g: "linear-gradient(135deg,#7C5CFF,#22D3EE)"},
   mockpro: {name: "MOCK PRO EXAM", ico: "🏆", d: "Imtihon formatidagi kuchaytirilgan sinov", g: "linear-gradient(135deg,#FFB020,#FF4D6D)"},
+  en4:     {name: "4-sinf Ingliz tili", ico: "🧒", d: "Unitlar: qoida va topshiriqlar → test → vocabulary", g: "linear-gradient(135deg,#FF8A3D,#FF5FA2)"},
+  en5:     {name: "5-sinf Ingliz tili", ico: "🇬🇧", d: "Unitlar: matn → yozma → test → vocabulary", g: "linear-gradient(135deg,#1E4FA8,#22D3EE)"},
+  en6:     {name: "6-sinf Ingliz tili", ico: "🎓", d: "Unitlar: matn → yozma → test → vocabulary", g: "linear-gradient(135deg,#0E9F6E,#7C5CFF)"},
 };
 const isPaidTest = code => { const t = DATA && DATA.open.find(x => x.code === code); return !!(t && PAID.includes(t.kind)); };
 const inPro = () => (route.v === "home" && store.get("sect", "sci") === "pro") ||
-  (["section", "chapter", "pro_dars", "pro_yozma"].includes(route.v) && PAID.includes(route.k)) || route.v === "prorating" ||
+  (["section", "chapter", "pro_dars", "pro_yozma"].includes(route.v) && PAID.includes(route.k)) || (route.v === "prorating" && route.g !== "en") ||
   (["intro", "exam", "review"].includes(route.v) && isPaidTest(route.code));
 const proLocked = () => inPro() && !store.get("pro:ok", false) && !isTeacher();
 function viewProLock() {
@@ -4148,7 +4169,7 @@ function viewProLock() {
   setTimeout(() => inp.focus(), 80);
 }
 function viewProRating() {
-  const R = DATA.prorating || [], me = R.findIndex(r => r[0] === myHash);
+  const EG = route.g === "en", R = (EG ? DATA.enrating : DATA.prorating) || [], me = R.findIndex(r => r[0] === myHash);
   const open = route.open ?? (me >= 0 ? me : -1);
   // Har bob uchun: hozir qayerda va qaysi bosqichdan necha ball
   const bobLine = (key, B) => {
@@ -4159,14 +4180,14 @@ function viewProRating() {
       : yOk ? "📝 Testga o'tdi, hali ishlamagan" : B.d ? `✍️ Yozma ishda${y ? ` (hozircha ${y[0]}/${y[1]})` : ""}` : "📖 Mavzu matnida";
     const tsum = B.t.reduce((a, t) => a + t[1], 0);
     return `<div class="prb"><div class="prbh"><b>${esc((PRO[k] || {}).name || k)} · ${esc(name)}</b><span class="prw">📍 ${where}</span></div>
-      <div class="prst">
+      <div class="prst" ${EN_KINDS.includes(k) ? 'style="grid-template-columns:repeat(4,1fr)"' : ""}>
         <div class="${B.d ? "ok" : ""}"><i>📖</i><b>${B.d ? 10 : 0}</b><small>Matn</small></div>
-        <div class="${yOk ? "ok" : y ? "mid" : ""}"><i>✍️</i><b>${y && y[0] == null ? "✓" : `${y ? y[0] : 0}<em>/${y ? y[1] : 30}</em>`}</b><small>${y && y[0] == null ? "o'tgan, ball kelmagan" : "Yozma ish"}</small></div>
-        <div class="${B.t.length ? "ok" : ""}"><i>📝</i><b>${tsum}</b><small>Testlar</small></div></div>
+        <div class="${yOk ? "ok" : y ? "mid" : ""}"><i>✍️</i><b>${y && y[0] == null ? "✓" : `${y ? y[0] : 0}<em>/${y ? y[1] : 30}</em>`}</b><small>${y && y[0] == null ? "o'tgan, ball kelmagan" : EN_KINDS.includes(k) ? "Topshiriqlar" : "Yozma ish"}</small></div>
+        <div class="${B.t.length ? "ok" : ""}"><i>📝</i><b>${tsum}</b><small>Testlar</small></div>${EN_KINDS.includes(k) ? `<div class="${B.l ? "ok" : ""}"><i>🔤</i><b>${B.l ? 10 : 0}</b><small>Vocabulary</small></div>` : ""}</div>
       ${B.t.length ? `<div class="prts">${B.t.map(t => `<span>${esc(t[0])}<b>${t[1]}/${t[2]}</b></span>`).join("")}</div>` : ""}</div>`;
   };
-  $app.innerHTML = `<div class="titlebar"><div class="badge" style="font-size:22px">🏆</div><h1>Pro reyting</h1></div>
-    <div class="card" style="margin-top:12px"><p class="meta" style="margin:0">Ball: 📖 mavzu matni va topshiriqlar — <b>10</b> · ✍️ yozma ish — olgan ball (<b>30</b> dan) · 📝 har bir test — to'g'ri javoblar soni.
+  $app.innerHTML = `<div class="titlebar"><div class="badge" style="font-size:22px">🏆</div><h1>${EG ? "Ingliz tili reytingi" : "Pro reyting"}</h1></div>
+    <div class="card" style="margin-top:12px"><p class="meta" style="margin:0">Ball: 📖 mavzu matni va topshiriqlar — <b>10</b> · ✍️ yozma ish — olgan ball · 📝 har bir test — to'g'ri javoblar soni${EG ? " · 🔤 vocabulary — <b>10</b>" : ""}.
       🔁 Qayta ishlab oshirish mumkin — <b>eng yaxshi natija</b> hisoblanadi. <b>O'quvchini bosing — qayerdan necha ball olgani va qayerga yetgani ochiladi.</b></p></div>
     ${!AUTH ? `<div class="tip">⚠️ Ilova botga ulanmagan — bosqichlaringiz reytingga tushmayapti. Botdagi pastki <b>«📝 Testlar»</b> tugmasi orqali qayta kiring.</div>` : ""}
     ${me >= 0 ? `<div class="prme"><span>Sizning o'rningiz</span><b>${me + 1}</b><em>${R[me][2]} ball · ${R[me][3]} bosqich</em></div>` : ""}
@@ -4223,9 +4244,10 @@ function viewPro() {
 
 // ================= 🎮 Pro kurs: bosqichma-bosqich (o'yindagidek) =================
 // Har bob = level: 📖 mavzu matni → ✍️ yozma ish → 📝 test. Oldingisini tugatmaguncha keyingisi ochilmaydi.
-const GAME_KINDS = ["kurs5", "kurs6"];
+const GAME_KINDS = ["kurs5", "kurs6", "en4", "en5", "en6"];
+const EN_KINDS = ["en4", "en5", "en6"];
 const STAGES = [["dars", "📖", "Mavzu matni", "O'qing va tushunib oling"], ["yozma", "✍️", "Yozma ish", "Savollarga o'z so'zingiz bilan javob bering"],
-  ["test", "📝", "Test", "Bilimingizni sinang"]];
+  ["test", "📝", "Test", "Bilimingizni sinang"], ["lugat", "🔤", "Vocabulary", "So'zlarni yodlang — viktorinani xatosiz ishlang"]];
 const lessonsOf = (k, b) => ((DATA.lessons || {})[k] || {})[String(b)] || {};
 const progOf = (k, b) => (store.get("pro:prog", {})[k + ":" + b] || {});
 function setProg(k, b, st) { const p = store.get("pro:prog", {}); p[k + ":" + b] = {...(p[k + ":" + b] || {}), [st]: Date.now()}; store.set("pro:prog", p);
@@ -4245,8 +4267,8 @@ function nzCard(t) {
 const bobFin = (k, b) => ((DATA.kinds[k] || {}).tests || []).filter(t => t.bob === b);
 function levelInfo(k, b) {
   const L = lessonsOf(k, b), P = progOf(k, b), open = bobTests(k, b), fin = bobFin(k, b);
-  const has = {dars: !!L.dars, yozma: !!L.yozma, test: open.length + fin.length > 0};
-  const done = {dars: !!P.dars, yozma: !!P.yozma, test: open.some(t => isDone(t.code)) || fin.some(t => (t.results || []).some(r => ME && r[0] === ME.name))};
+  const has = {dars: !!L.dars, yozma: !!L.yozma, test: open.length + fin.length > 0, lugat: !!L.lugat};
+  const done = {dars: !!P.dars, yozma: !!P.yozma, test: open.some(t => isDone(t.code)) || fin.some(t => (t.results || []).some(r => ME && r[0] === ME.name)), lugat: !!P.lugat};
   const list = STAGES.filter(([s]) => has[s]).map(([s]) => s);
   let ok = true; const unlocked = {};
   for (const s of list) { unlocked[s] = ok || isTeacher(); ok = ok && done[s]; }
@@ -4271,19 +4293,21 @@ function viewProMap() {
   const k = route.k, P = PRO[k], L = levels(k), cur = L.find(l => !l.locked && l.list.length && !l.complete);
   const totalStars = L.reduce((a, l) => a + l.stars, 0), maxStars = L.reduce((a, l) => a + l.list.length, 0);
   $app.innerHTML = `<div class="titlebar"><div class="badge" style="font-size:22px">${P.ico}</div><h1>${esc(P.name)}</h1></div>
-    <div class="gstat"><span>⭐ ${totalStars}${maxStars ? " / " + maxStars : ""}</span><span>🏁 ${L.filter(l => l.complete).length} / ${L.length} bob</span>
-      ${cur ? `<button class="scta pro" id="gcont">▶ Davom etish: ${cur.b}-bob</button>` : ""}</div>
+    <div class="gstat"><span>⭐ ${totalStars}${maxStars ? " / " + maxStars : ""}</span><span>🏁 ${L.filter(l => l.complete).length} / ${L.length} ${EN_KINDS.includes(k) ? "unit" : "bob"}</span>
+      ${cur ? `<button class="scta pro" id="gcont">▶ Davom etish: ${EN_KINDS.includes(k) ? esc(cur.name || "Unit " + cur.b) : cur.b + "-bob"}</button>` : ""}</div>
     <div class="gmap">${L.map((l, i) => {
       const st = l.locked ? "lock" : !l.list.length ? "soon" : l.complete ? "done" : l === cur ? "cur" : "open";
       return `<div class="gnode ${i % 2 ? "r" : "l"} ${st}">
         <button class="gball" data-b="${l.b}" ${st === "lock" || st === "soon" ? "data-x" : ""}>
           <span>${st === "lock" ? "🔒" : st === "done" ? "👑" : l.b}</span></button>
-        <div class="glab"><b>${l.b}-bob${l.name ? ": " + esc(l.name) : ""}</b>
-          <small>${st === "soon" ? "Tez orada" : st === "lock" ? "Oldingi bobni tugating" : `${"★".repeat(l.stars)}${"☆".repeat(l.list.length - l.stars)}`}</small></div></div>`;
+        <div class="glab"><b>${EN_KINDS.includes(k) ? esc(l.name || "Unit " + l.b) : `${l.b}-bob${l.name ? ": " + esc(l.name) : ""}`}</b>
+          <small>${st === "soon" ? "Tez orada" : st === "lock" ? (EN_KINDS.includes(k) ? "Oldingi unitni tugating" : "Oldingi bobni tugating") : `${"★".repeat(l.stars)}${"☆".repeat(l.list.length - l.stars)}`}</small></div></div>`;
     }).join("")}</div>
-    <p class="meta" style="text-align:center;margin-top:18px">Har bobda: 📖 mavzu → ✍️ yozma ish → 📝 test. Hammasini bajarsangiz — keyingi bob ochiladi 👑</p>`;
+    <p class="meta" style="text-align:center;margin-top:18px">${EN_KINDS.includes(k) ? "Har unitda: 📖 matn va topshiriqlar → ✍️ yozma ish → 📝 test → 🔤 vocabulary. Hammasini bajarsangiz — keyingi unit ochiladi 👑" : "Har bobda: 📖 mavzu → ✍️ yozma ish → 📝 test. Hammasini bajarsangiz — keyingi bob ochiladi 👑"}</p>
+    ${EN_KINDS.includes(k) ? `<button class="prbtn" id="enr" style="margin-top:14px"><span>🏆</span><span class="pt"><b>Ingliz tili reytingi</b><small>Ball: 📖 10 · ✍️ yozma bali · 📝 test · 🔤 10</small></span><span class="pgo">›</span></button>` : ""}`;
+  { const er = document.getElementById("enr"); if (er) er.onclick = () => { haptic("sel"); go("prorating", {g: "en"}); }; }
   $app.querySelectorAll(".gball").forEach(b => b.onclick = () => {
-    if (b.hasAttribute("data-x")) { haptic("warning"); toast(b.closest(".gnode").classList.contains("soon") ? "Bu bob tez orada ochiladi ⏳" : "🔒 Avval oldingi bobni tugating"); return; }
+    if (b.hasAttribute("data-x")) { haptic("warning"); toast(b.closest(".gnode").classList.contains("soon") ? "Tez orada ochiladi ⏳" : "🔒 Avval oldingisini tugating"); return; }
     haptic("sel"); go("chapter", {k, b: +b.dataset.b});
   });
   const gc = document.getElementById("gcont"); if (gc) gc.onclick = () => { haptic("sel"); go("chapter", {k, b: cur.b}); };
@@ -4298,7 +4322,7 @@ function viewProLevel() {
     <div class="gstars">${l.list.length ? l.list.map(s => `<span class="${l.done[s] ? "on" : ""}">★</span>`).join("") : ""}</div>
     ${bobNz(k, b).map(nzCard).join("")}
     ${l.complete ? `<div class="gwin">👑 Bob to'liq yakunlandi! Keyingi bob ochildi.</div>` : ""}
-    <div class="gsteps">${STAGES.map(([s, ico, t, d], i) => {
+    <div class="gsteps">${STAGES.filter(([s]) => EN_KINDS.includes(k) ? s !== "yozma" || l.has.yozma : s !== "lugat").map(([s, ico, t, d]) => EN_KINDS.includes(k) && s === "dars" ? [s, ico, "Qoida va topshiriqlar", "Qoidani o'qing va topshiriqlarni bajaring (70%)"] : [s, ico, t, d]).map(([s, ico, t, d], i) => {
       const has = l.has[s], st = !has ? "soon" : l.done[s] ? "done" : l.unlocked[s] ? "cur" : "lock";
       return `<button class="gstep ${st}" data-s="${s}"><span class="gn">${st === "done" ? "✓" : st === "lock" ? "🔒" : ico}</span>
         <span class="gt"><small>${i + 1}-bosqich</small><b>${t}</b><em>${st === "soon" ? "Ustoz hali joylamagan" : st === "lock" ? "Oldingi bosqichni bajaring" : st === "done" ? "Bajarildi ⭐" : d}</em></span>
@@ -4321,6 +4345,49 @@ function viewProLevel() {
   if (l.unlocked.test && l.has.test && !l.done.test && !bobNz(k, b).length) $app.querySelector('[data-s="test"]').click();
 }
 
+// 🔤 Vocabulary bosqichi (🇬🇧 ingliz tili kurslari): so'zlar ro'yxati → kartalar → viktorina xatosiz → bosqich o'tildi
+async function lgLoad(id) {
+  const [, k, b] = id.split("-"), d = await lessonFile(k, +b, "lugat");
+  if (!d || !EN.find(x => x.id === id)) {
+    const w = ((d && d.w) || []).map(([en, tr, uz]) => ({en, uz, ex: tr || "", tr: tr || "", t: id}));
+    if (w.length) EN.push({id, ico: "🔤", name: "Vocabulary", c: "#1E4FA8", w, hidden: true, part: true});
+  }
+  return EN.find(x => x.id === id);
+}
+async function viewProLugat() {
+  const {k, b} = route, id = `lg-${k}-${b}`;
+  $app.innerHTML = `<div class="card"><div class="empty">${T("loading")}</div></div>`;
+  const e = await lgLoad(id);
+  if (route.v !== "pro_lugat") return;
+  if (!e) { $app.innerHTML = `<div class="card"><div class="empty">${T("load_fail")}</div></div>`; return; }
+  const name = ((DATA.chapters[k] || []).find(x => x[0] === b) || [])[1] || `Unit ${b}`;
+  const s = EN_SRS(), n = e.w.length, best = rcBest(id), dn = progOf(k, b).lugat;
+  $app.innerHTML = `<div class="gtop"><span class="gpill">🔤 4-bosqich · Vocabulary</span></div>
+    <div class="titlebar" style="--c:#1E4FA8"><div class="badge">${b}</div><div><div class="meta">${esc(PRO[k].name)}</div><h1>${esc(name)}</h1></div></div>
+    <div class="rgoal ${dn ? "ok" : ""}">${dn ? "⭐ Vocabulary bosqichi o'tildi! +10 ball" : `🎯 Maqsad: ${n} talik viktorinani <b>xatosiz</b> ishlash${best ? ` · hozircha eng yaxshi: <b>${best}/${n}</b>` : ""}`}</div>
+    <div class="acts2"><button class="scta pro2" id="pq">🏁 ${n} talik viktorina</button><button class="scta alt" id="pl">🃏 Kartalar</button><button class="scta alt" id="ps">✍️ Imlo</button></div>
+    <div class="card enlist">${e.w.map((w, i) => `<div class="enw"><span class="rnum">${i + 1}</span><button class="say" data-say="${esc(w.en)}">🔊</button>
+      <div class="ew"><b>${esc(w.en)}</b>${w.tr ? ` <span class="trn">${esc(w.tr)}</span>` : ""}<span class="uz" style="display:block">${esc(w.uz)}</span></div><span class="st">${(s[w.en] || {}).b >= 2 ? "✅" : s[w.en] ? "🟡" : ""}</span></div>`).join("")}</div>
+    <p class="meta" style="text-align:center">Avval so'zlarni o'qing va 🃏 kartalar bilan yodlang, keyin viktorinani xatosiz ishlang.</p>`;
+  $app.querySelectorAll("[data-say]").forEach(x => x.onclick = () => say(x.dataset.say));
+  document.getElementById("pq").onclick = () => go("en_quiz", {mode: "tr", t: id});
+  document.getElementById("pl").onclick = () => go("en_learn", {t: id});
+  document.getElementById("ps").onclick = () => go("en_quiz", {mode: "spell", t: id});
+}
+function viewRcRating() {
+  const R = DATA.rcrating || [], me = R.findIndex(r => r[0] === myHash);
+  $app.innerHTML = `<div class="titlebar"><div class="badge" style="font-size:22px">🏆</div><h1>Challenge reytingi</h1></div>
+    <div class="card" style="margin-top:12px"><p class="meta" style="margin:0">📘 Reading Challenge 1 va 👨‍🏫 Javlonbek ustoz viktorinalari.
+      Ball: har bosqichdagi <b>eng yaxshi to'g'ri javoblar soni</b> + xatosiz o'tilgan bosqich uchun <b>+10 bonus</b>. 🔁 Qayta ishlab oshirish mumkin.</p></div>
+    ${!AUTH ? `<div class="tip">⚠️ Ilova botga ulanmagan — natijangiz reytingga tushmayapti. Botdagi pastki <b>«📝 Testlar»</b> tugmasi orqali kiring.</div>` : ""}
+    ${me >= 0 ? `<div class="prme"><span>Sizning o'rningiz</span><b>${me + 1}</b><em>${R[me][2]} ball · ${R[me][3]} bosqich</em></div>` : ""}
+    <div class="prlist">${R.length ? R.map((r, i) => { const d = r[4] || {}, rc = d.rc, jv = d.jv;
+      return `<div class="prr ${i === me ? "me" : ""} ${i < 3 ? "top" : ""}"><div class="prrow"><span class="prn">${["🥇", "🥈", "🥉"][i] || i + 1}</span>
+        <span class="prt"><b>${esc(r[1])}</b><small>${rc ? `📘 RC: ${rc[0]} ball · ${rc[1]} bosqich` : ""}${rc && jv ? " · " : ""}${jv ? `👨‍🏫 JV: ${jv[0]} ball · ${jv[1]} unit` : ""}</small></span>
+        <span class="prp">${r[2]}<small>ball</small></span></div></div>`; }).join("")
+      : `<div class="card"><div class="empty">Hali hech kim ball to'plamagan — birinchi bo'ling! 🚀</div></div>`}</div>
+    <p class="meta" style="text-align:center">Reyting bir necha daqiqada yangilanadi</p>`;
+}
 async function lessonFile(k, b, typ) {
   const L = lessonsOf(k, b)[typ]; if (!L) return null;
   try { return await (await fetch(`lessons/${k}/${b}/${typ}.json?v=${L[1]}`)).json(); } catch (e) { return null; }
@@ -4366,6 +4433,14 @@ async function viewProDars() {
   const d = await lessonFile(k, b, "dars");
   if (route.v !== "pro_dars") return;
   if (!d) { $app.innerHTML = `<div class="card"><div class="empty">${T("load_fail")}</div></div>`; return; }
+  if (d.ex && d.ex.length) {             // 🇬🇧 qoida (sahifalar) + avtomatik tekshiriladigan topshiriqlar
+    const name = ((DATA.chapters[k] || []).find(x => x[0] === b) || [])[1] || `Unit ${b}`;
+    viewYozma2(d, k, b, {st: "dars", pill: "📖 1-bosqich · Qoida va topshiriqlar", title: "✍️ Topshiriqlar",
+      pre: `<div class="titlebar" style="--c:#1E4FA8"><div class="badge">${b}</div><div><div class="meta">${esc(PRO[k].name)}</div><h1>${esc(name.replace(/^Unit \d+ · /, ""))}</h1></div></div>
+        <div class="card enrule">${(d.b || []).map(x => x.img ? `<img class="qimg rimg" src="${limg(k, b, x.img)}" alt="" loading="lazy">` : x.t ? `<p>${esc(x.t)}</p>` : "").join("")}
+        <p class="meta" style="margin:8px 0 0">📖 Qoidani diqqat bilan o'qing, keyin pastdagi topshiriqlarni bajaring. 70% to'plasangiz — 📝 test ochiladi.</p></div>`});
+    return;
+  }
   const name = ((DATA.chapters[k] || []).find(x => x[0] === b) || [])[1] || "";
   const was = progOf(k, b).dars, need = d.min || 0, ck = d.check || [];
   const kT = `pro:rt:${k}:${b}`, kE = `pro:re:${k}:${b}`, kD = `pro:cd:${k}:${b}`, kW = `pro:cw:${k}:${b}`;
@@ -4451,37 +4526,55 @@ function yfield(c, v) {
   if (t === "nums") { const ns = new Set((n.match(/\d+/g) || []).map(Number)); return c[1].every(x => ns.has(x)) ? 1 : 0; }
   if (t === "seq") return (n.match(/\d/g) || []).join("").includes(c[1]) ? 1 : 0;
   if (t === "pick") return String(v) === String(c[2]) ? 1 : 0;
+  if (t === "txt") {                     // 🇬🇧 matnli javob: bir nechta to'g'ri variant, so'zlar mosligi bo'yicha
+    const raw = String(v ?? "").trim();
+    const nz = x => ynorm(x).replace(/[.,!?;:"“”«»()]/g, " ").replace(/\bi m\b/g, "im").replace(/\s+/g, " ").trim();
+    let best = 0;
+    for (const a of c[1]) {
+      if (/^[—–-]$/.test(a.trim())) { if (/^([—–-]|x|0|yoq|no)$/i.test(raw)) return 1; continue; }
+      const A = nz(a), V = nz(raw); if (!V) continue;
+      if (A === V) return 1;
+      const at = A.split(" "), vt = V.split(" ");
+      if (at.length <= 2) continue;
+      const pool = [...vt]; let hit = 0;
+      for (const w of at) { const j = pool.indexOf(w); if (j >= 0) { hit++; pool.splice(j, 1); } }
+      const r = hit / Math.max(at.length, vt.length);
+      best = Math.max(best, r >= .85 ? 1 : r >= .6 ? .5 : 0);
+    }
+    return best;
+  }
   return 0;
 }
 const ykeys = p => { try { return JSON.parse(atob(p.k).split("").reverse().join("")); } catch (e) { return []; } };
-function viewYozma2(d, k, b) {
-  const key = `pro:y2:${k}:${b}`, dr = store.get(key, {}), kM = key + ":m", marks = store.get(kM, {});
+function viewYozma2(d, k, b, O = {}) {
+  const ST = O.st || "yozma", tasks = d.tasks || d.ex || [];
+  const key = O.st ? `pro:${O.st}2:${k}:${b}` : `pro:y2:${k}:${b}`, dr = store.get(key, {}), kM = key + ":m", marks = store.get(kM, {});
   const total = d.total || 60, pass = Math.ceil(total * .7), last = store.get(key + ":r", null);
-  if (last && last.sc >= pass && !progOf(k, b).yozma) setProg(k, b, "yozma"); // 70% ga tushirilgach oldingi natija ham hisoblanadi
-  const done = () => progOf(k, b).yozma;
+  if (last && last.sc >= pass && !progOf(k, b)[ST]) setProg(k, b, ST); // 70% ga tushirilgach oldingi natija ham hisoblanadi
+  const done = () => progOf(k, b)[ST];
   const mc = id => marks[id] == null ? "" : marks[id] >= 1 ? " ok" : marks[id] > 0 ? " mid" : " bad";
   const fld = (id, label, chk) => {
     const v = dr[id] ?? "";
     if (chk && chk[0] === "pick") return `<label class="yf${mc(id)}" data-f="${id}"><span>${esc(label)}</span><span class="ypick">${chk[1].map((o, i) => `<button data-pk="${id}" data-v="${i}" class="${String(v) === String(i) ? "on" : ""}">${esc(o)}</button>`).join("")}</span></label>`;
-    const short = chk && ["set", "num", "nums", "seq"].includes(chk[0]);
+    const short = chk && (["set", "num", "nums", "seq"].includes(chk[0]) || (chk[0] === "txt" && chk[1].every(a => a.split(" ").length <= 3)));
     return `<label class="yf${mc(id)}" data-f="${id}"><span>${esc(label)}</span>${short ? `<input data-y="${id}" value="${esc(v)}">` : `<textarea data-y="${id}" rows="2">${esc(v)}</textarea>`}</label>`;
   };
   const goal = () => done() ? `✅ Test ochiq${last ? ` · eng yaxshi natija: <b>${store.get(key + ":r", last).sc}/${total}</b>` : ""} — xatolarni tuzatib, ballni oshirishingiz mumkin`
     : `🎯 Test ochilishi uchun kamida <b>${pass} ball</b> (70%) to'plang${last ? ` · eng yaxshi natija: <b>${last.sc}/${total}</b>` : ""}`;
-  $app.innerHTML = `<div class="gtop"><span class="gpill">✍️ 2-bosqich · Yozma ish</span></div>
-    <div class="card"><h2 style="margin:0 0 6px;font:800 20px/1.25 var(--display)">${esc(d.title || "Yozma ish")}</h2>
-      <p class="meta" style="margin:0">${d.tasks.length} ta topshiriq · ${total} ball · tavsiya etilgan vaqt ${d.mins || 80} daqiqa</p>
+  $app.innerHTML = `<div class="gtop"><span class="gpill">${O.pill || "✍️ 2-bosqich · Yozma ish"}</span></div>${O.pre || ""}
+    <div class="card"><h2 style="margin:0 0 6px;font:800 20px/1.25 var(--display)">${esc(O.title || d.title || "Yozma ish")}</h2>
+      <p class="meta" style="margin:0">${tasks.length} ta topshiriq · ${total} ball${O.st ? "" : ` · tavsiya etilgan vaqt ${d.mins || 80} daqiqa`}</p>
       <div class="rgoal ${done() ? "ok" : ""}" id="ygoal" style="margin-top:10px">${goal()}</div>
       <p class="meta" style="margin:8px 0 0">📊 «Tekshirish»ni bosing: <b style="color:#1F9D6B">yashil</b> — to'g'ri, <b style="color:#D9971E">sariq</b> — qisman, <b style="color:#D23B4C">qizil</b> — xato. Xatolarni tuzatib, xohlagancha qayta tekshiravering.</p></div>
-    ${d.tasks.map(t => `<div class="card yt" data-t="${t.n}"><h3 class="ckq">${t.no || t.n}. ${esc(t.t)} <span class="ysc" id="ysc${t.n}"></span></h3>
+    ${tasks.map(t => `<div class="card yt" data-t="${t.n}"><h3 class="ckq">${t.no || t.n}. ${esc(t.t)} <span class="ysc" id="ysc${t.n}"></span></h3>
       ${(t.intro || []).map(x => `<p>${esc(x)}</p>`).join("")}
       ${t.img.map(im => `<img class="qimg" src="${limg(k, b, im)}" alt="" loading="lazy">`).join("")}
-      ${t.parts.map(p => { const ks = ykeys(p); return `<div class="yp"><p class="ypq"><b>${p.l})</b> ${esc(p.q)} <span class="ypts">[${p.pts}]</span></p>
+      ${t.parts.map(p => { const ks = ykeys(p); return `<div class="yp">${p.q || p.l ? `<p class="ypq"><b>${p.l})</b> ${esc(p.q)} <span class="ypts">[${p.pts}]</span></p>` : ""}
         ${p.f.map((lb, i) => fld(`${t.n}${p.l}${i}`, lb, ks[i])).join("")}</div>`; }).join("")}</div>`).join("")}
     <div class="ckres" id="ckres"></div>
     <button class="scta wide alt" id="ytest" ${done() ? "" : "hidden"}>📝 Testga o'tish ›</button>
     <div class="ybar"><button class="scta wide pro" id="ysend">📊 Tekshirish</button></div>`;
-  $app.querySelectorAll(".yt img").forEach(im => im.onclick = () => typeof openViewer === "function" && openViewer(im.src));
+  $app.querySelectorAll(".yt img, .enrule img").forEach(im => im.onclick = () => typeof openViewer === "function" && openViewer(im.src));
   const save = () => store.set(key, dr);
   const unmark = id => { delete marks[id]; store.set(kM, marks); const l = $app.querySelector(`[data-f="${id}"]`); if (l) l.classList.remove("ok", "mid", "bad"); };
   $app.querySelectorAll("[data-y]").forEach(el => el.oninput = () => { dr[el.dataset.y] = el.value; save(); unmark(el.dataset.y); });
@@ -4491,7 +4584,7 @@ function viewYozma2(d, k, b) {
   const ys = document.getElementById("ysend");
   const grade = paint => {
     let sc = 0; const lines = [];
-    d.tasks.forEach(t => {
+    tasks.forEach(t => {
       let ts = 0;
       t.parts.forEach(p => { const ks = ykeys(p);
         const f = p.f.map((lb, i) => { const id = `${t.n}${p.l}${i}`, x = yfield(ks[i] || ["kw", [[""]]], dr[id]); if (paint) marks[id] = x; return x; });
@@ -4513,9 +4606,9 @@ function viewYozma2(d, k, b) {
     store.set(key + ":r", {sc: best, at: Date.now()});
     if (!prev || sc > prev.sc || (ok && !wasDone)) {          // ustozga va reytingga faqat yangi eng yaxshi natija yuboriladi
       const payload = {kind: k, bob: b, a: lines, sc, tot: total, ok};
-      apiPost({t: "yozma", ...payload}).then(r => { if (!r) { const pend = store.get("pro:ypend", []); pend.push(payload); store.set("pro:ypend", pend); } });
+      (O.st ? apiPost({t: "prog", key: k + ":" + b, st: ok ? O.st : O.st + "_try", sc}) : apiPost({t: "yozma", ...payload})).then(r => { if (!r && !O.st) { const pend = store.get("pro:ypend", []); pend.push(payload); store.set("pro:ypend", pend); } });
     }
-    if (ok && !wasDone) setProg(k, b, "yozma");
+    if (ok && !wasDone) setProg(k, b, ST);
     const res = document.getElementById("ckres"), pct = Math.round(100 * sc / total), wrong = $app.querySelectorAll(".yf.bad,.yf.mid").length;
     if (ok) { haptic("success"); if (!wasDone || sc >= total) confetti(); } else haptic("error");
     res.innerHTML = ok
@@ -4566,13 +4659,18 @@ async function syncProg() {        // telefondagi bosqichlar botga yetib borgunc
     const P = store.get("pro:prog", {}), sent = store.get("pro:sent", {});
     for (const [key, v] of Object.entries(P)) {
       const S = sent[key] = sent[key] || {}, [k, b] = key.split(":"), r = store.get(`pro:y2:${k}:${b}:r`, null);
-      if (v.dars && !S.dars && await apiPost({t: "prog", key, st: "dars"})) S.dars = 1;
+      const r2 = store.get(`pro:dars2:${k}:${b}:r`, null);      // 🇬🇧 1-bosqich topshiriqlari bali
+      if (v.dars && (!S.dars || (r2 && r2.sc > (S.dsc || 0))) && await apiPost({t: "prog", key, st: "dars", sc: r2 ? r2.sc : null})) { S.dars = 1; if (r2) S.dsc = r2.sc; }
       if (r && r.sc > (S.ysc || 0) && await apiPost({t: "prog", key, st: v.yozma ? "yozma" : "yozma_try", sc: r.sc})) S.ysc = r.sc;
       if (v.yozma && !S.yozma && await apiPost({t: "prog", key, st: "yozma", sc: r ? r.sc : null})) S.yozma = 1;
       store.set("pro:sent", sent);
     }
-    const rsent = store.get("rc:sent", {});
-    for (const [id, r] of Object.entries(rcPass())) if (r.ok && !rsent[id] && await apiPost({t: "prog", key: id, st: "rc", sc: r.best})) { rsent[id] = 1; store.set("rc:sent", rsent); }
+    const rsent = store.get("rc:sent2", {});
+    for (const [id, r] of Object.entries(rcPass())) {
+      if (!/^(rc1|jv)-/.test(id) || !r.best) continue;
+      const S = rsent[id] || {}, ok = !!r.ok;
+      if ((r.best > (S.b || 0) || (ok && !S.ok)) && await apiPost({t: "prog", key: id, st: ok ? "rc" : "rc_try", sc: r.best})) { rsent[id] = {b: r.best, ok}; store.set("rc:sent2", rsent); }
+    }
   } finally { SYNCING = false; }
 }
 async function flushYozma() {
@@ -4586,9 +4684,11 @@ async function flushYozma() {
 const rcPass = () => store.get("rc:pass", {});
 const rcBest = id => (rcPass()[id] || {}).best || 0;
 const rcDone = id => !!(rcPass()[id] || {}).ok;
-function rcRecord(id, ok, n) { const p = rcPass(); const r = p[id] || {}; r.best = Math.max(r.best || 0, ok); r.n = n; if (ok === n) { r.ok = Date.now(); apiPost({t: "prog", key: id, st: "rc", sc: ok}); } p[id] = r; store.set("rc:pass", p); }
+function rcRecord(id, ok, n) { const p = rcPass(); const r = p[id] || {}; r.best = Math.max(r.best || 0, ok); r.n = n; if (ok === n) r.ok = r.ok || Date.now(); p[id] = r; store.set("rc:pass", p); syncProg(); }
 const partOpen = (u, j) => j === 0 || isTeacher() || rcDone(u.parts[j - 1].id);
 const partOf = id => {
+  if (String(id).startsWith("lg-")) { const e = EN.find(x => x.id === id); if (!e) return null; const [, k, b] = id.split("-");
+    return {lg: true, k, b: +b, j: 0, u: {id, parts: [e]}, p: e}; }
   if (String(id).startsWith("jv-")) { const B = jvBook(); const i = B.units.findIndex(u => u.parts[0].id === id); return i < 0 ? null : {u: B.units[i], j: 0, p: B.units[i].parts[0], jv: true, ui: i}; }
   if (!RC) return null; for (const u of RC.units) { const j = u.parts.findIndex(p => p.id === id); if (j >= 0) return {u, j, p: u.parts[j]}; } return null; };
 // ================= 👨‍🏫 Javlonbek ustoz — English Grammar Master · Vocabulary (36 unit × 20 so'z) =================
