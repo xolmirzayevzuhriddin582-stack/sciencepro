@@ -858,7 +858,18 @@
   .yf textarea{min-height:52px;resize:vertical}
   .ypick{display:flex;gap:6px}.ypick button{flex:1;border:1px solid var(--line);background:var(--bg2);color:var(--text);border-radius:10px;padding:8px;font-weight:700;cursor:pointer}
   .ypick button.on{background:linear-gradient(135deg,#FF5FA2,#7C5CFF);color:#fff;border-color:transparent}
-  .ysc{float:right;font-size:13px;padding:2px 8px;border-radius:999px}.ysc.ok{background:color-mix(in srgb,var(--good) 30%,transparent)}
+  .yf.ok input,.yf.ok textarea{border-color:#1F9D6B!important;background:rgba(61,220,132,.12)!important}
+   .yf.mid input,.yf.mid textarea{border-color:#E0A21E!important;background:rgba(255,176,32,.13)!important}
+   .yf.bad input,.yf.bad textarea{border-color:#D23B4C!important;background:rgba(210,59,76,.12)!important}
+   .yf.ok .ypick button.on{background:#1F9D6B!important;border-color:#1F9D6B!important;color:#fff!important}
+   .yf.bad .ypick button.on{background:#D23B4C!important;border-color:#D23B4C!important;color:#fff!important}
+   .yf.bad .ypick{outline:2px solid rgba(210,59,76,.55);outline-offset:3px;border-radius:12px}
+   .yf.ok>span:first-child::after{content:" ✓";color:#1F9D6B;font-weight:900}
+   .yf.bad>span:first-child::after{content:" ✗";color:#D23B4C;font-weight:900}
+   .yf.mid>span:first-child::after{content:" ~";color:#E0A21E;font-weight:900}
+   .ybar{position:sticky;bottom:calc(76px + env(safe-area-inset-bottom));display:grid;gap:8px;z-index:5}
+   .ybar [hidden]{display:none}
+   .ysc{float:right;font-size:13px;padding:2px 8px;border-radius:999px}.ysc.ok{background:color-mix(in srgb,var(--good) 30%,transparent)}
   .ysc.mid{background:rgba(255,176,32,.3)}.ysc.bad{background:color-mix(in srgb,var(--bad) 30%,transparent)}
 
   .sbig{display:flex;align-items:center;gap:12px;margin:12px 0;padding:14px 16px;border-radius:18px;background:linear-gradient(120deg,#1F9D6B,#0E6E61);color:#fff}
@@ -4303,69 +4314,77 @@ function yfield(c, v) {
 }
 const ykeys = p => { try { return JSON.parse(atob(p.k).split("").reverse().join("")); } catch (e) { return []; } };
 function viewYozma2(d, k, b) {
-  const key = `pro:y2:${k}:${b}`, dr = store.get(key, {}), kW = `pro:y2w:${k}:${b}`;
+  const key = `pro:y2:${k}:${b}`, dr = store.get(key, {}), kM = key + ":m", marks = store.get(kM, {});
   const total = d.total || 60, pass = Math.ceil(total * .7), last = store.get(key + ":r", null);
   if (last && last.sc >= pass && !progOf(k, b).yozma) setProg(k, b, "yozma"); // 70% ga tushirilgach oldingi natija ham hisoblanadi
-  const was = progOf(k, b).yozma && !route.redo;
+  const done = () => progOf(k, b).yozma;
+  const mc = id => marks[id] == null ? "" : marks[id] >= 1 ? " ok" : marks[id] > 0 ? " mid" : " bad";
   const fld = (id, label, chk) => {
     const v = dr[id] ?? "";
-    if (chk && chk[0] === "pick") return `<label class="yf"><span>${esc(label)}</span><span class="ypick">${chk[1].map((o, i) => `<button data-pk="${id}" data-v="${i}" class="${String(v) === String(i) ? "on" : ""}">${esc(o)}</button>`).join("")}</span></label>`;
+    if (chk && chk[0] === "pick") return `<label class="yf${mc(id)}" data-f="${id}"><span>${esc(label)}</span><span class="ypick">${chk[1].map((o, i) => `<button data-pk="${id}" data-v="${i}" class="${String(v) === String(i) ? "on" : ""}">${esc(o)}</button>`).join("")}</span></label>`;
     const short = chk && ["set", "num", "nums", "seq"].includes(chk[0]);
-    return `<label class="yf"><span>${esc(label)}</span>${short ? `<input data-y="${id}" value="${esc(v)}" ${was ? "disabled" : ""}>` : `<textarea data-y="${id}" rows="2" ${was ? "disabled" : ""}>${esc(v)}</textarea>`}</label>`;
+    return `<label class="yf${mc(id)}" data-f="${id}"><span>${esc(label)}</span>${short ? `<input data-y="${id}" value="${esc(v)}">` : `<textarea data-y="${id}" rows="2">${esc(v)}</textarea>`}</label>`;
   };
+  const goal = () => done() ? `✅ Test ochiq${last ? ` · eng yaxshi natija: <b>${store.get(key + ":r", last).sc}/${total}</b>` : ""} — xatolarni tuzatib, ballni oshirishingiz mumkin`
+    : `🎯 Test ochilishi uchun kamida <b>${pass} ball</b> (70%) to'plang${last ? ` · eng yaxshi natija: <b>${last.sc}/${total}</b>` : ""}`;
   $app.innerHTML = `<div class="gtop"><span class="gpill">✍️ 2-bosqich · Yozma ish</span></div>
     <div class="card"><h2 style="margin:0 0 6px;font:800 20px/1.25 var(--display)">${esc(d.title || "Yozma ish")}</h2>
       <p class="meta" style="margin:0">${d.tasks.length} ta topshiriq · ${total} ball · tavsiya etilgan vaqt ${d.mins || 80} daqiqa</p>
-      <div class="rgoal ${was ? "ok" : ""}" style="margin-top:10px">${was ? `✅ Yozma ish topshirilgan${last ? `: <b>${last.sc}/${total}</b>` : ""} — test ochiq` : `🎯 Test ochilishi uchun kamida <b>${pass} ball</b> (70%) to'plang${last ? ` · oxirgi natija: <b>${last.sc}/${total}</b>` : ""}`}</div></div>
+      <div class="rgoal ${done() ? "ok" : ""}" id="ygoal" style="margin-top:10px">${goal()}</div>
+      <p class="meta" style="margin:8px 0 0">📊 «Tekshirish»ni bosing: <b style="color:#1F9D6B">yashil</b> — to'g'ri, <b style="color:#D9971E">sariq</b> — qisman, <b style="color:#D23B4C">qizil</b> — xato. Xatolarni tuzatib, xohlagancha qayta tekshiravering.</p></div>
     ${d.tasks.map(t => `<div class="card yt" data-t="${t.n}"><h3 class="ckq">${t.no || t.n}. ${esc(t.t)} <span class="ysc" id="ysc${t.n}"></span></h3>
       ${(t.intro || []).map(x => `<p>${esc(x)}</p>`).join("")}
       ${t.img.map(im => `<img class="qimg" src="${limg(k, b, im)}" alt="" loading="lazy">`).join("")}
       ${t.parts.map(p => { const ks = ykeys(p); return `<div class="yp"><p class="ypq"><b>${p.l})</b> ${esc(p.q)} <span class="ypts">[${p.pts}]</span></p>
         ${p.f.map((lb, i) => fld(`${t.n}${p.l}${i}`, lb, ks[i])).join("")}</div>`; }).join("")}</div>`).join("")}
     <div class="ckres" id="ckres"></div>
-    ${was ? `<button class="scta wide pro" id="yredo">🔁 Qayta yozib ballni oshirish</button><button class="scta wide alt" id="yback">‹ Orqaga</button>` : `<button class="scta wide pro" id="ysend">📊 Tekshirish va ball olish</button>`}`;
+    <button class="scta wide alt" id="ytest" ${done() ? "" : "hidden"}>📝 Testga o'tish ›</button>
+    <div class="ybar"><button class="scta wide pro" id="ysend">📊 Tekshirish</button></div>`;
   $app.querySelectorAll(".yt img").forEach(im => im.onclick = () => typeof openViewer === "function" && openViewer(im.src));
   const save = () => store.set(key, dr);
-  $app.querySelectorAll("[data-y]").forEach(el => el.oninput = () => { dr[el.dataset.y] = el.value; save(); });
-  $app.querySelectorAll("[data-pk]").forEach(el => el.onclick = () => { if (was) return; dr[el.dataset.pk] = el.dataset.v; save();
+  const unmark = id => { delete marks[id]; store.set(kM, marks); const l = $app.querySelector(`[data-f="${id}"]`); if (l) l.classList.remove("ok", "mid", "bad"); };
+  $app.querySelectorAll("[data-y]").forEach(el => el.oninput = () => { dr[el.dataset.y] = el.value; save(); unmark(el.dataset.y); });
+  $app.querySelectorAll("[data-pk]").forEach(el => el.onclick = e => { e.preventDefault(); dr[el.dataset.pk] = el.dataset.v; save(); unmark(el.dataset.pk);
     el.parentElement.querySelectorAll("button").forEach(x => x.classList.toggle("on", x === el)); });
-  const yb = document.getElementById("yback"); if (yb) yb.onclick = back;
-  const yr = document.getElementById("yredo"); if (yr) yr.onclick = () => { haptic("sel"); route.redo = true; render(); window.scrollTo({top: 0}); };
-  const ys = document.getElementById("ysend"); if (!ys) return;
-  const paintBtn = () => { const w = Math.max(0, (store.get(kW, 0) - Date.now()) / 1000); ys.disabled = w > 0; ys.textContent = w > 0 ? `⏳ Qayta tekshirish: ${Math.ceil(w)} s` : "📊 Tekshirish va ball olish"; };
-  paintBtn(); const tm = setInterval(() => { if (!ys.isConnected) { clearInterval(tm); return; } paintBtn(); }, 1000);
-  ys.onclick = async () => {
-    const filled = Object.values(dr).filter(v => String(v).trim()).length;
-    if (filled < 5) { toast("Avval javoblarni yozing ✍️"); return; }
+  document.getElementById("ytest").onclick = () => back();
+  const ys = document.getElementById("ysend");
+  const grade = paint => {
     let sc = 0; const lines = [];
     d.tasks.forEach(t => {
       let ts = 0;
-      t.parts.forEach(p => { const ks = ykeys(p); const f = p.f.map((lb, i) => yfield(ks[i] || ["kw", [[""]]], dr[`${t.n}${p.l}${i}`]));
-        const ps = p.pts * f.reduce((a, x) => a + x, 0) / f.length; ts += ps;
+      t.parts.forEach(p => { const ks = ykeys(p);
+        const f = p.f.map((lb, i) => { const id = `${t.n}${p.l}${i}`, x = yfield(ks[i] || ["kw", [[""]]], dr[id]); if (paint) marks[id] = x; return x; });
+        ts += p.pts * f.reduce((a, x) => a + x, 0) / f.length;
         p.f.forEach((lb, i) => { const v = dr[`${t.n}${p.l}${i}`]; const kk = ks[i]; lines.push(`${t.no || t.n}${p.l}) ${lb}: ${kk && kk[0] === "pick" ? (kk[1][v] ?? "—") : (v || "—")}`); }); });
       ts = Math.round(ts * 2) / 2; sc += ts;
-      const max = t.parts.reduce((a, p) => a + p.pts, 0), el = document.getElementById("ysc" + t.n);
-      el.textContent = `${ts}/${max}`; el.className = "ysc " + (ts >= max ? "ok" : ts > 0 ? "mid" : "bad");
+      if (paint) { const max = t.parts.reduce((a, p) => a + p.pts, 0), el = document.getElementById("ysc" + t.n);
+        el.textContent = `${ts}/${max}`; el.className = "ysc " + (ts >= max ? "ok" : ts > 0 ? "mid" : "bad"); }
     });
-    sc = Math.round(sc * 2) / 2; const ok = sc >= pass;
-    const prev = store.get(key + ":r", null); store.set(key + ":r", {sc: Math.max(sc, prev ? prev.sc : 0), at: Date.now()});
-    ys.disabled = true; ys.textContent = "Yuborilmoqda…";
-    const payload = {t: "yozma", kind: k, bob: b, a: lines, sc, tot: total, ok};
-    const r = await apiPost(payload);
-    if (!r) { const pend = store.get("pro:ypend", []); pend.push({kind: k, bob: b, a: lines, sc, tot: total, ok}); store.set("pro:ypend", pend); }
-    const res = document.getElementById("ckres");
-    if (ok || progOf(k, b).yozma) {
-      if (!progOf(k, b).yozma) setProg(k, b, "yozma"); haptic("success"); if (ok) confetti(); route.redo = false;
-      const bestY = store.get(key + ":r", {sc}).sc;
-      res.innerHTML = ok ? `<div class="gwin">🎉 ${sc} / ${total} ball (${Math.round(100 * sc / total)}%) — o'tdingiz! 📝 Test ochiq.${bestY > sc ? ` Eng yaxshi natijangiz: ${bestY}` : ""}</div>`
-        : `<div class="tip">🔁 Bu urinish: ${sc} / ${total}. Reytingda eng yaxshi natijangiz (${bestY}) saqlanib qoldi.</div>`;
-      ys.disabled = false; ys.textContent = "Testga o'tish ›"; ys.onclick = () => back();
-    } else {
-      haptic("error"); store.set(kW, Date.now() + 60000);
-      res.innerHTML = `<div class="tip">📊 ${sc} / ${total} ball (${Math.round(100 * sc / total)}%). Test ochilishi uchun kamida <b>${pass} ball</b> kerak. Kam ball olgan topshiriqlarni (qizil/sariq) mavzu matnidan qayta o'qib, to'ldiring.</div>`;
-      paintBtn();
-      const first = $app.querySelector(".ysc.bad,.ysc.mid"); if (first) first.closest(".yt").scrollIntoView({behavior: "smooth", block: "start"});
+    if (paint) { store.set(kM, marks); $app.querySelectorAll("[data-f]").forEach(l => { l.classList.remove("ok", "mid", "bad"); const c = mc(l.dataset.f).trim(); if (c) l.classList.add(c); }); }
+    return {sc: Math.round(sc * 2) / 2, lines};
+  };
+  if (Object.keys(marks).length) grade(true);      // oldingi tekshiruv ranglari saqlanib qoladi
+  ys.onclick = async () => {
+    const filled = Object.values(dr).filter(v => String(v).trim()).length;
+    if (filled < 3) { toast("Avval javoblarni yozing ✍️"); return; }
+    const {sc, lines} = grade(true), ok = sc >= pass, wasDone = done();
+    const prev = store.get(key + ":r", null), best = Math.max(sc, prev ? prev.sc : 0);
+    store.set(key + ":r", {sc: best, at: Date.now()});
+    if (!prev || sc > prev.sc || (ok && !wasDone)) {          // ustozga va reytingga faqat yangi eng yaxshi natija yuboriladi
+      const payload = {kind: k, bob: b, a: lines, sc, tot: total, ok};
+      apiPost({t: "yozma", ...payload}).then(r => { if (!r) { const pend = store.get("pro:ypend", []); pend.push(payload); store.set("pro:ypend", pend); } });
     }
+    if (ok && !wasDone) setProg(k, b, "yozma");
+    const res = document.getElementById("ckres"), pct = Math.round(100 * sc / total), wrong = $app.querySelectorAll(".yf.bad,.yf.mid").length;
+    if (ok) { haptic("success"); if (!wasDone || sc >= total) confetti(); } else haptic("error");
+    res.innerHTML = ok
+      ? `<div class="gwin">🎉 ${sc} / ${total} ball (${pct}%)${wasDone ? "" : " — o'tdingiz! 📝 Test ochildi"}${sc > (prev ? prev.sc : 0) && prev ? " · yangi rekord! 🏆" : ""}${wrong ? `<br><small>Yana ${wrong} ta joyni tuzatsangiz, ballingiz oshadi.</small>` : " Hammasi to'g'ri! 💯"}</div>`
+      : `<div class="tip">📊 ${sc} / ${total} ball (${pct}%). Test ochilishi uchun <b>${pass} ball</b> kerak — yana <b>${Math.round((pass - sc) * 2) / 2}</b> ball. Qizil va sariq joylarni mavzu matnidan qarab tuzating va qayta tekshiring.</div>`;
+    document.getElementById("ytest").hidden = !done();
+    document.getElementById("ygoal").innerHTML = goal(); document.getElementById("ygoal").classList.toggle("ok", done());
+    ys.textContent = "🔁 Qayta tekshirish";
+    const first = $app.querySelector(".yf.bad,.yf.mid");
+    if (!ok && first) first.scrollIntoView({behavior: "smooth", block: "center"}); else res.scrollIntoView({behavior: "smooth", block: "center"});
   };
 }
 async function viewProYozma() {
