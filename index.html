@@ -4289,7 +4289,7 @@ async function viewProDars() {
     paint();
   };
 }
-// ✍️ Ballik yozma ish (v2): har qism avtomatik baholanadi, 80% dan o'tsa test ochiladi
+// ✍️ Ballik yozma ish (v2): har qism avtomatik baholanadi, 70% dan o'tsa test ochiladi
 const ynorm = s => String(s ?? "").toLowerCase().replace(/[ʻʼ‘’`'´]/g, "").replace(/[-–]/g, " ").replace(/\s+/g, " ").trim();
 function yfield(c, v) {
   const t = c[0], n = ynorm(v);
@@ -4304,8 +4304,9 @@ function yfield(c, v) {
 const ykeys = p => { try { return JSON.parse(atob(p.k).split("").reverse().join("")); } catch (e) { return []; } };
 function viewYozma2(d, k, b) {
   const key = `pro:y2:${k}:${b}`, dr = store.get(key, {}), kW = `pro:y2w:${k}:${b}`;
+  const total = d.total || 60, pass = Math.ceil(total * .7), last = store.get(key + ":r", null);
+  if (last && last.sc >= pass && !progOf(k, b).yozma) setProg(k, b, "yozma"); // 70% ga tushirilgach oldingi natija ham hisoblanadi
   const was = progOf(k, b).yozma && !route.redo;
-  const total = d.total || 60, pass = d.passing || Math.ceil(total * .8), last = store.get(key + ":r", null);
   const fld = (id, label, chk) => {
     const v = dr[id] ?? "";
     if (chk && chk[0] === "pick") return `<label class="yf"><span>${esc(label)}</span><span class="ypick">${chk[1].map((o, i) => `<button data-pk="${id}" data-v="${i}" class="${String(v) === String(i) ? "on" : ""}">${esc(o)}</button>`).join("")}</span></label>`;
@@ -4315,7 +4316,7 @@ function viewYozma2(d, k, b) {
   $app.innerHTML = `<div class="gtop"><span class="gpill">✍️ 2-bosqich · Yozma ish</span></div>
     <div class="card"><h2 style="margin:0 0 6px;font:800 20px/1.25 var(--display)">${esc(d.title || "Yozma ish")}</h2>
       <p class="meta" style="margin:0">${d.tasks.length} ta topshiriq · ${total} ball · tavsiya etilgan vaqt ${d.mins || 80} daqiqa</p>
-      <div class="rgoal ${was ? "ok" : ""}" style="margin-top:10px">${was ? `✅ Yozma ish topshirilgan${last ? `: <b>${last.sc}/${total}</b>` : ""} — test ochiq` : `🎯 Test ochilishi uchun kamida <b>${pass} ball</b> (80%) to'plang${last ? ` · oxirgi natija: <b>${last.sc}/${total}</b>` : ""}`}</div></div>
+      <div class="rgoal ${was ? "ok" : ""}" style="margin-top:10px">${was ? `✅ Yozma ish topshirilgan${last ? `: <b>${last.sc}/${total}</b>` : ""} — test ochiq` : `🎯 Test ochilishi uchun kamida <b>${pass} ball</b> (70%) to'plang${last ? ` · oxirgi natija: <b>${last.sc}/${total}</b>` : ""}`}</div></div>
     ${d.tasks.map(t => `<div class="card yt" data-t="${t.n}"><h3 class="ckq">${t.n}. ${esc(t.t)} <span class="ysc" id="ysc${t.n}"></span></h3>
       ${(t.intro || []).map(x => `<p>${esc(x)}</p>`).join("")}
       ${t.img.map(im => `<img class="qimg" src="${limg(k, b, im)}" alt="" loading="lazy">`).join("")}
