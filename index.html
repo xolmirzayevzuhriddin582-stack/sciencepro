@@ -798,7 +798,12 @@
   .lesson p{margin:0 0 10px;line-height:1.6}
   .lesson ul{margin:0 0 10px;padding-left:20px}
   .lesson img{display:block;max-width:100%;margin:10px auto}
-  .ltab{overflow-x:auto;margin:10px 0}.ltab table{border-collapse:collapse;width:100%;font-size:14px}
+  .gstack{display:grid;gap:10px}
+   .gcol{border:1.5px solid rgba(255,255,255,.16);border-radius:14px;padding:10px 12px;display:grid;gap:8px;background:rgba(255,255,255,.04)}
+   .gcol>b{font:800 16px/1.2 var(--display)}
+   .gcol label{display:grid;gap:4px;font-size:13px;opacity:.95}
+   .gcol select{width:100%;max-width:100%;font-size:15px;padding:9px 10px;border-radius:10px;background:var(--bg2);color:var(--text);border:1px solid var(--line)}
+   .ltab{overflow-x:auto;margin:10px 0}.ltab table{border-collapse:collapse;width:100%;font-size:14px}
   .ltab td,.ltab th{border:1px solid var(--line);padding:6px 8px;text-align:left}
   .yq .yqt{margin-bottom:8px;line-height:1.5}
   .yq img{display:block;max-width:100%;margin:6px 0 10px}
@@ -4215,8 +4220,9 @@ function checkHtml(c, i, dr) {
     <button data-tf="${i}" data-j="${j}" data-v="+" class="${v[j] === "+" ? "on" : ""}">+</button><button data-tf="${i}" data-j="${j}" data-v="-" class="${v[j] === "-" ? "on" : ""}">−</button></span></div>`).join("");
   if (c.t === "num") { const vals = v ? v.split(",") : []; let n = 0;
     return c.items.map(([q, labels], j) => `<div class="nrow"><p>${j + 1}) ${esc(q)}</p><div class="nin">${labels.map(lb => `<label>${esc(lb)}<input inputmode="numeric" data-num="${i}" data-n="${n}" value="${esc(vals[n++] || "")}"></label>`).join("")}</div></div>`).join(""); }
-  if (c.t === "grid") { let n = 0;
-    return `<div class="ltab"><table><tr><th></th>${c.cols.map(x => `<th>${esc(x)}</th>`).join("")}</tr>${c.rows.map(([rn, opts]) => `<tr><th>${esc(rn)}</th>${c.cols.map(() => { const cur = v[n]; const s = `<td><select data-g="${i}" data-n="${n}"><option value="">—</option>${opts.map(([id, t]) => `<option value="${id}" ${cur === id ? "selected" : ""}>${esc(t)}</option>`).join("")}</select></td>`; n++; return s; }).join("")}</tr>`).join("")}</table></div>`; }
+  if (c.t === "grid") { const nc = c.cols.length;   // telefonda jadval sig'maydi: har ustun alohida blok
+    return `<div class="gstack">${c.cols.map((col, ci) => `<div class="gcol"><b>${esc(col)}</b>${c.rows.map(([rn, opts], ri) => { const n = ri * nc + ci, cur = v[n];
+      return `<label><span>${esc(rn)}</span><select data-g="${i}" data-n="${n}"><option value="">— tanlang —</option>${opts.map(([id, t]) => `<option value="${id}" ${cur === id ? "selected" : ""}>${esc(t)}</option>`).join("")}</select></label>`; }).join("")}</div>`).join("")}</div>`; }
   return "";
 }
 async function viewProDars() {
