@@ -1274,7 +1274,7 @@ function render() {
   $nav.querySelectorAll("[data-t]").forEach(el => el.textContent = T(el.dataset.t));
   const inExam = route.v === "exam" || route.v === "game" || route.v === "dnk";
   { const tz = (route.v === "exam" || route.v === "intro") && (DATA.open || []).find(x => x.code === route.code);
-    document.documentElement.classList.toggle("nzmode", !!(tz && isNz(tz) && !route.practice)); }
+    document.documentElement.classList.toggle("nzmode", !!(tz && isNz(tz) && (!route.practice || route.preview))); }
   ping();
   if (route.v !== "en_learn") EL = null;
   if (route.v !== "en_quiz") EQ = null;
@@ -2182,6 +2182,8 @@ function viewIntro() {
       💎 <b>Premium test.</b> Bu test faqat Premium o'quvchilar uchun.${DATA.premium ? ` Narxi: <b>${esc(DATA.premium.price)}</b> / ${DATA.premium.days} kun.` : ""}</div>
       <button class="btn" id="pm" style="background:linear-gradient(135deg,#8B5CF6,#E08A1E)">💎 Premium olish</button>`;
   else if (t.premium && !DATA.api && !done) action = `<div class="tip">💎 Premium testlar bot yoqiq paytda ochiladi. Birozdan keyin qayta urinib ko'ring.</div>`;
+  else if (isTeacher() && !done && (isNz(t) || ws === "soon")) action = `<div class="tip" style="background:rgba(61,220,132,.12)">👨‍🏫 <b>Ustoz rejimi.</b> Testni o'quvchilardan oldin ko'rib chiqishingiz mumkin — javoblar yuborilmaydi va reytingga tushmaydi.${ws === "soon" ? `<br>O'quvchilar uchun soat <b>${hm(t.opens)}</b> da ochiladi.` : ""}</div>
+      <button class="btn" id="tview" style="background:linear-gradient(135deg,#3DDC84,#1F9D6B)">👨‍🏫 Testni ko'rib chiqish</button>`;
   else if (done && isNz(t)) action = `<div class="nzbig" style="margin-top:14px">✅ Siz nazorat ishini topshirgansiz.<br>📢 Natija soat <b>${hm(t.closes)}</b> da e'lon qilinadi</div>
       <div class="nztah">📊 <b>Test tahlili soat ${tahlilAt(t)} da</b> Telegram kanalimizda bo'ladi.${DATA.channel ? `<button class="btn" id="chan" style="margin-top:10px;background:#229ED9">📢 Kanalga o'tish</button>` : ""}</div>`;
   else if (done) action = `<div class="tip" style="background:color-mix(in srgb,var(--good) 14%,transparent)">${T(t.live ? "done_live" : "done_wait")}</div>
@@ -2230,6 +2232,8 @@ function viewIntro() {
   if (rvb) rvb.onclick = () => { RV.code = null; RV.msgs = null; haptic("sel"); go("review", {code: t.code}); };
   const prb = document.getElementById("pr");
   if (prb) prb.onclick = () => { haptic("sel"); go("exam", {code: t.code, practice: true}); };
+  const tvb = document.getElementById("tview");
+  if (tvb) tvb.onclick = () => { haptic("sel"); EX = null; go("exam", {code: t.code, practice: true, preview: true}); };
   const chb = document.getElementById("chan"); if (chb) chb.onclick = () => { haptic("sel"); openChannel(); };
   const rtb = document.getElementById("retake");
   if (rtb) rtb.onclick = async () => {
@@ -2323,7 +2327,7 @@ async function viewExam() {
     const key = (pr ? "px:" : "ex:") + t.code;
     const st = store.get(key, null) || {start: Date.now(), ans: {}, flag: {}, i: 0};
     store.set(key, st);
-    EX = {t, test, st, key, practice: pr, base: tsrc(t).replace(/test\.json$/, ""), warned: false};
+    EX = {t, test, st, key, practice: pr, preview: !!route.preview, base: tsrc(t).replace(/test\.json$/, ""), warned: false};
   }
   drawQ();
   if (EX.t.minutes || EX.t.closes) {
@@ -2349,7 +2353,7 @@ function drawQ() {
   const hasImg = q.body.some(b => b.img);
   $app.innerHTML = `<div class="exam">
     <div class="ehead">${t.author ? `<div class="author">✍️ ${T("author")}: ${esc(t.author)}</div>` : ""}<div class="l1">
-      <div class="ttl">${EX.practice ? `<span class="chip" style="margin-right:6px">🔁 ${T("pr_title")}</span>` : ""}${isNz(t) && !EX.practice ? `<span class="nzbadge">🎯 NAZORAT ISHI</span>` : ""}${esc(t.title)}</div>
+      <div class="ttl">${EX.practice ? `<span class="chip" style="margin-right:6px">🔁 ${T("pr_title")}</span>` : ""}${isNz(t) && (!EX.practice || EX.preview) ? `<span class="nzbadge">${EX.preview ? "👨‍🏫 KO'RIB CHIQISH" : "🎯 NAZORAT ISHI"}</span>` : ""}${esc(t.title)}</div>
       ${t.minutes || t.closes ? `<div class="timer" id="timer">⏱</div>` : ""}
     </div><div class="prog"><i style="width:${100 * answered / n}%"></i></div></div>
     <div class="qnum"><b>${T("q_of", {i: i + 1, n})}</b>
@@ -2431,6 +2435,14 @@ async function finish(timeout) {
   const empty = n - Object.keys(st.ans).length;
   if (!timeout && !(await confirmBox(empty ? T("confirm_empty", {n: empty}) : T("confirm_all")))) return;
   const a = Array.from({length: n}, (_, i) => st.ans[i] || "-").join("");
+  if (EX.preview) {                 // 👨‍🏫 ustoz ko'rinishi — hech narsa yuborilmaydi
+    clearInterval(window._tick); store.del(EX.key); EX = null;
+    $app.innerHTML = `<div class="card" style="text-align:center;padding:30px 18px"><h2 class="sec">👨‍🏫 Ko'rib chiqish yakunlandi</h2>
+      <p class="meta">Ustoz ko'rinishi — javoblar botga yuborilmadi, reytingga tushmaydi.</p>
+      <button class="btn" id="rb" style="margin-top:12px">‹ Testga qaytish</button></div>`;
+    document.getElementById("rb").onclick = () => { route = {v: "intro", code: t.code}; render(); };
+    return;
+  }
   if (EX.practice) return finishPractice(a, timeout);
   store.set("done:" + t.code, true);
   store.set("ans:" + t.code, a);
