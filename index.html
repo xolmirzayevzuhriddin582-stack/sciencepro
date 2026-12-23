@@ -908,6 +908,30 @@
   .prst i{display:block;font-style:normal;font-size:16px}.prst b{display:block;font:800 18px/1.2 var(--display)}.prst b em{font-style:normal;font-size:12px;color:var(--hint)}
   .prst small{font-size:11px;color:var(--hint)}
   .prts{display:grid;gap:4px;margin-top:8px}.prts span{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;background:var(--bg2);border-radius:8px;padding:5px 8px}
+  .nzcard{display:flex;flex-direction:column;gap:5px;width:100%;text-align:left;margin:14px 0 4px;padding:16px;border-radius:18px;cursor:pointer;color:var(--text);
+    border:2px solid #FFD36E;background:linear-gradient(135deg,rgba(255,211,110,.16),rgba(198,47,62,.16));box-shadow:0 12px 30px -16px rgba(255,180,40,.7);font:inherit}
+  .nzcard .nzt{align-self:flex-start;background:#C62F3E;color:#fff;font-weight:900;font-size:11.5px;letter-spacing:1.5px;padding:4px 10px;border-radius:6px}
+  .nzcard b{font:800 17px/1.25 var(--display)}.nzcard .nzm{font-size:12.5px;color:var(--hint)}
+  .nzcard .nzs{margin-top:4px;font-weight:800;color:#FFD36E}.nzcard.done{border-color:#3DDC84}.nzcard.done .nzs{color:#3DDC84}.nzcard.over{opacity:.6}
+  .intro.nz{border:2px solid #FFD36E;box-shadow:0 0 0 4px rgba(255,211,110,.12)}
+  .nzrule{display:grid;gap:7px;margin:14px 0 4px;padding:14px;border-radius:14px;border:1.5px dashed rgba(198,47,62,.7);background:rgba(198,47,62,.1);font-size:13.5px;line-height:1.4}
+  .nzrule b:first-child{font-size:14.5px;letter-spacing:.3px}
+  .nztah{margin-top:12px;padding:14px;border-radius:14px;background:rgba(34,158,217,.13);border:1.5px solid rgba(34,158,217,.5);font-size:14px}
+  .nzbadge{display:inline-block;background:#C62F3E;color:#fff;font-weight:900;font-size:10.5px;letter-spacing:1px;padding:3px 8px;border-radius:5px;margin-right:6px;vertical-align:middle}
+  /* 🎯 Nazorat ishi — rasmiy imtihon zali: bezaksiz, tinch fon */
+  html.nzmode{background:#0D1322 !important;background-image:linear-gradient(rgba(120,150,210,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(120,150,210,.07) 1px,transparent 1px),radial-gradient(120% 60% at 50% 0%,#1B2747 0%,#0D1322 70%) !important;
+    background-size:28px 28px,28px 28px,100% 100% !important;background-attachment:fixed !important}
+  html.nzmode body{background:transparent !important}
+  html.nzmode #snow,html.nzmode .garl,html.nzmode .orbs{display:none !important}
+  html.nzmode .card,html.nzmode .exam .qcard{background:#141C30 !important;border:1px solid rgba(140,165,220,.18) !important;box-shadow:0 10px 30px -18px rgba(0,0,0,.8) !important}
+  html.nzmode .ehead{background:#0F1729 !important;border-bottom:2px solid #C62F3E !important}
+  .nzfin{text-align:center;margin-top:24px;padding:26px 18px;border-radius:22px;background:#141C30;border:2px solid #FFD36E;display:grid;gap:10px}
+  .nzseal{width:84px;height:84px;margin:0 auto;border-radius:50%;display:grid;place-items:center;font-size:44px;font-weight:900;color:#0D1322;background:radial-gradient(circle at 35% 30%,#FFF1BD,#FFC844 60%,#D9971E);box-shadow:0 0 0 6px rgba(255,211,110,.18),0 14px 34px -10px rgba(255,190,50,.8)}
+  .nzfin h2{margin:4px 0 0;font:800 24px/1.2 var(--display)}
+  .nzsub{margin:0;color:var(--hint);font-size:13.5px}
+  .nzbig{padding:16px;border-radius:16px;background:linear-gradient(135deg,rgba(198,47,62,.22),rgba(255,211,110,.16));border:1.5px solid rgba(255,211,110,.55);font:700 18px/1.35 var(--display)}
+  .nzbig b{color:#FFD36E;font-size:22px}
+  .nzstat{font-size:13.5px;font-weight:700;padding:10px;border-radius:12px;background:rgba(255,255,255,.05)}.nzstat.ok{color:#3DDC84}.nzstat.saved{color:#FFD36E}
 </style>
 </head>
 <body>
@@ -1181,6 +1205,7 @@ let route = {v: "home"}, history_ = [];
 // Botdagi "🏆 Reytingni ko'rish" tugmasi: ?go=chapter&k=sinf5&b=4 yoki ?go=rating
 if (params.get("go") === "chapter" && params.get("k")) { history_ = [{v: "home"}]; route = {v: "chapter", k: params.get("k"), b: +params.get("b") || 0}; }
 else if (params.get("go") === "rating") { history_ = [{v: "home"}]; route = {v: "rating"}; }
+else if (params.get("go") === "test" && params.get("c")) { history_ = [{v: "home"}]; route = {v: "intro", code: params.get("c")}; }
 let ratingKind = null;
 
 function toast(msg, ms = 2200) {
@@ -1248,6 +1273,8 @@ function render() {
   document.documentElement.lang = LANG === "ru" ? "ru" : "uz";
   $nav.querySelectorAll("[data-t]").forEach(el => el.textContent = T(el.dataset.t));
   const inExam = route.v === "exam" || route.v === "game" || route.v === "dnk";
+  { const tz = (route.v === "exam" || route.v === "intro") && (DATA.open || []).find(x => x.code === route.code);
+    document.documentElement.classList.toggle("nzmode", !!(tz && isNz(tz) && !route.practice)); }
   ping();
   if (route.v !== "en_learn") EL = null;
   if (route.v !== "en_quiz") EQ = null;
@@ -2155,9 +2182,12 @@ function viewIntro() {
       💎 <b>Premium test.</b> Bu test faqat Premium o'quvchilar uchun.${DATA.premium ? ` Narxi: <b>${esc(DATA.premium.price)}</b> / ${DATA.premium.days} kun.` : ""}</div>
       <button class="btn" id="pm" style="background:linear-gradient(135deg,#8B5CF6,#E08A1E)">💎 Premium olish</button>`;
   else if (t.premium && !DATA.api && !done) action = `<div class="tip">💎 Premium testlar bot yoqiq paytda ochiladi. Birozdan keyin qayta urinib ko'ring.</div>`;
+  else if (done && isNz(t)) action = `<div class="nzbig" style="margin-top:14px">✅ Siz nazorat ishini topshirgansiz.<br>📢 Natija soat <b>${hm(t.closes)}</b> da e'lon qilinadi</div>
+      <div class="nztah">📊 <b>Test tahlili soat ${tahlilAt(t)} da</b> Telegram kanalimizda bo'ladi.${DATA.channel ? `<button class="btn" id="chan" style="margin-top:10px;background:#229ED9">📢 Kanalga o'tish</button>` : ""}</div>`;
   else if (done) action = `<div class="tip" style="background:color-mix(in srgb,var(--good) 14%,transparent)">${T(t.live ? "done_live" : "done_wait")}</div>
       <button class="btn" id="rv">🔍 ${T("rv_btn")}</button>
-      ${PAID.includes(t.kind) && DATA.api && AUTH ? `<button class="btn" id="retake" style="margin-top:10px;background:linear-gradient(120deg,#FF5FA2,#7C5CFF)">🏆 Qayta ishlab ballni oshirish</button>
+      ${isNz(t) ? `<div class="nztah">📊 <b>Test tahlili soat ${tahlilAt(t)} da</b> Telegram kanalimizda bo'ladi.${DATA.channel ? `<button class="btn" id="chan" style="margin-top:10px;background:#229ED9">📢 Kanalga o'tish</button>` : ""}</div>` : ""}
+      ${PAID.includes(t.kind) && !isNz(t) && DATA.api && AUTH ? `<button class="btn" id="retake" style="margin-top:10px;background:linear-gradient(120deg,#FF5FA2,#7C5CFF)">🏆 Qayta ishlab ballni oshirish</button>
       <div class="meta" style="text-align:center;margin-top:6px">Pro reytingda eng yaxshi natijangiz hisoblanadi</div>` : ""}
       ${DATA.api && AUTH && !PAID.includes(t.kind) ? `<button class="btn ghost" id="pr" style="margin-top:10px">🔁 ${T(store.get("px:" + t.code, null) ? "pr_resume" : "pr_btn")}</button>
       <div class="meta" style="text-align:center;margin-top:6px">${T("pr_note")}</div>` : ""}`;
@@ -2165,17 +2195,21 @@ function viewIntro() {
       ${T("soon", {t: `<b>${hm(t.opens)}</b>`, d: dayTxt(t.opens)})}<br><b id="cd" style="font-size:22px"></b></div>
       <button class="btn" disabled style="opacity:.5">${T("start")}</button>`;
   else if (ws === "over" && !st) action = `<div class="tip">${T("over", {w: esc(winTxt(t))})}</div>`;
-  else action = `<ul class="rules">
+  else action = `${isNz(t) ? `<div class="nzrule"><b>🎯 NAZORAT ISHI — haqiqiy imtihon sharoiti</b>
+        <span>❗️ Faqat <b>1 marta</b> ishlanadi — birinchi natija hisoblanadi, qayta ishlash yo'q.</span>
+        <span>⏱ Vaqt «Boshlash»ni bosgan paytingizdan sanaladi va <b>to'xtamaydi</b> — ilovadan chiqsangiz ham.</span>
+        <span>📵 Tinch joyda, darslik va yordamsiz ishlang. Vaqt tugasa javoblar o'zi yuboriladi.</span>
+        <span>📢 Natija darhol ko'rsatilmaydi — soat <b>${hm(t.closes)}</b> da e'lon qilinadi. Tahlil — <b>${tahlilAt(t)}</b> da kanalda.</span></div>` : ""}<ul class="rules">
         ${winTxt(t) ? `<li>${T("r_window", {w: `<b>${esc(winTxt(t))}</b>`})} ${t.closes ? T("r_autosend", {t: `<b>${hm(t.closes)}</b>`}) : ""}</li>` : ""}
         ${t.minutes ? `<li>${T("r_minutes", {n: `<b>${t.minutes}</b>`})}</li>` : ""}
         <li>${T("r_free")}</li><li>${T("r_zoom")}</li>
-        <li>${T("r_once")}${t.live ? " " + T("r_instant") : ""}</li>
+        <li>${T("r_once")}${t.live && !isNz(t) ? " " + T("r_instant") : ""}</li>
       </ul>
       ${!st && t.minutes && t.closes && Date.now() + t.minutes * 60000 > t.closes ? `<div class="tip">${T("warn_short", {t: fmtTime((t.closes - Date.now()) / 1000), n: t.minutes})}</div>` : ""}
       <button class="btn" id="go">${st ? T("resume") : T("start")}</button>`;
   $app.innerHTML = `
-    <div class="card intro" style="--c:${(SEC[t.kind] || SEC.mavzu).c}">
-      <span class="chip">${esc(secName(t.kind))}</span>
+    <div class="card intro ${isNz(t) ? "nz" : ""}" style="--c:${(SEC[t.kind] || SEC.mavzu).c}">
+      <span class="chip">${isNz(t) ? "🎯 Nazorat ishi · " : ""}${esc(secName(t.kind))}</span>
       <h1>${esc(t.title)}</h1>
       ${t.author ? `<div class="author">✍️ ${T("author")}: ${esc(t.author)}</div>` : ""}
       <div class="facts">
@@ -2196,6 +2230,7 @@ function viewIntro() {
   if (rvb) rvb.onclick = () => { RV.code = null; RV.msgs = null; haptic("sel"); go("review", {code: t.code}); };
   const prb = document.getElementById("pr");
   if (prb) prb.onclick = () => { haptic("sel"); go("exam", {code: t.code, practice: true}); };
+  const chb = document.getElementById("chan"); if (chb) chb.onclick = () => { haptic("sel"); openChannel(); };
   const rtb = document.getElementById("retake");
   if (rtb) rtb.onclick = async () => {
     if (!(await confirmBox("Testni qaytadan ishlaysiz. Yangi natija oldingisidan yuqori bo'lsa — reytingdagi ballingiz oshadi. Boshlaymizmi?"))) return;
@@ -2314,7 +2349,7 @@ function drawQ() {
   const hasImg = q.body.some(b => b.img);
   $app.innerHTML = `<div class="exam">
     <div class="ehead">${t.author ? `<div class="author">✍️ ${T("author")}: ${esc(t.author)}</div>` : ""}<div class="l1">
-      <div class="ttl">${EX.practice ? `<span class="chip" style="margin-right:6px">🔁 ${T("pr_title")}</span>` : ""}${esc(t.title)}</div>
+      <div class="ttl">${EX.practice ? `<span class="chip" style="margin-right:6px">🔁 ${T("pr_title")}</span>` : ""}${isNz(t) && !EX.practice ? `<span class="nzbadge">🎯 NAZORAT ISHI</span>` : ""}${esc(t.title)}</div>
       ${t.minutes || t.closes ? `<div class="timer" id="timer">⏱</div>` : ""}
     </div><div class="prog"><i style="width:${100 * answered / n}%"></i></div></div>
     <div class="qnum"><b>${T("q_of", {i: i + 1, n})}</b>
@@ -2402,6 +2437,7 @@ async function finish(timeout) {
   clearInterval(window._tick);
   haptic("success");
   try { tg.disableClosingConfirmation(); } catch (e) {}
+  if (isNz(t)) return finishNz(t, a, st, timeout);
   $app.innerHTML = `<div class="card" style="text-align:center;padding:40px 18px"><div class="spin"></div><p>${T("sending")}</p></div>`;
   const res = await apiPost({c: t.code, a, s: st.start});
   if (res) {
@@ -2431,6 +2467,35 @@ async function finish(timeout) {
       <p>${T("open_via")}</p>
       <div class="qcard" style="background:var(--bg2);word-break:break-all;font-family:monospace">${esc(t.code)}*${esc(a)}</div></div>`;
   }
+}
+
+// 🎯 Nazorat ishi: natija ko'rsatilmaydi — «Natija HH:MM da e'lon qilinadi». Bot/svet o'chiq bo'lsa ham shu ekran chiqadi,
+// javoblar telefonda saqlanadi va bot yoqilgach o'zi yuboriladi.
+async function finishNz(t, a, st, timeout) {
+  const payload = {c: t.code, a, s: st.start};
+  if (AUTH && DATA.api) store.set("pend:" + t.code, {...payload, at: Date.now()});
+  const screen = state => {
+    $app.innerHTML = `<div class="nzfin">
+      <div class="nzseal">✓</div>
+      <span class="nzbadge" style="margin:0 auto">🎯 NAZORAT ISHI</span>
+      <h2>${timeout ? "⏰ Vaqt tugadi" : "Nazorat ishi yakunlandi"}</h2>
+      <p class="nzsub">${esc(t.title)}</p>
+      <div class="nzbig">📢 Natija soat <b>${hm(t.closes)}</b> da e'lon qilinadi</div>
+      <p class="nzsub">Shaxsiy natijangiz va xatolaringiz tahlili botga keladi.</p>
+      <div class="nzstat ${state}">${state === "ok" ? "✅ Javoblaringiz qabul qilindi" : state === "wait" ? "⏳ Javoblar yuborilmoqda..." : "💾 Javoblaringiz telefoningizda saqlandi — bot ulanishi bilan o'zi yuboriladi. Ilovani o'chirmang."}</div>
+      <div class="nztah" style="text-align:left">📊 <b>Test tahlili soat ${tahlilAt(t)} da</b> Telegram kanalimizda bo'ladi.
+        ${DATA.channel ? `<button class="btn" id="chan" style="margin-top:10px;background:#229ED9">📢 Kanalga o'tish</button>` : ""}</div>
+      <button class="btn ghost" id="rh" style="margin-top:12px">${T("to_home")}</button></div>`;
+    const c = document.getElementById("chan"); if (c) c.onclick = () => { haptic("sel"); openChannel(); };
+    document.getElementById("rh").onclick = () => { history_ = []; route = {v: "home"}; reloadSoon(); render(); };
+    window.scrollTo({top: 0});
+  };
+  screen("wait");
+  const res = AUTH && DATA.api ? await apiPost(payload) : null;
+  if (res) { store.del("pend:" + t.code); screen("ok"); return; }
+  if (AUTH && DATA.api) { screen("saved"); return; }
+  if (canSend()) { screen("wait"); setTimeout(() => { try { tg.sendData(JSON.stringify(payload)); } catch (e) {} }, 2500); return; }
+  screen("saved");
 }
 
 function leaveExam() {
@@ -4077,16 +4142,17 @@ function viewProRating() {
     return `<div class="prb"><div class="prbh"><b>${esc((PRO[k] || {}).name || k)} · ${esc(name)}</b><span class="prw">📍 ${where}</span></div>
       <div class="prst">
         <div class="${B.d ? "ok" : ""}"><i>📖</i><b>${B.d ? 10 : 0}</b><small>Matn</small></div>
-        <div class="${yOk ? "ok" : y ? "mid" : ""}"><i>✍️</i><b>${y ? y[0] : 0}<em>/${y ? y[1] : 30}</em></b><small>Yozma ish</small></div>
+        <div class="${yOk ? "ok" : y ? "mid" : ""}"><i>✍️</i><b>${y && y[0] == null ? "✓" : `${y ? y[0] : 0}<em>/${y ? y[1] : 30}</em>`}</b><small>${y && y[0] == null ? "o'tgan, ball kelmagan" : "Yozma ish"}</small></div>
         <div class="${B.t.length ? "ok" : ""}"><i>📝</i><b>${tsum}</b><small>Testlar</small></div></div>
       ${B.t.length ? `<div class="prts">${B.t.map(t => `<span>${esc(t[0])}<b>${t[1]}/${t[2]}</b></span>`).join("")}</div>` : ""}</div>`;
   };
   $app.innerHTML = `<div class="titlebar"><div class="badge" style="font-size:22px">🏆</div><h1>Pro reyting</h1></div>
     <div class="card" style="margin-top:12px"><p class="meta" style="margin:0">Ball: 📖 mavzu matni va topshiriqlar — <b>10</b> · ✍️ yozma ish — olgan ball (<b>30</b> dan) · 📝 har bir test — to'g'ri javoblar soni.
       🔁 Qayta ishlab oshirish mumkin — <b>eng yaxshi natija</b> hisoblanadi. <b>O'quvchini bosing — qayerdan necha ball olgani va qayerga yetgani ochiladi.</b></p></div>
+    ${!AUTH ? `<div class="tip">⚠️ Ilova botga ulanmagan — bosqichlaringiz reytingga tushmayapti. Botdagi pastki <b>«📝 Testlar»</b> tugmasi orqali qayta kiring.</div>` : ""}
     ${me >= 0 ? `<div class="prme"><span>Sizning o'rningiz</span><b>${me + 1}</b><em>${R[me][2]} ball · ${R[me][3]} bosqich</em></div>` : ""}
     <div class="prlist">${R.length ? R.map((r, i) => { const det = r[5] || {}, keys = Object.keys(det).sort();
-      const sub = keys.map(key => { const B = det[key]; return `📖${B.d ? "✓" : "–"} ✍️${B.y ? B.y[0] : "–"} 📝${B.t.length ? B.t.map(t => t[1]).join("+") : "–"}`; }).join(" · ");
+      const sub = keys.map(key => { const B = det[key]; return `📖${B.d ? "✓" : "–"} ✍️${B.y ? (B.y[0] ?? "✓") : "–"} 📝${B.t.length ? B.t.map(t => t[1]).join("+") : "–"}`; }).join(" · ");
       return `<div class="prr ${i === me ? "me" : ""} ${i < 3 ? "top" : ""} ${i === open ? "open" : ""}" data-i="${i}">
         <div class="prrow"><span class="prn">${["🥇", "🥈", "🥉"][i] || i + 1}</span>
         <span class="prt"><b>${esc(r[1])}</b><small>${sub || `${r[3]} bosqich`}</small></span><span class="prp">${r[2]}<small>ball</small></span><span class="prx">${i === open ? "▴" : "▾"}</span></div>
@@ -4102,6 +4168,7 @@ function viewPro() {
   const total = PAID.reduce((a, k) => a + cnt(k), 0);
   $app.innerHTML = `${enHeader("💎 Pro kurs — pullik bo'lim")}
     ${sectSwitch()}
+    ${!AUTH ? `<div class="tip" style="margin:10px 0">⚠️ Ilova botga ulanmagan — o'tgan bosqichlaringiz va ballaringiz reytingga tushmaydi. Ilovani yopib, botdagi pastki <b>«📝 Testlar»</b> tugmasi orqali qayta kiring.</div>` : ""}
     <section class="prohero">
       <div class="orbs"><i></i><i></i><i></i></div>
       <span class="paytag big">💎 PULLIK KURS</span>${isTeacher() ? ` <span class="paytag big" style="background:#3DDC84;color:#063">👨‍🏫 Ustoz rejimi — hammasi ochiq</span> <button class="paytag big" id="gostaff" style="border:0;cursor:pointer">📊 Natija va onlaynlar</button>` : ""}
@@ -4144,7 +4211,18 @@ const lessonsOf = (k, b) => ((DATA.lessons || {})[k] || {})[String(b)] || {};
 const progOf = (k, b) => (store.get("pro:prog", {})[k + ":" + b] || {});
 function setProg(k, b, st) { const p = store.get("pro:prog", {}); p[k + ":" + b] = {...(p[k + ":" + b] || {}), [st]: Date.now()}; store.set("pro:prog", p);
   syncProg(); }
-const bobTests = (k, b) => DATA.open.filter(t => t.kind === k && t.bob === b);
+const isNz = t => PAID.includes(t.kind) && !!t.closes;      // 🎯 vaqt oralig'li Pro nazorat ishi — 1 marta, bosqichdan tashqari
+const bobTests = (k, b) => DATA.open.filter(t => t.kind === k && t.bob === b && !isNz(t));
+const bobNz = (k, b) => DATA.open.filter(t => t.kind === k && t.bob === b && isNz(t));
+const tahlilAt = t => { const d = new Date(t.closes + 15 * 60000); return String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0"); };
+const openChannel = () => { const u = DATA.channel; if (!u) return; try { tg && tg.openTelegramLink ? tg.openTelegramLink(u) : window.open(u, "_blank"); } catch (e) { window.open(u, "_blank"); } };
+function nzCard(t) {
+  const done = isDone(t.code), ws = state(t);
+  return `<button class="nzcard ${done ? "done" : ws}" data-nz="${t.code}">
+    <span class="nzt">🎯 NAZORAT ISHI</span><b>${esc(t.title)}</b>
+    <span class="nzm">🗓 ${esc(winTxt(t))} · ${t.n} ta savol${t.minutes ? ` · ⏱ ${t.minutes} daqiqa` : ""} · faqat 1 marta · natija ${hm(t.closes)} da</span>
+    <span class="nzs">${done ? `✅ Topshirildi — natija ${hm(t.closes)} da e'lon qilinadi` : ws === "soon" ? `⏳ Soat ${hm(t.opens)} da ochiladi` : ws === "over" ? "⛔ Vaqt tugagan" : "▶ Boshlash ›"}</span></button>`;
+}
 const bobFin = (k, b) => ((DATA.kinds[k] || {}).tests || []).filter(t => t.bob === b);
 function levelInfo(k, b) {
   const L = lessonsOf(k, b), P = progOf(k, b), open = bobTests(k, b), fin = bobFin(k, b);
@@ -4199,6 +4277,7 @@ function viewProLevel() {
   const open = bobTests(k, b), fin = bobFin(k, b);
   $app.innerHTML = `<div class="titlebar"><div class="badge">${b}</div><div><div class="meta">${esc(PRO[k].name)}</div><h1>${esc(name || b + "-bob")}</h1></div></div>
     <div class="gstars">${l.list.length ? l.list.map(s => `<span class="${l.done[s] ? "on" : ""}">★</span>`).join("") : ""}</div>
+    ${bobNz(k, b).map(nzCard).join("")}
     ${l.complete ? `<div class="gwin">👑 Bob to'liq yakunlandi! Keyingi bob ochildi.</div>` : ""}
     <div class="gsteps">${STAGES.map(([s, ico, t, d], i) => {
       const has = l.has[s], st = !has ? "soon" : l.done[s] ? "done" : l.unlocked[s] ? "cur" : "lock";
@@ -4219,7 +4298,8 @@ function viewProLevel() {
       bindCards(); box.scrollIntoView({behavior: "smooth"});
     } else go("pro_" + s, {k, b});
   });
-  if (l.unlocked.test && l.has.test && !l.done.test) $app.querySelector('[data-s="test"]').click();
+  $app.querySelectorAll("[data-nz]").forEach(el => el.onclick = () => { haptic("sel"); go("intro", {code: el.dataset.nz}); });
+  if (l.unlocked.test && l.has.test && !l.done.test && !bobNz(k, b).length) $app.querySelector('[data-s="test"]').click();
 }
 
 async function lessonFile(k, b, typ) {
@@ -4346,7 +4426,7 @@ async function viewProDars() {
 const ynorm = s => String(s ?? "").toLowerCase().replace(/[ʻʼ‘’`'´]/g, "").replace(/[-–]/g, " ").replace(/\s+/g, " ").trim();
 function yfield(c, v) {
   const t = c[0], n = ynorm(v);
-  if (t === "kw") { const g = c[1], need = c[2] || g.length; const m = g.filter(alts => alts.some(a => n.includes(ynorm(a)))).length; return Math.min(1, m / need); }
+  if (t === "kw") { const g = c[1], need = c[2] || (g.length >= 3 ? g.length - 1 : g.length); /* 3+ tushunchadan bittasi yetishmasa ham to'liq ball */ const m = g.filter(alts => alts.some(a => n.includes(ynorm(a)))).length; return Math.min(1, m / need); }
   if (t === "set") { const toks = new Set((n.match(/\b[a-z]\b|\d+/g) || []).map(x => x.toUpperCase())); return toks.size === c[1].length && c[1].every(x => toks.has(x)) ? 1 : 0; }
   if (t === "num") return (n.match(/\d+(?:[.,]\d+)?/g) || []).map(x => parseFloat(x.replace(",", "."))).includes(c[1]) ? 1 : 0;
   if (t === "nums") { const ns = new Set((n.match(/\d+/g) || []).map(Number)); return c[1].every(x => ns.has(x)) ? 1 : 0; }
