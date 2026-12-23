@@ -895,6 +895,19 @@
   .prr.top{border-color:rgba(255,211,110,.6)}.prr.me{outline:2px solid #FF5FA2}
   .prn{width:36px;text-align:center;font:800 18px/1 var(--display)}.prt{flex:1;min-width:0;display:flex;flex-direction:column}.prt small{color:var(--hint);font-size:12px}
   .prp{font:800 20px/1 var(--display);color:#FFD36E;text-align:right}.prp small{display:block;font-size:10.5px;color:var(--hint);font-weight:600}
+  .prr{display:block}.prrow{display:flex;align-items:center;gap:12px}.prr{cursor:pointer}
+  .prx{color:var(--hint);font-size:13px;width:14px}
+  .prdet{margin-top:10px;display:grid;gap:8px;cursor:default}
+  .prb{border-top:1px dashed var(--line);padding-top:10px}
+  .prbh{display:flex;flex-direction:column;gap:4px}.prbh b{font-size:14px}
+  .prw{align-self:flex-start;background:rgba(124,92,255,.16);color:var(--text);border-radius:999px;padding:4px 10px;font-size:12.5px;font-weight:700}
+  .prst{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}
+  .prst>div{border:1px solid var(--line);border-radius:12px;padding:8px 6px;text-align:center;opacity:.55}
+  .prst>div.ok{opacity:1;border-color:rgba(61,220,132,.6);background:rgba(61,220,132,.1)}
+  .prst>div.mid{opacity:1;border-color:rgba(255,176,32,.6);background:rgba(255,176,32,.1)}
+  .prst i{display:block;font-style:normal;font-size:16px}.prst b{display:block;font:800 18px/1.2 var(--display)}.prst b em{font-style:normal;font-size:12px;color:var(--hint)}
+  .prst small{font-size:11px;color:var(--hint)}
+  .prts{display:grid;gap:4px;margin-top:8px}.prts span{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;background:var(--bg2);border-radius:8px;padding:5px 8px}
 </style>
 </head>
 <body>
@@ -4052,14 +4065,35 @@ function viewProLock() {
 }
 function viewProRating() {
   const R = DATA.prorating || [], me = R.findIndex(r => r[0] === myHash);
+  const open = route.open ?? (me >= 0 ? me : -1);
+  // Har bob uchun: hozir qayerda va qaysi bosqichdan necha ball
+  const bobLine = (key, B) => {
+    const [k, b] = key.split(":"), nT = bobTests(k, +b).length + bobFin(k, +b).length;
+    const name = ((DATA.chapters[k] || []).find(x => x[0] === +b) || [])[1] || `${b}-bob`;
+    const y = B.y, yOk = y && y[2];
+    const where = B.t.length ? (nT && B.t.length >= nT ? "👑 Bob to'liq tugatilgan" : `📝 Testlar (${B.t.length}${nT ? "/" + nT : ""} ta ishlangan)`)
+      : yOk ? "📝 Testga o'tdi, hali ishlamagan" : B.d ? `✍️ Yozma ishda${y ? ` (hozircha ${y[0]}/${y[1]})` : ""}` : "📖 Mavzu matnida";
+    const tsum = B.t.reduce((a, t) => a + t[1], 0);
+    return `<div class="prb"><div class="prbh"><b>${esc((PRO[k] || {}).name || k)} · ${esc(name)}</b><span class="prw">📍 ${where}</span></div>
+      <div class="prst">
+        <div class="${B.d ? "ok" : ""}"><i>📖</i><b>${B.d ? 10 : 0}</b><small>Matn</small></div>
+        <div class="${yOk ? "ok" : y ? "mid" : ""}"><i>✍️</i><b>${y ? y[0] : 0}<em>/${y ? y[1] : 30}</em></b><small>Yozma ish</small></div>
+        <div class="${B.t.length ? "ok" : ""}"><i>📝</i><b>${tsum}</b><small>Testlar</small></div></div>
+      ${B.t.length ? `<div class="prts">${B.t.map(t => `<span>${esc(t[0])}<b>${t[1]}/${t[2]}</b></span>`).join("")}</div>` : ""}</div>`;
+  };
   $app.innerHTML = `<div class="titlebar"><div class="badge" style="font-size:22px">🏆</div><h1>Pro reyting</h1></div>
-    <div class="card" style="margin-top:12px"><p class="meta" style="margin:0">Ball qanday yig'iladi: 📖 mavzu matni va topshiriqlar — <b>10 ball</b> · ✍️ yozma ish — olgan ballingiz (30 dan) · 📝 har bir test — to'g'ri javoblar soni.
-      <br>🔁 Yozma ish va testlarni qayta ishlab ballni oshirish mumkin — <b>eng yaxshi natija</b> hisoblanadi.</p></div>
+    <div class="card" style="margin-top:12px"><p class="meta" style="margin:0">Ball: 📖 mavzu matni va topshiriqlar — <b>10</b> · ✍️ yozma ish — olgan ball (<b>30</b> dan) · 📝 har bir test — to'g'ri javoblar soni.
+      🔁 Qayta ishlab oshirish mumkin — <b>eng yaxshi natija</b> hisoblanadi. <b>O'quvchini bosing — qayerdan necha ball olgani va qayerga yetgani ochiladi.</b></p></div>
     ${me >= 0 ? `<div class="prme"><span>Sizning o'rningiz</span><b>${me + 1}</b><em>${R[me][2]} ball · ${R[me][3]} bosqich</em></div>` : ""}
-    <div class="prlist">${R.length ? R.map((r, i) => `<div class="prr ${i === me ? "me" : ""} ${i < 3 ? "top" : ""}"><span class="prn">${["🥇", "🥈", "🥉"][i] || i + 1}</span>
-      <span class="prt"><b>${esc(r[1])}</b><small>${r[3]} bosqich${r[4] ? ` · 👑 ${r[4]} bob to'liq` : ""}</small></span><span class="prp">${r[2]}<small>ball</small></span></div>`).join("")
+    <div class="prlist">${R.length ? R.map((r, i) => { const det = r[5] || {}, keys = Object.keys(det).sort();
+      const sub = keys.map(key => { const B = det[key]; return `📖${B.d ? "✓" : "–"} ✍️${B.y ? B.y[0] : "–"} 📝${B.t.length ? B.t.map(t => t[1]).join("+") : "–"}`; }).join(" · ");
+      return `<div class="prr ${i === me ? "me" : ""} ${i < 3 ? "top" : ""} ${i === open ? "open" : ""}" data-i="${i}">
+        <div class="prrow"><span class="prn">${["🥇", "🥈", "🥉"][i] || i + 1}</span>
+        <span class="prt"><b>${esc(r[1])}</b><small>${sub || `${r[3]} bosqich`}</small></span><span class="prp">${r[2]}<small>ball</small></span><span class="prx">${i === open ? "▴" : "▾"}</span></div>
+        ${i === open ? `<div class="prdet">${keys.map(key => bobLine(key, det[key])).join("") || `<p class="meta">Tafsilot yo'q</p>`}</div>` : ""}</div>`; }).join("")
       : `<div class="card"><div class="empty">Hali hech kim ball to'plamagan — birinchi bo'ling! 🚀</div></div>`}</div>
     <p class="meta" style="text-align:center">Reyting bir necha daqiqada yangilanadi</p>`;
+  $app.querySelectorAll(".prr").forEach(el => el.onclick = () => { haptic("sel"); const i = +el.dataset.i; route.open = route.open === i || (route.open == null && i === me) ? -1 : i; viewProRating(); });
 }
 function viewPro() {
   const cnt = k => DATA.open.filter(t => t.kind === k).length;
