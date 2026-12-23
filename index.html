@@ -860,6 +860,25 @@
   .ypick button.on{background:linear-gradient(135deg,#FF5FA2,#7C5CFF);color:#fff;border-color:transparent}
   .ysc{float:right;font-size:13px;padding:2px 8px;border-radius:999px}.ysc.ok{background:color-mix(in srgb,var(--good) 30%,transparent)}
   .ysc.mid{background:rgba(255,176,32,.3)}.ysc.bad{background:color-mix(in srgb,var(--bad) 30%,transparent)}
+
+  .sbig{display:flex;align-items:center;gap:12px;margin:12px 0;padding:14px 16px;border-radius:18px;background:linear-gradient(120deg,#1F9D6B,#0E6E61);color:#fff}
+  .sbig b{font:800 34px/1 var(--display)}.sbig span{font-size:13.5px;opacity:.95}
+  .srow{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:9px 0;border-top:1px solid var(--line)}.srow:first-child{border-top:0}
+  .srow b{font-size:14.5px}.srow span{grid-column:1;color:var(--hint);font-size:12.5px}.srow em{grid-column:2;grid-row:1/3;align-self:center;font-style:normal;font-size:12px;color:var(--hint)}
+  .stbl{font-size:13px}.sth,.str{display:grid;grid-template-columns:1.6fr .5fr .8fr 1fr;gap:6px;padding:7px 0;border-top:1px solid var(--line);align-items:center}
+  .sth{font-weight:800;color:var(--hint);border-top:0}.str span{text-align:center}.sth span{text-align:center}.sth span:first-child{text-align:left}
+
+  .prbtn{display:flex;align-items:center;gap:12px;width:100%;margin:14px 0 0;border:0;border-radius:22px;padding:14px 16px;cursor:pointer;text-align:left;color:#3A2300;
+    background:linear-gradient(120deg,#FFE7A3,#FFB020 60%,#FF8A3D);box-shadow:0 14px 28px -16px rgba(255,176,32,.9)}
+  .prbtn > span:first-child{font-size:30px}.prbtn .pt{flex:1;display:flex;flex-direction:column}.prbtn b{font:800 17px/1.2 var(--display)}.prbtn small{font-size:12.5px;opacity:.85}
+  .prbtn em{font-style:normal;font-weight:800;background:rgba(255,255,255,.55);border-radius:999px;padding:4px 10px}.prbtn .pgo{font-size:26px}
+  .prme{display:flex;align-items:center;gap:12px;margin:12px 0;padding:14px 16px;border-radius:18px;background:linear-gradient(120deg,#FF5FA2,#7C5CFF);color:#fff}
+  .prme b{font:800 34px/1 var(--display)}.prme em{margin-left:auto;font-style:normal;font-weight:700}
+  .prlist{display:grid;gap:8px;margin-top:10px}
+  .prr{display:flex;align-items:center;gap:12px;border:1px solid var(--line);background:var(--bg);border-radius:16px;padding:10px 12px}
+  .prr.top{border-color:rgba(255,211,110,.6)}.prr.me{outline:2px solid #FF5FA2}
+  .prn{width:36px;text-align:center;font:800 18px/1 var(--display)}.prt{flex:1;min-width:0;display:flex;flex-direction:column}.prt small{color:var(--hint);font-size:12px}
+  .prp{font:800 20px/1 var(--display);color:#FFD36E;text-align:right}.prp small{display:block;font-size:10.5px;color:var(--hint);font-weight:600}
 </style>
 </head>
 <body>
@@ -1198,12 +1217,13 @@ function render() {
   document.documentElement.lang = LANG === "ru" ? "ru" : "uz";
   $nav.querySelectorAll("[data-t]").forEach(el => el.textContent = T(el.dataset.t));
   const inExam = route.v === "exam" || route.v === "game" || route.v === "dnk";
+  ping();
   if (route.v !== "en_learn") EL = null;
   if (route.v !== "en_quiz") EQ = null;
   SNOW.set(!inExam); MUSIC.quiet(inExam);
   $nav.style.display = inExam ? "none" : "";
   [...$nav.children].forEach(b => b.classList.toggle("on", b.dataset.go === route.v ||
-    (b.dataset.go === "home" && ["section", "chapter", "intro", "kurslar", "natijalar", "testlar", "biz", "aloqa", "premium", "lab", "en_topics", "en_topic", "en_learn", "en_quiz", "en_rc", "en_rcu", "en_rcp", "pro_dars", "pro_yozma"].includes(route.v))));
+    (b.dataset.go === "home" && ["section", "chapter", "intro", "kurslar", "natijalar", "testlar", "biz", "aloqa", "premium", "lab", "en_topics", "en_topic", "en_learn", "en_quiz", "en_rc", "en_rcu", "en_rcp", "prorating", "staff", "pro_dars", "pro_yozma"].includes(route.v))));
   if (tg && tg.BackButton) (["home", "rating", "me"].includes(route.v) ? tg.BackButton.hide() : tg.BackButton.show());
   if (tg) { try { inExam ? tg.enableClosingConfirmation() : tg.disableClosingConfirmation(); } catch (e) {} }
   // Testning mavzuli foni (masalan, Quyosh sistemasi) — faqat shu test ochiq paytda
@@ -1212,7 +1232,7 @@ function render() {
   const pro = inPro(); document.documentElement.classList.toggle("th-pro", pro);
   if (route.v !== "natijalar") { const rb = document.getElementById("rbg"); if (rb) rb.remove(); clearInterval(window._rsl); }
   FX.set(route.v === "game" || route.v === "dnk" || (route.v === "natijalar" && (DATA.results_bg || []).length) || (route.v === "exam" && !(ct && ct.theme === "space")) ? "off" : (ct && ct.theme === "space") || pro ? "space" : "soft");
-  (({pro_map: viewProMap, pro_level: viewProLevel, pro_dars: viewProDars, pro_yozma: viewProYozma, pro_lock: viewProLock, pro_home: viewPro, en_lock: viewEnLock, en_home: viewEnglish, lab: viewLab, premium: viewPremium, testlar: viewTests, biz: viewAbout, aloqa: viewContact, kurslar: viewCourses, natijalar: viewResults, dnk: viewDnk, game: viewGame, home: viewHome, section: viewSection, chapter: viewChapter, intro: viewIntro, exam: viewExam, review: viewReview, rating: viewRating, me: viewMe, en_topics: viewEnTopics, en_topic: viewEnTopic, en_learn: viewEnLearn, en_quiz: viewEnQuiz, en_rc: viewEnRC, en_rcu: viewEnRCU, en_rcp: viewEnRCP})[enLocked() ? "en_lock" : proLocked() ? "pro_lock" : route.v === "home" && store.get("sect", "sci") === "en" ? "en_home"
+  (({pro_map: viewProMap, pro_level: viewProLevel, pro_dars: viewProDars, pro_yozma: viewProYozma, pro_lock: viewProLock, pro_home: viewPro, en_lock: viewEnLock, en_home: viewEnglish, lab: viewLab, premium: viewPremium, testlar: viewTests, biz: viewAbout, aloqa: viewContact, kurslar: viewCourses, natijalar: viewResults, dnk: viewDnk, game: viewGame, home: viewHome, section: viewSection, chapter: viewChapter, intro: viewIntro, exam: viewExam, review: viewReview, rating: viewRating, me: viewMe, en_topics: viewEnTopics, en_topic: viewEnTopic, en_learn: viewEnLearn, en_quiz: viewEnQuiz, en_rc: viewEnRC, en_rcu: viewEnRCU, en_rcp: viewEnRCP, staff: viewStaff, prorating: viewProRating})[enLocked() ? "en_lock" : proLocked() ? "pro_lock" : route.v === "home" && store.get("sect", "sci") === "en" ? "en_home"
     : route.v === "home" && store.get("sect", "sci") === "pro" ? "pro_home"
     : route.v === "section" && GAME_KINDS.includes(route.k) ? "pro_map" : route.v === "chapter" && GAME_KINDS.includes(route.k) ? "pro_level" : route.v] || viewEnglish)();
 }
@@ -1420,6 +1440,7 @@ function viewHome() {
 }
 const stile = (k, ico, c, t, d) => `<button class="stile" style="--c:${c}" data-go2="${k}"><span class="ico">${ico}</span><b>${esc(t)}</b><small>${esc(d)}</small><span class="go">Ochish →</span></button>`;
 function goPage(k) {
+  if (k === "staff") { go("staff"); return; }
   if (k === "en" || k === "sci" || k === "pro") { store.set("sect", k); history_ = []; route = {v: "home"}; render(); window.scrollTo({top: 0}); return; }
   if (k === "mock") return go("section", {k: "mock"});
   if (k === "game") return go("game");
@@ -1431,7 +1452,7 @@ function openMenu() {
   haptic("sel");
   const d = document.createElement("div"); d.className = "sdrawer";
   d.innerHTML = `<div class="shade"></div><nav class="panel"><header><b>Menyu</b><button class="sib" aria-label="Yopish">✕</button></header>
-    ${MENU.map(([k, i, t]) => `<button class="l" data-m="${k}"><span>${i}</span>${t}</button>`).join("")}</nav>`;
+    ${(isTeacher() ? [["staff", "📊", "Natija va onlaynlar"]] : []).concat(MENU).map(([k, i, t]) => `<button class="l" data-m="${k}"><span>${i}</span>${t}</button>`).join("")}</nav>`;
   document.body.appendChild(d);
   const close = () => d.remove();
   d.querySelector(".shade").onclick = close; d.querySelector("header button").onclick = close;
@@ -2105,7 +2126,9 @@ function viewIntro() {
   else if (t.premium && !DATA.api && !done) action = `<div class="tip">💎 Premium testlar bot yoqiq paytda ochiladi. Birozdan keyin qayta urinib ko'ring.</div>`;
   else if (done) action = `<div class="tip" style="background:color-mix(in srgb,var(--good) 14%,transparent)">${T(t.live ? "done_live" : "done_wait")}</div>
       <button class="btn" id="rv">🔍 ${T("rv_btn")}</button>
-      ${DATA.api && AUTH ? `<button class="btn ghost" id="pr" style="margin-top:10px">🔁 ${T(store.get("px:" + t.code, null) ? "pr_resume" : "pr_btn")}</button>
+      ${PAID.includes(t.kind) && DATA.api && AUTH ? `<button class="btn" id="retake" style="margin-top:10px;background:linear-gradient(120deg,#FF5FA2,#7C5CFF)">🏆 Qayta ishlab ballni oshirish</button>
+      <div class="meta" style="text-align:center;margin-top:6px">Pro reytingda eng yaxshi natijangiz hisoblanadi</div>` : ""}
+      ${DATA.api && AUTH && !PAID.includes(t.kind) ? `<button class="btn ghost" id="pr" style="margin-top:10px">🔁 ${T(store.get("px:" + t.code, null) ? "pr_resume" : "pr_btn")}</button>
       <div class="meta" style="text-align:center;margin-top:6px">${T("pr_note")}</div>` : ""}`;
   else if (ws === "soon") action = `<div class="tip" style="background:color-mix(in srgb,var(--mid) 16%,transparent);text-align:center">
       ${T("soon", {t: `<b>${hm(t.opens)}</b>`, d: dayTxt(t.opens)})}<br><b id="cd" style="font-size:22px"></b></div>
@@ -2142,6 +2165,11 @@ function viewIntro() {
   if (rvb) rvb.onclick = () => { RV.code = null; RV.msgs = null; haptic("sel"); go("review", {code: t.code}); };
   const prb = document.getElementById("pr");
   if (prb) prb.onclick = () => { haptic("sel"); go("exam", {code: t.code, practice: true}); };
+  const rtb = document.getElementById("retake");
+  if (rtb) rtb.onclick = async () => {
+    if (!(await confirmBox("Testni qaytadan ishlaysiz. Yangi natija oldingisidan yuqori bo'lsa — reytingdagi ballingiz oshadi. Boshlaymizmi?"))) return;
+    haptic("sel"); store.del("done:" + t.code); store.del("ex:" + t.code); EX = null; go("exam", {code: t.code});
+  };
   const pmb = document.getElementById("pm");
   if (pmb) pmb.onclick = () => { haptic("sel"); go("premium"); };
   const b = document.getElementById("go");
@@ -3985,7 +4013,7 @@ const PRO = {
 };
 const isPaidTest = code => { const t = DATA && DATA.open.find(x => x.code === code); return !!(t && PAID.includes(t.kind)); };
 const inPro = () => (route.v === "home" && store.get("sect", "sci") === "pro") ||
-  (["section", "chapter", "pro_dars", "pro_yozma"].includes(route.v) && PAID.includes(route.k)) ||
+  (["section", "chapter", "pro_dars", "pro_yozma"].includes(route.v) && PAID.includes(route.k)) || route.v === "prorating" ||
   (["intro", "exam", "review"].includes(route.v) && isPaidTest(route.code));
 const proLocked = () => inPro() && !store.get("pro:ok", false) && !isTeacher();
 function viewProLock() {
@@ -4004,6 +4032,17 @@ function viewProLock() {
   document.getElementById("enok").onclick = ok; inp.onkeydown = e => { if (e.key === "Enter") ok(); };
   setTimeout(() => inp.focus(), 80);
 }
+function viewProRating() {
+  const R = DATA.prorating || [], me = R.findIndex(r => r[0] === myHash);
+  $app.innerHTML = `<div class="titlebar"><div class="badge" style="font-size:22px">🏆</div><h1>Pro reyting</h1></div>
+    <div class="card" style="margin-top:12px"><p class="meta" style="margin:0">Ball qanday yig'iladi: 📖 mavzu matni va topshiriqlar — <b>10 ball</b> · ✍️ yozma ish — olgan ballingiz (60 dan) · 📝 har bir test — to'g'ri javoblar soni.
+      <br>🔁 Yozma ish va testlarni qayta ishlab ballni oshirish mumkin — <b>eng yaxshi natija</b> hisoblanadi.</p></div>
+    ${me >= 0 ? `<div class="prme"><span>Sizning o'rningiz</span><b>${me + 1}</b><em>${R[me][2]} ball · ${R[me][3]} bosqich</em></div>` : ""}
+    <div class="prlist">${R.length ? R.map((r, i) => `<div class="prr ${i === me ? "me" : ""} ${i < 3 ? "top" : ""}"><span class="prn">${["🥇", "🥈", "🥉"][i] || i + 1}</span>
+      <span class="prt"><b>${esc(r[1])}</b><small>${r[3]} bosqich${r[4] ? ` · 👑 ${r[4]} bob to'liq` : ""}</small></span><span class="prp">${r[2]}<small>ball</small></span></div>`).join("")
+      : `<div class="card"><div class="empty">Hali hech kim ball to'plamagan — birinchi bo'ling! 🚀</div></div>`}</div>
+    <p class="meta" style="text-align:center">Reyting bir necha daqiqada yangilanadi</p>`;
+}
 function viewPro() {
   const cnt = k => DATA.open.filter(t => t.kind === k).length;
   const done = k => DATA.open.filter(t => t.kind === k && isDone(t.code)).length;
@@ -4013,12 +4052,15 @@ function viewPro() {
     ${sectSwitch()}
     <section class="prohero">
       <div class="orbs"><i></i><i></i><i></i></div>
-      <span class="paytag big">💎 PULLIK KURS</span>${isTeacher() ? ` <span class="paytag big" style="background:#3DDC84;color:#063">👨‍🏫 Ustoz rejimi — hammasi ochiq</span>` : ""}
+      <span class="paytag big">💎 PULLIK KURS</span>${isTeacher() ? ` <span class="paytag big" style="background:#3DDC84;color:#063">👨‍🏫 Ustoz rejimi — hammasi ochiq</span> <button class="paytag big" id="gostaff" style="border:0;cursor:pointer">📊 Natija va onlaynlar</button>` : ""}
       <h1><span class="shine">SCIENCE PRO</span><br>Premium kurs</h1>
       <p>Har bir bob bo'yicha alohida testlar, MOCK PRO EXAM va shaxsiy natijalar tahlili.</p>
       <div class="pstats"><div><b>${total}</b><small>ochiq test</small></div><div><b>${PAID.reduce((a, k) => a + done(k), 0)}</b><small>ishlangan</small></div><div><b>${chs("kurs5") + chs("kurs6")}</b><small>bob</small></div></div>
     </section>
     ${nyCount()}
+    ${(() => { const R = DATA.prorating || [], me = R.findIndex(r => r[0] === myHash);
+      return `<button class="prbtn" id="prr"><span>🏆</span><span class="pt"><b>Pro reyting</b><small>${R.length ? `${R.length} o'quvchi · 1-o'rin: ${esc(R[0][1])} (${R[0][2]} ball)` : "Birinchi bo'lib ball to'plang!"}</small></span>
+        ${me >= 0 ? `<em>${me + 1}-o'rin</em>` : ""}<span class="pgo">›</span></button>`; })()}
     <div class="shd"><h2>Kurslar</h2><p>Bo'limni tanlang</p></div>
     <div class="ptiles">${PAID.map(k => {
       const P = PRO[k], n = cnt(k), d = done(k);
@@ -4037,6 +4079,8 @@ function viewPro() {
     <footer>💎 Pro kurs · ${T("updated", {d: esc(DATA.updated)})}</footer>`;
   bindChrome();
   $app.querySelectorAll("[data-pk]").forEach(b => b.onclick = () => { haptic("sel"); go("section", {k: b.dataset.pk}); });
+  const gs = document.getElementById("gostaff"); if (gs) gs.onclick = () => go("staff");
+  document.getElementById("prr").onclick = () => { haptic("sel"); go("prorating"); };
 }
 
 // ================= 🎮 Pro kurs: bosqichma-bosqich (o'yindagidek) =================
@@ -4046,7 +4090,8 @@ const STAGES = [["dars", "📖", "Mavzu matni", "O'qing va tushunib oling"], ["y
   ["test", "📝", "Test", "Bilimingizni sinang"]];
 const lessonsOf = (k, b) => ((DATA.lessons || {})[k] || {})[String(b)] || {};
 const progOf = (k, b) => (store.get("pro:prog", {})[k + ":" + b] || {});
-function setProg(k, b, st) { const p = store.get("pro:prog", {}); p[k + ":" + b] = {...(p[k + ":" + b] || {}), [st]: Date.now()}; store.set("pro:prog", p); }
+function setProg(k, b, st) { const p = store.get("pro:prog", {}); p[k + ":" + b] = {...(p[k + ":" + b] || {}), [st]: Date.now()}; store.set("pro:prog", p);
+  if (st !== "yozma") apiPost({t: "prog", key: k + ":" + b, st}); }
 const bobTests = (k, b) => DATA.open.filter(t => t.kind === k && t.bob === b);
 const bobFin = (k, b) => ((DATA.kinds[k] || {}).tests || []).filter(t => t.bob === b);
 function levelInfo(k, b) {
@@ -4258,7 +4303,8 @@ function yfield(c, v) {
 }
 const ykeys = p => { try { return JSON.parse(atob(p.k).split("").reverse().join("")); } catch (e) { return []; } };
 function viewYozma2(d, k, b) {
-  const key = `pro:y2:${k}:${b}`, was = progOf(k, b).yozma, dr = store.get(key, {}), kW = `pro:y2w:${k}:${b}`;
+  const key = `pro:y2:${k}:${b}`, dr = store.get(key, {}), kW = `pro:y2w:${k}:${b}`;
+  const was = progOf(k, b).yozma && !route.redo;
   const total = d.total || 60, pass = d.passing || Math.ceil(total * .8), last = store.get(key + ":r", null);
   const fld = (id, label, chk) => {
     const v = dr[id] ?? "";
@@ -4276,13 +4322,14 @@ function viewYozma2(d, k, b) {
       ${t.parts.map(p => { const ks = ykeys(p); return `<div class="yp"><p class="ypq"><b>${p.l})</b> ${esc(p.q)} <span class="ypts">[${p.pts}]</span></p>
         ${p.f.map((lb, i) => fld(`${t.n}${p.l}${i}`, lb, ks[i])).join("")}</div>`; }).join("")}</div>`).join("")}
     <div class="ckres" id="ckres"></div>
-    ${was ? `<button class="scta wide alt" id="yback">‹ Orqaga</button>` : `<button class="scta wide pro" id="ysend">📊 Tekshirish va ball olish</button>`}`;
+    ${was ? `<button class="scta wide pro" id="yredo">🔁 Qayta yozib ballni oshirish</button><button class="scta wide alt" id="yback">‹ Orqaga</button>` : `<button class="scta wide pro" id="ysend">📊 Tekshirish va ball olish</button>`}`;
   $app.querySelectorAll(".yt img").forEach(im => im.onclick = () => typeof openViewer === "function" && openViewer(im.src));
   const save = () => store.set(key, dr);
   $app.querySelectorAll("[data-y]").forEach(el => el.oninput = () => { dr[el.dataset.y] = el.value; save(); });
   $app.querySelectorAll("[data-pk]").forEach(el => el.onclick = () => { if (was) return; dr[el.dataset.pk] = el.dataset.v; save();
     el.parentElement.querySelectorAll("button").forEach(x => x.classList.toggle("on", x === el)); });
   const yb = document.getElementById("yback"); if (yb) yb.onclick = back;
+  const yr = document.getElementById("yredo"); if (yr) yr.onclick = () => { haptic("sel"); route.redo = true; render(); window.scrollTo({top: 0}); };
   const ys = document.getElementById("ysend"); if (!ys) return;
   const paintBtn = () => { const w = Math.max(0, (store.get(kW, 0) - Date.now()) / 1000); ys.disabled = w > 0; ys.textContent = w > 0 ? `⏳ Qayta tekshirish: ${Math.ceil(w)} s` : "📊 Tekshirish va ball olish"; };
   paintBtn(); const tm = setInterval(() => { if (!ys.isConnected) { clearInterval(tm); return; } paintBtn(); }, 1000);
@@ -4300,15 +4347,17 @@ function viewYozma2(d, k, b) {
       el.textContent = `${ts}/${max}`; el.className = "ysc " + (ts >= max ? "ok" : ts > 0 ? "mid" : "bad");
     });
     sc = Math.round(sc * 2) / 2; const ok = sc >= pass;
-    store.set(key + ":r", {sc, at: Date.now()});
+    const prev = store.get(key + ":r", null); store.set(key + ":r", {sc: Math.max(sc, prev ? prev.sc : 0), at: Date.now()});
     ys.disabled = true; ys.textContent = "Yuborilmoqda…";
     const payload = {t: "yozma", kind: k, bob: b, a: lines, sc, tot: total, ok};
     const r = await apiPost(payload);
     if (!r) { const pend = store.get("pro:ypend", []); pend.push({kind: k, bob: b, a: lines, sc, tot: total, ok}); store.set("pro:ypend", pend); }
     const res = document.getElementById("ckres");
-    if (ok) {
-      setProg(k, b, "yozma"); haptic("success"); confetti();
-      res.innerHTML = `<div class="gwin">🎉 ${sc} / ${total} ball (${Math.round(100 * sc / total)}%) — o'tdingiz! 📝 Test ochildi.</div>`;
+    if (ok || progOf(k, b).yozma) {
+      if (!progOf(k, b).yozma) setProg(k, b, "yozma"); haptic("success"); if (ok) confetti(); route.redo = false;
+      const bestY = store.get(key + ":r", {sc}).sc;
+      res.innerHTML = ok ? `<div class="gwin">🎉 ${sc} / ${total} ball (${Math.round(100 * sc / total)}%) — o'tdingiz! 📝 Test ochiq.${bestY > sc ? ` Eng yaxshi natijangiz: ${bestY}` : ""}</div>`
+        : `<div class="tip">🔁 Bu urinish: ${sc} / ${total}. Reytingda eng yaxshi natijangiz (${bestY}) saqlanib qoldi.</div>`;
       ys.disabled = false; ys.textContent = "Testga o'tish ›"; ys.onclick = () => back();
     } else {
       haptic("error"); store.set(kW, Date.now() + 60000);
@@ -4349,6 +4398,17 @@ async function viewProYozma() {
     back();
   };
 }
+async function syncProg() {        // avval telefonda saqlangan bosqichlarni botga bir marta yuboramiz (reyting uchun)
+  if (!AUTH || store.get("pro:synced2", false)) return;
+  const P = store.get("pro:prog", {}); let ok = true;
+  for (const [key, v] of Object.entries(P)) {
+    if (v.dars && !(await apiPost({t: "prog", key, st: "dars"}))) ok = false;
+    const [k, b] = key.split(":"), r = store.get(`pro:y2:${k}:${b}:r`, null);
+    if (v.yozma && r && !(await apiPost({t: "prog", key, st: "yozma", sc: r.sc}))) ok = false;
+  }
+  Object.entries(rcPass()).forEach(([id, r]) => { if (r.ok) apiPost({t: "prog", key: id, st: "rc", sc: r.best}); });
+  if (ok) store.set("pro:synced2", true);
+}
 async function flushYozma() {
   const pend = store.get("pro:ypend", []); if (!pend.length) return;
   const left = [];
@@ -4360,7 +4420,7 @@ async function flushYozma() {
 const rcPass = () => store.get("rc:pass", {});
 const rcBest = id => (rcPass()[id] || {}).best || 0;
 const rcDone = id => !!(rcPass()[id] || {}).ok;
-function rcRecord(id, ok, n) { const p = rcPass(); const r = p[id] || {}; r.best = Math.max(r.best || 0, ok); r.n = n; if (ok === n) r.ok = Date.now(); p[id] = r; store.set("rc:pass", p); }
+function rcRecord(id, ok, n) { const p = rcPass(); const r = p[id] || {}; r.best = Math.max(r.best || 0, ok); r.n = n; if (ok === n) { r.ok = Date.now(); apiPost({t: "prog", key: id, st: "rc", sc: ok}); } p[id] = r; store.set("rc:pass", p); }
 const partOpen = (u, j) => j === 0 || isTeacher() || rcDone(u.parts[j - 1].id);
 const partOf = id => { if (!RC) return null; for (const u of RC.units) { const j = u.parts.findIndex(p => p.id === id); if (j >= 0) return {u, j, p: u.parts[j]}; } return null; };
 let RC = null, RC_LOADING = null;
@@ -4449,6 +4509,71 @@ function viewEnRCP() {
   document.getElementById("pl").onclick = () => go("en_learn", {t: p.id});
   const ps = document.getElementById("ps"); if (ps) ps.onclick = () => go("en_quiz", {mode: "spell", t: p.id});
 }
+// ================= 📊 Ustozlar: natija va onlaynlar =================
+function whereLabel() {
+  const r = route, t = r.code && DATA && DATA.open.find(x => x.code === r.code);
+  if (r.v === "exam") return "📝 Test ishlayapti: " + (t ? t.title : r.code);
+  if (r.v === "intro") return "📝 Test oldida: " + (t ? t.title : r.code);
+  if (r.v === "game") return "⚔️ Battle";
+  if (r.v === "pro_dars") return `📖 Pro ${r.k} ${r.b}-bob matni`;
+  if (r.v === "pro_yozma") return `✍️ Pro ${r.k} ${r.b}-bob yozma ish`;
+  if (r.v === "chapter" || r.v === "section") return (PAID.includes(r.k) ? "💎 " : "📚 ") + (r.k || "") + (r.b ? ` ${r.b}-bob` : "");
+  if (String(r.v).startsWith("en_rc")) return "📘 Reading Challenge" + (r.t ? " " + r.t.replace("rc1-", "unit ").replace("-p", " · bosqich ") : "");
+  if (String(r.v).startsWith("en_")) return "🇬🇧 Ingliz tili";
+  if (r.v === "home") return ({sci: "🏠 Tabiiy fan", en: "🇬🇧 Ingliz tili", pro: "💎 Pro kurs"})[store.get("sect", "sci")];
+  return "📱 " + r.v;
+}
+let PING_AT = 0;
+function ping(force) {
+  if (!AUTH || document.hidden) return;
+  if (!force && Date.now() - PING_AT < 45000) return;
+  PING_AT = Date.now(); apiPost({t: "ping", w: whereLabel()});
+}
+setInterval(() => ping(true), 60000);
+document.addEventListener("visibilitychange", () => { if (!document.hidden) ping(true); });
+const agoTxt = s => s < 60 ? "hozir" : s < 3600 ? `${Math.round(s / 60)} daq oldin` : `${Math.round(s / 3600)} soat oldin`;
+const atAgo = at => agoTxt(Math.max(0, (Date.now() - new Date(at).getTime()) / 1000));
+let STAFF = null;
+async function viewStaff() {
+  if (!isTeacher()) { $app.innerHTML = `<div class="card"><div class="empty">🔐 Bu bo'lim faqat ustozlar uchun.</div></div>`; return; }
+  const tab = route.tab || "on";
+  $app.innerHTML = `<div class="titlebar" style="--c:#1F9D6B"><div class="badge" style="font-size:22px">📊</div><h1>Natija va onlaynlar</h1></div>
+    <div class="seg" id="stab">${[["on", "🟢 Onlayn"], ["day", "🕒 24 soat"], ["prog", "🎮 Bosqichlar"], ["rc", "📘 Ingliz"]].map(([k, t]) => `<button data-tab="${k}" class="${tab === k ? "on" : ""}">${t}</button>`).join("")}</div>
+    <div id="sbody"><div class="card"><div class="empty">${T("loading")}</div></div></div>`;
+  $app.querySelectorAll("[data-tab]").forEach(b => b.onclick = () => { haptic("sel"); route.tab = b.dataset.tab; render(); });
+  const d = await apiPost({t: "staff"});
+  if (route.v !== "staff") return;
+  const box = document.getElementById("sbody");
+  if (!d) { box.innerHTML = `<div class="card"><div class="empty">Bot bilan aloqa yo'q (kompyuter o'chiq bo'lishi mumkin).</div></div>`; return; }
+  STAFF = d;
+  const row = (a, b, c) => `<div class="srow"><b>${esc(a)}</b><span>${esc(b)}</span><em>${esc(c)}</em></div>`;
+  if (tab === "on") box.innerHTML = `<div class="sbig"><b>${d.online.length}</b><span>o'quvchi hozir faol (oxirgi 5 daqiqa)</span></div>
+    <div class="card">${d.online.length ? d.online.map(x => row(x.n, x.w, agoTxt(x.s))).join("") : `<div class="empty">Hozir hech kim yo'q</div>`}</div>
+    <p class="meta" style="text-align:center">Har 20 soniyada yangilanadi · jami ro'yxatdagi o'quvchilar: ${d.students}</p>`;
+  if (tab === "day") box.innerHTML = `<div class="sbig"><b>${d.recent.length}</b><span>o'quvchi oxirgi 24 soatda kirgan</span></div>
+    <div class="card">${d.recent.map(x => row(x.n, x.w, atAgo(x.at))).join("") || `<div class="empty">Hali ma'lumot yo'q</div>`}</div>`;
+  if (tab === "prog") {
+    const keys = Object.keys(d.prog).filter(k => /^kurs\d:\d+$/.test(k)).concat(Object.keys(d.tests).filter(k => !(k in d.prog)));
+    const uniq = [...new Set(keys)].sort();
+    box.innerHTML = uniq.length ? uniq.map(key => {
+      const [kind, bob] = key.split(":"), list = d.prog[key] || [], tests = d.tests[key] || [];
+      const names = [...new Set(list.map(x => x.n).concat(tests.map(x => x.n)))];
+      return `<div class="card"><h3 class="ckq">${esc((PRO[kind] || {}).name || kind)} · ${bob}-bob <span class="ypts">${names.length} o'quvchi</span></h3>
+        <div class="stbl"><div class="sth"><span>O'quvchi</span><span>📖</span><span>✍️</span><span>📝 test</span></div>
+        ${names.map(n => { const p = list.find(x => x.n === n) || {}, ts = tests.filter(x => x.n === n);
+          const yz = p.yozma != null ? `✅ ${p.yozma === 1 ? "" : p.yozma}` : p.yozma_try != null ? `❌ ${p.yozma_try}` : "—";
+          return `<div class="str"><b>${esc(n)}</b><span>${p.dars ? "✅" : "—"}</span><span>${yz}</span><span>${ts.length ? ts.map(t => t.s).join(", ") : "—"}</span></div>`; }).join("")}</div></div>`;
+    }).join("") : `<div class="card"><div class="empty">Hali hech kim Pro bosqichlarini boshlamagan</div></div>`;
+  }
+  if (tab === "rc") {
+    const by = {};
+    Object.entries(d.prog).filter(([k]) => k.startsWith("rc1-")).forEach(([k, list]) => list.forEach(x => { (by[x.n] = by[x.n] || []).push(k); }));
+    const arr = Object.entries(by).sort((a, b) => b[1].length - a[1].length);
+    box.innerHTML = `<div class="sbig"><b>${arr.length}</b><span>o'quvchi Reading Challenge bosqichlarini xatosiz o'tgan</span></div>
+      <div class="card">${arr.map(([n, ks]) => row(n, `${ks.length} ta bosqich`, ks.slice(-1)[0].replace("rc1-", "unit ").replace("-p", " · ") .replace(/ · (\d+)$/, (m, x) => " · " + (+x + 1) + "-bosqich"))).join("") || `<div class="empty">Hali yo'q</div>`}</div>`;
+  }
+  clearTimeout(viewStaff.tm); viewStaff.tm = setTimeout(() => { if (route.v === "staff") viewStaff(); }, 20000);
+}
 
 // ---------------- Ma'lumotlarni yuklash ----------------
 async function load() {
@@ -4479,7 +4604,7 @@ async function load() {
   const running = DATA.open.find(t => store.get("ex:" + t.code, null) && !isDone(t.code));
   if (running) { route = {v: "intro", code: running.code}; history_ = [{v: "home"}]; }
   render();
-  flushPending(); flushYozma();
+  flushPending(); flushYozma(); syncProg();
   setInterval(async () => { if (!["exam", "game", "dnk"].includes(route.v)) { if (await load()) flushPending(); } }, 120000);
 })();
 </script>
