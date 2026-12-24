@@ -715,6 +715,17 @@
   :root.th-mt .mgpyr b,:root.th-mt .mgseq b{background:#1E293B}:root.th-mt .mgpyr b.e{background:rgba(255,255,255,.06)}
   :root.th-mt .mgcode div{background:rgba(255,255,255,.05)}:root.th-mt .mgcode b{background:#0B1324}
   :root.th-mt .mgfl{background:rgba(17,27,48,.92)}:root.th-mt .mghd span{background:rgba(17,27,48,.92)}
+  .sklist{display:grid;gap:10px}.skc{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:1px solid var(--line);background:var(--card,var(--bg));border-radius:16px;padding:12px;color:inherit;cursor:pointer}
+  .ski{font-size:24px;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:rgba(45,212,191,.12);flex:none}
+  .skc .mtx i{display:block;height:6px;border-radius:9px;background:var(--line);margin-top:6px;overflow:hidden}.skc .mtx u{display:block;height:100%;background:linear-gradient(90deg,#2DD4BF,#6366F1)}
+  .skc .mgbtn{background:#2DD4BF;color:#042F2E}
+  .skgrid{display:block;width:100%;margin:12px auto 18px}
+  .safe{display:flex;align-items:center;justify-content:center;gap:8px;margin:4px 0 14px}.safe>span{font-size:22px}
+  .safe b{width:40px;height:50px;border-radius:10px;display:grid;place-items:center;font:800 24px/1 ui-monospace,monospace;background:rgba(148,163,184,.12);border:2px solid rgba(148,163,184,.3);color:#94A3B8}
+  .safe b.cur{border-color:#F59E0B;box-shadow:0 0 0 4px rgba(245,158,11,.18)}.safe b.ok{color:#2DD4BF;border-color:#2DD4BF;background:rgba(45,212,191,.12)}.safe b.no{color:#F87171;border-color:#F87171;background:rgba(248,113,113,.1)}
+  .safe.big2 b{width:46px;height:58px;font-size:28px}.dig{margin-left:8px;padding:2px 8px;border-radius:8px;background:rgba(245,158,11,.18);color:#F59E0B;font-size:14px}
+  .safeopen{animation:sfo 1s ease}@keyframes sfo{0%{transform:scale(.4) rotate(-30deg);opacity:0}60%{transform:scale(1.2) rotate(8deg)}100%{transform:none}}
+  .loot{margin:12px 0;padding:12px 14px;border-radius:14px;background:linear-gradient(135deg,rgba(245,158,11,.16),rgba(124,58,237,.16));border:1px solid rgba(245,158,11,.35);text-align:left}.loot small{opacity:.7}.loot p{margin:4px 0 0;font-weight:600}
   .mgcard{display:flex;align-items:center;gap:12px;width:100%;margin:0 0 12px;text-align:left;border:0;border-radius:18px;padding:14px;cursor:pointer;color:#fff;background:linear-gradient(120deg,#7C3AED,#2563EB);box-shadow:0 12px 26px -14px rgba(76,29,149,.8)}
   .mgcard .mtx small{color:#DDD6FE}.mgic{font-size:30px;width:46px;height:46px;border-radius:14px;background:rgba(255,255,255,.15);display:grid;place-items:center}.mgbtn{font-weight:800;background:#fff;color:#4C1D95;border-radius:10px;padding:8px 10px;font-size:13px}
   .mghd{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0;font-weight:800;text-align:center}.mghd span{background:var(--card,var(--bg));border:1px solid var(--line);border-radius:12px;padding:10px}.mghd .mtplay{grid-column:1/3}
@@ -4375,7 +4386,6 @@ function mtRecord(q, pts, first) {
 }
 function viewMath() {
   const xp = store.get("mt:xp", 0), wk = mtWeek(), ses = store.get("mt:ses", null), today = mtToday();
-  const doneToday = ses && ses.mode === "day" && ses.day === today && ses.i >= ses.ids.length;
   const S = store.get("mt:sk", {}), vals = Object.values(S), solved = vals.reduce((a, x) => a + x[0], 0), tot = vals.reduce((a, x) => a + x[1], 0);
   const acc = tot ? Math.round(100 * solved / tot) : 0;
   const row = (k, ico, t, sub) => `<button class="mtrow" data-mt="${k}"><span class="mti">${ico}</span><span class="mtx"><b>${t}</b><small>${sub}</small></span><span class="pgo">›</span></button>`;
@@ -4385,7 +4395,8 @@ function viewMath() {
       <div class="mthd"><div><span class="mtey">PREZIDENT MAKTABIGA TAYYORLOV</span><h2>Matematika va mantiq</h2></div>
         <div class="mtring" style="--p:${acc}"><b>${tot ? acc + "%" : "—"}</b><small>aniqlik</small></div></div>
       <div class="mtst"><div><b>${wk}<em>/5</em></b><small>bu hafta</small></div><div><b>${solved}</b><small>yechilgan</small></div><div><b>${xp}</b><small>ball</small></div></div>
-      <button class="mtplay ${doneToday ? "done" : ""}" id="mtGo">${!DATA.mtbank ? "Tez orada" : doneToday ? "✓ Bugungi mashq bajarildi" : "Bugungi mashq · 5 savol"}<span>${!DATA.mtbank || doneToday ? "" : "~10 daq ›"}</span></button>
+      ${(() => { const D = store.get("mt:safe", {}), dn = D.day === today, st = mtStreak();
+        return `<button class="mtplay ${dn ? "done" : ""}" id="mtGo">${dn ? `🔓 Bugungi seyf ochildi · ${D.ok}/5` : "🔐 Kunlik seyf · 5 jumboq"}<span>${dn ? "ertaga yangisi" : st ? `🔥 ${st} kun ›` : "~10 daq ›"}</span></button>`; })()}
     </section>
     ${(() => { const P = store.get("mg:p", {}), done = Object.keys(P).filter(k => P[k] > 0).length, st = Object.values(P).reduce((a, x) => a + x, 0);
       return `<button class="mgcard" id="mgGo"><span class="mgic">🧠</span><span class="mtx"><b>Mantiq minorasi</b><small>${done ? `${done}-qavatgacha chiqding · ⭐ ${st}` : "40 qavat · kod buzish, piramida, tarozi..."}</small></span><span class="mgbtn">${done ? "Davom" : "Boshlash"} ›</span></button>`; })()}
@@ -4397,7 +4408,7 @@ function viewMath() {
       ${row("rat", "★", "Reyting", (DATA.mtrating || []).length ? `${DATA.mtrating.length} o'quvchi` : "Mavzular bo'yicha ball")}
     </div>`;
   bindChrome();
-  document.getElementById("mtGo").onclick = () => { if (!DATA.mtbank) return toast("Savollar tez orada"); haptic("sel"); go("mt_daily", {m: "day"}); };
+  document.getElementById("mtGo").onclick = () => { haptic("sel"); if (store.get("mt:safe", {}).day === today) return go("mg_play", {day: 1, show: 1}); go("mg_play", {day: 1}); };
   document.getElementById("mgGo").onclick = () => { haptic("sel"); go("mg"); };
   $app.querySelectorAll("[data-mt]").forEach(b => b.onclick = () => { haptic("sel"); const k = b.dataset.mt;
     k === "tree" ? go("mt_tree") : k === "diag" ? go("mt_daily", {m: "diag"}) : k === "rat" ? go("prorating", {g: "mt"}) : go("section", {k}); });
@@ -4458,13 +4469,6 @@ function mtFinish(ses) {
     <button class="scta wide" id="mtHome">🏠 Matematika bo'limiga</button><button class="scta ghost wide" id="mtT">🌳 Ko'nikmalarim</button></div>`;
   document.getElementById("mtHome").onclick = () => { store.set("sect", "mt"); history_ = []; route = {v: "home"}; render(); };
   document.getElementById("mtT").onclick = () => go("mt_tree");
-}
-function viewMtTree() {
-  const S = store.get("mt:sk", {});
-  $app.innerHTML = `<div class="titlebar"><div class="badge" style="font-size:22px">🌳</div><h1>Ko'nikmalar daraxti</h1></div>
-    <div class="card"><p class="meta" style="margin:0">Har bir shox — bitta ko'nikma. Shu turdagi masala yechilgan sari o'sadi 🌱 Faqat o'zingning o'sishing ko'rinadi.</p></div>
-    <div class="card mttree">${["m", "1", "2", "3", "4", "5", "6", "7"].map(k => { const a = S[k] || [0, 0], lv = a[0] >= 30 ? 4 : a[0] >= 15 ? 3 : a[0] >= 6 ? 2 : a[0] >= 1 ? 1 : 0;
-      return `<div class="mtbr"><span>${MT_SK[k][0]}</span><b>${esc(MT_SK[k][1])}</b><em>${["🌰", "🌱", "🌿", "🌳", "🌳✨"][lv]} ${a[0]} ta</em><i><u style="width:${Math.min(100, a[0] / 30 * 100)}%"></u></i></div>`; }).join("")}</div>`;
 }
 
 // ================= 🧠 Mantiq minorasi — bosqichli mantiq o'yini (har safar yangi masalalar) =================
@@ -4563,19 +4567,22 @@ function viewMg() {
 }
 function viewMgPlay() {
   const L = route.l || 1;
+  if (route.day && (route.show || store.get("mt:safe", {}).day === mtToday()) && !route.g) { const P = safeSet(); return safeEnd({P, ok: store.get("mt:safe", {}).ok, res: []}); }
+  if (!route.g && route.day) route.g = {P: safeSet(), i: 0, ok: 0, miss: 0, inp: "", hint: false, wrong: false, done: null};
+  if (!route.g && route.sk) route.g = {P: skSet(route.sk), i: 0, ok: 0, miss: 0, inp: "", hint: false, wrong: false, done: null};
   if (!route.g) { const att = (store.get("mg:att", {})[L] || 0); route.g = {P: mgLevel(L, att), i: 0, ok: 0, miss: 0, inp: "", hint: false, wrong: false, done: null};
     const A = store.get("mg:att", {}); A[L] = att + 1; store.set("mg:att", A); }
   const G = route.g;
-  if (G.i >= G.P.length) return mgEnd(L, G);
+  if (G.i >= G.P.length) return route.day ? safeEnd(G) : route.sk ? skEnd(route.sk, G) : mgEnd(L, G);
   const p = G.P[G.i];
   const pad = p.opts ? `<div class="mtops">${p.opts.map((o, i) => `<button class="mto" data-op="${i}"><b>${"ABCD"[i]}</b><span>${esc(o)}</span></button>`).join("")}</div>`
     : `<div class="mginp ${G.wrong ? "bad" : ""}">${G.inp || "&nbsp;"}</div><div class="mgpad">${[1, 2, 3, 4, 5, 6, 7, 8, 9, "⌫", 0, "✓"].map(k => `<button data-k="${k}" class="${k === "✓" ? "ok" : ""}">${k}</button>`).join("")}</div>`;
-  $app.innerHTML = `<div class="titlebar"><div class="badge" style="font-size:18px">🧠</div><h1>${L}-qavat${L % 10 === 0 ? " 👑" : ""}</h1></div>
-    <div class="mtbar">${G.P.map((_, i) => `<i class="${i < G.i ? (G.res && G.res[i] ? "ok" : "no") : i === G.i ? "cur" : ""}"></i>`).join("")}</div>
+  $app.innerHTML = `<div class="titlebar"><div class="badge" style="font-size:18px">🧠</div><h1>${route.day ? "Kunlik seyf" : route.sk ? esc(MT_SK[route.sk][1]) : `${L}-qavat${L % 10 === 0 ? " 👑" : ""}`}</h1></div>
+    ${route.day ? safeBar(G) : `<div class="mtbar">${G.P.map((_, i) => `<i class="${i < G.i ? (G.res && G.res[i] ? "ok" : "no") : i === G.i ? "cur" : ""}"></i>`).join("")}</div>`}
     <div class="card mgq"><div class="mtsk">${p.t}</div><p class="mgqt">${p.q}</p>${p.html}
       ${G.hint ? `<div class="mth"><b>💡 Maslahat</b>${esc(p.hint)}</div>` : ""}
       ${G.wrong && !G.done ? `<p class="meta mtw">🤔 Yana bir bor o'ylab ko'r${G.hint ? "" : " — yoki maslahatni och"}.</p>` : ""}
-      ${G.done ? `<div class="mtsol ${G.done === "ok" ? "ok" : ""}"><b>${G.done === "ok" ? "✅ To'g'ri!" : `📘 Javob: ${p.opts ? esc(p.opts[p.a]) : p.a}`}</b><button class="scta wide" id="mgN">${G.i + 1 < G.P.length ? "Keyingisi ›" : "Natija ✦"}</button></div>`
+      ${G.done ? `<div class="mtsol ${G.done === "ok" ? "ok" : ""}"><b>${G.done === "ok" ? "✅ To'g'ri!" : `📘 Javob: ${p.opts ? esc(p.opts[p.a]) : p.a}`}${route.day ? ` <span class="dig">🔑 ${p.dig}</span>` : ""}</b>${p.sol ? `<p>${p.sol}</p>` : ""}<button class="scta wide" id="mgN">${G.i + 1 < G.P.length ? "Keyingisi ›" : route.day ? "🔓 Seyfni ochish" : "Natija ✦"}</button></div>`
         : pad + (G.hint ? "" : `<button class="lnk mghb" id="mgH">💡 Maslahat</button>`)}
     </div>`;
   const check = val => {
@@ -4590,6 +4597,53 @@ function viewMgPlay() {
   const h = document.getElementById("mgH"); if (h) h.onclick = () => { haptic("sel"); G.hint = true; viewMgPlay(); };
   const n = document.getElementById("mgN"); if (n) n.onclick = () => { haptic("sel"); G.i++; G.inp = ""; G.hint = false; G.wrong = false; G.done = null; viewMgPlay(); window.scrollTo({top: 0}); };
 }
+// ================= 🔐 Kunlik seyf: har kuni hamma uchun bir xil 5 jumboq; har javob — seyf kodining bitta raqami =================
+function mtStreak() { const ds = new Set(store.get("mt:days", [])); let n = 0; const d = new Date();
+  if (!ds.has(mtToday())) d.setDate(d.getDate() - 1);
+  for (;;) { const k = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); if (!ds.has(k)) break; n++; d.setDate(d.getDate() - 1); } return n; }
+const SAFE_LOOT = ["🦉 Boyo'g'li boshini 270° gacha bura oladi.", "🐙 Sakkizoyoqning 3 ta yuragi bor.", "🍯 Asal ming yillar davomida buzilmaydi.", "🌍 Yer Quyosh atrofini 365 kunu 6 soatda aylanadi.",
+  "🐝 Bitta asalari umri davomida choy qoshiqning 1/12 qismicha asal yig'adi.", "🧊 Antarktidadagi muz eritilsa, okean sathi ~58 m ko'tarilardi.", "🦒 Jirafaning bo'yni ham, sichqonning bo'yni ham 7 ta umurtqadan iborat.",
+  "⚡ Chaqmoq Quyosh sirtidan 5 marta issiqroq.", "🐌 Shilliqqurt 2–3 yil uxlashi mumkin.", "🔢 0 sonini birinchi bo'lib hindlar ishlatgan, al-Xorazmiy esa butun dunyoga tanitgan.",
+  "🧠 Miya tananing 2% og'irligi, lekin energiyaning 20% ini sarflaydi.", "🌙 Oyda izlar millionlab yil saqlanadi — u yerda shamol yo'q.", "🐬 Delfinlar bir-birini «ism» bilan chaqiradi.", "♟️ Shaxmatda birinchi 4 yurishda 288 milliarddan ortiq variant bor."];
+function safeSet() {
+  const day = mtToday(), seed = [...day].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7), r = mgRng(seed);
+  const S = store.get("mt:sk", {}), lv = Math.min(5, 1 + Math.floor(Object.values(S).reduce((a, x) => a + x[0], 0) / 25));
+  const kinds = [skPick(r, ["m", "1"]), skPick(r, ["2", "3"]), skPick(r, ["4", "5"]), "6", "7"];
+  return kinds.map((k, i) => { const p = SK_GEN[k](r, Math.min(5, lv + (i === 4 ? 1 : 0))); p.sk = k; p.dig = p.opts ? p.a + 1 : p.a % 10; if (i === 4) p.t = "👑 Kun jumbog'i · " + p.t; return p; });
+}
+function safeBar(G) {
+  return `<div class="safe"><span>🔐</span>${G.P.map((p, i) => `<b class="${i < G.i ? (G.res && G.res[i] ? "ok" : "no") : i === G.i ? "cur" : ""}">${i < G.i ? p.dig : "•"}</b>`).join("")}</div>`;
+}
+function safeEnd(G) {
+  const day = mtToday(), D = store.get("mt:safe", {}), first = D.day !== day;
+  if (first) {
+    const S = store.get("mt:sk", {}); G.P.forEach((p, i) => { S[p.sk] = S[p.sk] || [0, 0]; S[p.sk][1]++; if (G.res && G.res[i]) S[p.sk][0]++; }); store.set("mt:sk", S);
+    const days = store.get("mt:days", []); if (!days.includes(day)) { days.push(day); store.set("mt:days", days.slice(-60)); }
+    const bonus = G.ok === 5 ? 5 : 0; store.set("mt:xp", store.get("mt:xp", 0) + G.ok * 3 + bonus);
+    store.set("mt:safe", {day, ok: G.ok, code: G.P.map(p => p.dig).join(""), res: G.P.map((_, i) => G.res && G.res[i] ? 1 : 0)});
+  }
+  const R = store.get("mt:safe", {}), st = mtStreak(), loot = SAFE_LOOT[[...day].reduce((h, c) => h + c.charCodeAt(0), 0) % SAFE_LOOT.length];
+  if (first && R.ok >= 3) confetti();
+  $app.innerHTML = `<div class="card enfin safeend"><div class="big safeopen">${R.ok >= 3 ? "🔓" : "🔒"}</div>
+    <h2>${R.ok >= 3 ? "Seyf ochildi!" : "Seyf qisman ochildi"}</h2>
+    <div class="safe big2">${[...R.code].map((c, i) => `<b class="${!R.res || R.res[i] ? "ok" : "no"}">${c}</b>`).join("")}</div>
+    <p style="font-size:22px;margin:4px 0">${R.ok} / 5 ${R.ok === 5 ? "· +5 bonus 💎" : ""}</p>
+    <p>🔥 Ketma-ket: <b>${st} kun</b></p>
+    <div class="loot"><small>Seyf ichidan chiqdi:</small><p>${loot}</p></div>
+    <p class="meta">Ertaga — yangi seyf. Bugungi seyf hamma uchun bir xil: kodni sinfdoshlaring bilan solishtir! 😉</p>
+    <button class="scta wide" id="sfB">🧮 Matematika</button></div>`;
+  document.getElementById("sfB").onclick = () => { haptic("sel"); back(); };
+}
+function skEnd(k, G) {
+  const S = store.get("mt:sk", {}); S[k] = S[k] || [0, 0]; S[k][0] += G.ok; S[k][1] += G.P.length; store.set("mt:sk", S);
+  store.set("mt:xp", store.get("mt:xp", 0) + G.ok * 2); if (G.ok >= 4) confetti();
+  const L = skLvl(k);
+  $app.innerHTML = `<div class="card enfin"><div class="big">${MT_SK[k][0]}</div><h2>${esc(MT_SK[k][1])}</h2>
+    <p style="font-size:26px;margin:6px 0">${G.ok} / 5</p><p>${L.lv}-daraja · jami ${L.n} ta yechilgan ${L.medal}</p>
+    <button class="scta wide" id="skA">🔁 Yana 5 ta</button><button class="scta ghost wide" id="skT">🌳 Ko'nikmalar</button></div>`;
+  document.getElementById("skA").onclick = () => { haptic("sel"); route = {v: "mg_play", sk: k}; render(); };
+  document.getElementById("skT").onclick = () => { haptic("sel"); history_.pop(); route = {v: "mt_tree"}; render(); };
+}
 function mgEnd(L, G) {
   const pass = G.ok >= 3, st = !pass ? 0 : G.ok === 5 && G.miss === 0 ? 3 : G.ok >= 4 ? 2 : 1;
   if (pass) { const P = store.get("mg:p", {}); if ((P[L] || 0) < st) { store.set("mt:xp", store.get("mt:xp", 0) + (st - (P[L] || 0)) * 5); P[L] = st; store.set("mg:p", P); } confetti(); }
@@ -4600,6 +4654,160 @@ function mgEnd(L, G) {
     <button class="scta ghost wide" id="mgT">🏰 Minoraga qaytish</button></div>`;
   document.getElementById("mgA").onclick = () => { haptic("sel"); route = {v: "mg_play", l: pass ? Math.min(L + 1, MG_TOTAL) : L}; render(); };
   document.getElementById("mgT").onclick = () => { haptic("sel"); history_.pop(); route = {v: "mg"}; render(); };
+}
+
+// ================= 🌳 Ko'nikmalar: har bir ko'nikma uchun cheksiz mashq (masalalar har safar yangi) =================
+const skPick = (r, a) => a[Math.floor(r() * a.length)];
+const skShuf = (r, a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const skOpts = (r, right, wrong) => { const o = skShuf(r, [right, ...wrong.filter((w, i, A) => w !== right && A.indexOf(w) === i)].slice(0, 4)); return {opts: o, a: o.indexOf(right)}; };
+function skPerms(a) { if (a.length <= 1) return [a]; const out = []; a.forEach((x, i) => skPerms(a.filter((_, j) => j !== i)).forEach(p => out.push([x, ...p]))); return out; }
+const SK_NAMES = ["Ali", "Madina", "Sardor", "Zilola", "Bobur", "Nigora", "Jasur", "Laylo"];
+const SK_GEN = {
+  // 1 — O'xshashlikni topish
+  1(r, d) {
+    if (r() < .5) {
+      const W = ["KITOB", "OLMA", "MAKTAB", "QALAM", "DARYO", "BULUT", "DAFTAR", "TARVUZ", "ANOR", "LIMON"], k = 1 + Math.floor(r() * Math.min(3, d)), sh = (w, s) => w.split("").map(c => String.fromCharCode((c.charCodeAt(0) - 65 + s + 26) % 26 + 65)).join("");
+      const [a, b] = skShuf(r, W), o = skOpts(r, sh(b, k), [sh(b, k + 1), sh(b, k - 1 || 2), b.split("").reverse().join(""), sh(b.split("").reverse().join(""), k)]);
+      return {t: "🔍 Maxfiy yozuv", q: `Har bir harf bir xil qoida bilan almashtirilgan. <b>${a} → ${sh(a, k)}</b>. Unda <b>${b}</b> qanday yoziladi?`, ...o, html: "",
+        hint: `${a[0]} harfi ${sh(a, k)[0]} ga aylandi. Alifboda necha qadam surildi?`, sol: `Har bir harf alifboda ${k} qadam oldinga suriladi.`};
+    }
+    const m = 2 + Math.floor(r() * (1 + d)), c = Math.floor(r() * (5 + 3 * d)) - (d > 2 ? 3 : 0), f = x => m * x + c, xs = skShuf(r, [2, 3, 4, 5, 6, 7, 8]).slice(0, 4);
+    return {t: "🔍 Sonlar mashinasi", q: "Mashina har bir sonni bir xil qoida bilan o'zgartiradi. <b>?</b> o'rniga qaysi son chiqadi?",
+      html: `<div class="mgcode">${xs.slice(0, 3).map(x => `<div><b>${x}</b><span>→ ${f(x)}</span></div>`).join("")}<div><b>${xs[3]}</b><span>→ <b style="background:#7C3AED;color:#fff;letter-spacing:0">?</b></span></div></div>`,
+      a: f(xs[3]), hint: "Ikki juftlikni solishtir: kirgan son 1 ga oshsa, chiqqan son nechaga oshadi?", sol: `Qoida: son × ${m} ${c >= 0 ? "+ " + c : "− " + (-c)}.`};
+  },
+  // 2 — Yo'lni topish
+  2(r, d) {
+    if (r() < .5) {
+      const w = 2 + Math.floor(r() * Math.min(3, d)), h = 1 + Math.floor(r() * Math.min(3, d)), C = (n, k) => { let x = 1; for (let i = 1; i <= k; i++) x = x * (n - k + i) / i; return Math.round(x); };
+      const st = 48, W = w * st + 40, H = h * st + 40, L = [];
+      for (let x = 0; x <= w; x++) L.push(`<line x1="${20 + x * st}" y1="20" x2="${20 + x * st}" y2="${20 + h * st}"/>`);
+      for (let y = 0; y <= h; y++) L.push(`<line x1="20" y1="${20 + y * st}" x2="${20 + w * st}" y2="${20 + y * st}"/>`);
+      const cell = `<svg class="skgrid" viewBox="0 0 ${W} ${H}" style="max-width:${W * 1.25}px"><g stroke="#94A3B8" stroke-width="3" stroke-linecap="round">${L.join("")}</g>
+        <circle cx="20" cy="${20 + h * st}" r="9" fill="#22C55E"/><circle cx="${20 + w * st}" cy="20" r="9" fill="#F59E0B"/>
+        <text x="${20 + 14}" y="${20 + h * st - 10}" fill="#22C55E" font-weight="800" font-size="16">A</text><text x="${20 + w * st - 26}" y="${20 + 32}" fill="#F59E0B" font-weight="800" font-size="16">B</text></svg>`;
+      return {t: "🧭 Yo'llar soni", q: `Chumoli <b>A</b> (pastki chap burchak) dan <b>B</b> (yuqori o'ng burchak) ga faqat <b>o'ngga</b> yoki <b>yuqoriga</b> chiziqlar bo'ylab yuradi. Nechta turli yo'l bor? (to'r ${w} × ${h})`,
+        html: cell, a: C(w + h, h), hint: "Har bir tugunga nechta yo'l bilan kelish mumkinligini yoz: u chapdagi va pastdagi tugunlar yig'indisiga teng.", sol: `Jami ${C(w + h, h)} ta yo'l.`};
+    }
+    const p = (2 + Math.floor(r() * 6)) * 500, k = (2 + Math.floor(r() * 4)) * 500, n1 = 2 + Math.floor(r() * 3), n2 = 1 + Math.floor(r() * 3), tot = n1 * p + n2 * (p + k), pay = Math.ceil((tot + 1000) / 5000) * 5000;
+    return {t: "🧭 Rejali hisob", q: `Ruchka <b>${p}</b> so'm, daftar esa ruchkadan <b>${k}</b> so'm qimmat. Ali ${n1} ta ruchka va ${n2} ta daftar olib, <b>${pay}</b> so'm berdi. Qancha qaytim oladi?`,
+      html: "", a: pay - tot, hint: "Qadamlarni yoz: 1) daftar narxi, 2) hammasi necha so'm, 3) qaytim.", sol: `Daftar ${p + k} so'm. Jami ${tot} so'm. Qaytim ${pay} − ${tot} = ${pay - tot}.`};
+  },
+  // 3 — Keraklisini tanlash
+  3(r, d) {
+    const S = [
+      () => { const age = 8 + Math.floor(r() * 3), pg = (5 + Math.floor(r() * 6)) * 2, days = 4 + Math.floor(r() * 6), sis = 2 + Math.floor(r() * 3);
+        return {facts: [`Madina ${age} yoshda`, `har kuni ${pg} bet o'qiydi`, `kitob ${pg * days} bet`, `uning ${sis} ta singlisi bor`], extra: [0, 3], q: "Madina kitobni necha kunda tugatadi?", a: days}; },
+      () => { const n = 3 + Math.floor(r() * 5), pr = (2 + Math.floor(r() * 5)) * 1000, km = 2 + Math.floor(r() * 9), h = 8 + Math.floor(r() * 4);
+        return {facts: [`do'kon uydan ${km} km uzoqda`, `Sardor ${n} ta muzqaymoq oldi`, `bittasi ${pr} so'm`, `do'kon soat ${h} da ochiladi`], extra: [0, 3], q: "Sardor muzqaymoqlarga necha so'm to'ladi?", a: n * pr}; },
+      () => { const rows = 4 + Math.floor(r() * 5), per = 5 + Math.floor(r() * 6), t = 20 + Math.floor(r() * 20), cl = 3 + Math.floor(r() * 3);
+        return {facts: [`zalda ${rows} qator stul bor`, `har qatorda ${per} ta stul`, `konsert ${t} daqiqa davom etadi`, `bu ${cl}-sinflar uchun`], extra: [2, 3], q: "Zalda jami nechta stul bor?", a: rows * per}; },
+    ];
+    const s = skPick(r, S)(), txt = s.facts.join(", ") + ".";
+    if (d >= 2 && r() < .5) { const ex = s.facts[s.extra[Math.floor(r() * 2)]], o = skOpts(r, ex, s.facts.filter((_, i) => !s.extra.includes(i)).concat(s.facts));
+      return {t: "🎯 Ortiqcha ma'lumot", q: `${txt[0].toUpperCase() + txt.slice(1)} <b>${s.q}</b><br><br>Savolga javob berish uchun <b>qaysi ma'lumot kerak emas?</b>`, html: "", ...o,
+        hint: "Savolni o'qi: javob uchun qaysi sonlar ishlatiladi? Qolgani — ortiqcha.", sol: `«${ex}» — savolga aloqasi yo'q.`}; }
+    return {t: "🎯 Keraklisini tanla", q: `${txt[0].toUpperCase() + txt.slice(1)} <b>${s.q}</b>`, html: "", a: s.a, hint: "Hamma son ham kerak emas! Faqat savolga tegishlilarini ol.", sol: `Javob: ${s.a}. Ortiqcha: ${s.extra.map(i => "«" + s.facts[i] + "»").join(", ")}.`};
+  },
+  // 4 — Dalilni baholash (qo'lda tuzilgan)
+  4(r) {
+    const B = [
+      ["Ali: «Bizning sinfda eng ko'p o'quvchi futbolni yaxshi ko'radi».", "So'rovnomada 28 o'quvchidan 17 tasi futbolni tanlagan.", ["Ali futbolni juda yaxshi ko'radi.", "Kecha televizorda futbol ko'rsatildi.", "Sinfda 28 o'quvchi bor."]],
+      ["Madina: «Bu o'simlik quyoshda tezroq o'sadi».", "Bir xil ikki o'simlikdan quyoshdagisi 2 haftada 8 sm, soyadagisi 3 sm o'sdi.", ["Madina o'simliklarni yaxshi ko'radi.", "O'simlik har kuni sug'orildi.", "Quyosh — yulduz."]],
+      ["Sardor: «Ertalab nonushta qilgan o'quvchilar darsda kam charchaydi».", "Kuzatuvda nonushta qilgan 20 o'quvchidan 3 tasi, qilmagan 20 tadan 12 tasi charchaganini aytdi.", ["Sardor har kuni nonushta qiladi.", "Nonushtada choy ichiladi.", "Darslar soat 8 da boshlanadi."]],
+      ["Zilola: «Yangi yo'l qurilgach, maktabga kamroq vaqtda yetib kelamiz».", "Yangi yo'l bilan yo'l 15 daqiqadan 9 daqiqaga qisqardi (5 kun o'lchandi).", ["Yangi yo'l juda chiroyli.", "Yo'lni 50 ishchi qurdi.", "Zilola maktabga piyoda boradi."]],
+      ["Bobur: «Bu velosiped boshqalaridan yengilroq».", "Uchala velosiped tarozida tortildi: 11 kg, 14 kg va 15 kg; Boburniki 11 kg.", ["Boburning velosipedi qizil rangda.", "Velosiped do'kondan olingan.", "Bobur velosipedni tez haydaydi."]],
+      ["Nigora: «Ko'p kitob o'qigan bola so'zlarni ko'p biladi».", "Test: oyiga 4+ kitob o'qiganlar o'rtacha 90 ta, kam o'qiganlar 55 ta so'zni topdi.", ["Nigora kitob o'qishni yaxshi ko'radi.", "Kutubxonada 5000 kitob bor.", "Kitoblar qiziqarli bo'ladi."]],
+      ["Jasur: «Qishda maktab bog'iga qushlar ko'proq keladi».", "Kuzatuv daftari: noyabrda kuniga o'rtacha 6 ta, yanvarda 14 ta qush sanaldi.", ["Jasur qushlarni yaxshi ko'radi.", "Qishda havo sovuq bo'ladi.", "Bog'da 12 ta daraxt bor."]],
+      ["Laylo: «Ochiq turgan suv tezroq bug'lanadi».", "Ikki stakanga 200 ml dan suv quyildi: ochig'ida 3 kunda 120 ml, yopig'ida 190 ml qoldi.", ["Laylo suvni ko'p ichadi.", "Stakanlar shishadan.", "Suv — hayot manbai."]],
+    ];
+    const [claim, right, wrong] = skPick(r, B), o = skOpts(r, right, wrong);
+    return {t: "⚖️ Dalilni baholash", q: `${claim}<br><br>Qaysi ma'lumot bu fikrni <b>eng kuchli</b> qo'llab-quvvatlaydi?`, html: "", ...o,
+      hint: "Kuchli dalil — o'lchangan yoki solishtirilgan son va kuzatuv. Shaxsiy fikr yoki aloqasiz fakt dalil emas.", sol: `«${right}» — aniq o'lchov va solishtirishga asoslangan.`};
+  },
+  // 5 — Xulosani baholash (o'ylab topilgan jonzotlar — faqat mantiq)
+  5(r) {
+    const N = skShuf(r, ["zorg", "blip", "tuk", "vima", "kroz", "lumi", "pip", "dodo"]), [A, B, C] = N, nm = skPick(r, ["Fifi", "Bumbo", "Kiki", "Zizu"]);
+    const T = [
+      {s: [`Hamma ${A}lar — ${B}lar.`, `${nm} — ${A}.`], ok: `${nm} — ${B}.`, no: [`Hamma ${B}lar — ${A}lar.`, `${nm} — ${B} emas.`, `Hech bir ${B} ${A} emas.`]},
+      {s: [`Hamma ${A}lar — ${B}lar.`, `Hamma ${B}lar — ${C}lar.`], ok: `Hamma ${A}lar — ${C}lar.`, no: [`Hamma ${C}lar — ${A}lar.`, `Hamma ${B}lar — ${A}lar.`, `Hech bir ${A} ${C} emas.`]},
+      {s: [`Hech bir ${A} — ${B} emas.`, `Hamma ${C}lar — ${A}lar.`], ok: `Hech bir ${C} — ${B} emas.`, no: [`Hamma ${B}lar — ${C}lar.`, `Ba'zi ${C}lar — ${B}lar.`, `Hamma ${A}lar — ${C}lar.`]},
+      {s: [`Hamma ${A}lar uchadi.`, `${nm} uchmaydi.`], ok: `${nm} — ${A} emas.`, no: [`${nm} — ${A}.`, `Hamma uchadiganlar — ${A}lar.`, `Hech kim uchmaydi.`]},
+    ];
+    const t = skPick(r, T), o = skOpts(r, t.ok, t.no);
+    return {t: "✅ Kimning xulosasi to'g'ri?", q: `Ma'lumot:<br>• ${t.s.join("<br>• ")}<br><br>Qaysi xulosa <b>aniq to'g'ri</b>?`, html: "", ...o,
+      hint: "Chizib ko'r: katta doira ichida kichik doira. Faqat shartdan albatta kelib chiqadigan xulosani tanla.", sol: `«${t.ok}» — shartdan albatta kelib chiqadi; qolganlari aytilmagan yoki teskari.`};
+  },
+  // 6 — Xatoni topish
+  6(r, d) {
+    for (let tr = 0; tr < 50; tr++) {
+      const a = 3 + Math.floor(r() * 7), b = 4 + Math.floor(r() * 6), dd = 2 + Math.floor(r() * 4), c = dd * (2 + Math.floor(r() * 6)), e = 5 + Math.floor(r() * 30);
+      const s1 = a * b, s2 = c / dd, s3 = s1 - s2, s4 = s3 + e; if (s3 <= 0) continue;
+      const steps = [[`${a} × ${b}`, s1], [`${c} : ${dd}`, s2], [`${s1} − ${s2}`, s3], [`${s3} + ${e}`, s4]];
+      const bad = Math.floor(r() * 4), wrongV = steps[bad][1] + skPick(r, [-10, 10, -2, 2, 1, -1]);
+      let cur = steps.map(x => x.slice());
+      cur[bad][1] = wrongV;
+      // xatodan keyingi qadamlar xato son bilan to'g'ri davom etadi
+      if (bad <= 1) { cur[2] = [`${cur[0][1]} − ${cur[1][1]}`, cur[0][1] - cur[1][1]]; cur[3] = [`${cur[2][1]} + ${e}`, cur[2][1] + e]; }
+      else if (bad === 2) cur[3] = [`${cur[2][1]} + ${e}`, cur[2][1] + e];
+      if (cur[2][1] <= 0) continue;
+      const o = skOpts(r, `${bad + 1}-qadam`, ["1-qadam", "2-qadam", "3-qadam", "4-qadam"]);
+      return {t: "🕵️ Xatoni top", q: `Jasur <b>${a} × ${b} − ${c} : ${dd} + ${e}</b> ni hisobladi. Qaysi qadamda xato qildi?`,
+        html: `<div class="mgcode">${cur.map((s, i) => `<div><b style="letter-spacing:0;font-size:15px">${i + 1}</b><span>${s[0]} = <b style="letter-spacing:0;font-size:16px">${s[1]}</b></span></div>`).join("")}</div>`, ...o,
+        hint: "Har bir qadamni o'zing qayta hisobla. Diqqat: keyingi qadamlar xato sonni to'g'ri ishlatgan bo'lishi mumkin!", sol: `${bad + 1}-qadamda ${steps[bad][0]} = ${steps[bad][1]} bo'lishi kerak edi. To'g'ri javob: ${s4}.`};
+    }
+    return SK_GEN.m(r, d);
+  },
+  // 7 — Mantiqiy tahlil
+  7(r, d) {
+    if (d >= 2 && r() < .45) {
+      const n = d >= 4 ? 3 : 2, P = SK_NAMES.slice(0, 8).filter((_, i) => i % 2 === 0).slice(0, n);
+      for (let tr = 0; tr < 80; tr++) {
+        const st = P.map((x, i) => { const j = (i + 1 + Math.floor(r() * (n - 1))) % n, t = Math.floor(r() * 3);
+          return t === 0 ? [`${P[j]} — yolg'onchi.`, v => !v[j]] : t === 1 ? [`${P[j]} va men bir xilmiz.`, v => v[i] === v[j]] : [`Ikkalamiz ham rostgo'ymiz (men va ${P[j]}).`, v => v[i] && v[j]]; });
+        const sols = []; for (let m = 0; m < (1 << n); m++) { const v = P.map((_, i) => !!(m >> i & 1)); if (st.every((s, i) => s[1](v) === v[i])) sols.push(v); }
+        if (sols.length !== 1) continue;
+        const v = sols[0], jn = A => A.length === n ? "Hammasi" : A.join(" va ") || "Hech kim", right = jn(P.filter((_, i) => v[i])), alts = ["Hammasi", "Hech kim", ...P, ...(n === 3 ? [P[0] + " va " + P[1], P[1] + " va " + P[2], P[0] + " va " + P[2]] : [])];
+        const o = skOpts(r, right, alts);
+        return {t: "🧩 Rostgo'y va yolg'onchi", q: `Orolda rostgo'ylar doim rost, yolg'onchilar doim yolg'on gapiradi.<br>${P.map((x, i) => `• <b>${x}:</b> «${st[i][0]}»`).join("<br>")}<br><br><b>Kim rostgo'y?</b>`, html: "", ...o,
+          hint: `Faraz qil: ${P[0]} rostgo'y. Unda uning gapi to'g'ri — boshqalari kim bo'ladi? Ziddiyat chiqsa, faraz noto'g'ri.`, sol: `Rostgo'y: ${right}.`};
+      }
+    }
+    const n = d <= 1 ? 4 : 5, P = skShuf(r, SK_NAMES).slice(0, n), all = skPerms(P), ord = skPick(r, all), pos = x => ord.indexOf(x);
+    const mk = () => { const x = skPick(r, P), y = skPick(r, P.filter(z => z !== x)), t = Math.floor(r() * 4);
+      if (t === 0) return pos(x) < pos(y) ? [`${x} ${y}dan oldin keldi.`, p => p.indexOf(x) < p.indexOf(y)] : [`${x} ${y}dan keyin keldi.`, p => p.indexOf(x) > p.indexOf(y)];
+      if (t === 1) return Math.abs(pos(x) - pos(y)) === 1 ? [`${x} va ${y} ketma-ket keldi.`, p => Math.abs(p.indexOf(x) - p.indexOf(y)) === 1] : [`${x} va ${y} orasida kamida bitta bola bor.`, p => Math.abs(p.indexOf(x) - p.indexOf(y)) > 1];
+      if (t === 2) return pos(x) === 0 ? [`${x} birinchi keldi.`, p => p[0] === x] : [`${x} birinchi emas.`, p => p[0] !== x];
+      return pos(x) === n - 1 ? [`${x} oxirgi keldi.`, p => p[n - 1] === x] : [`${x} oxirgi emas.`, p => p[n - 1] !== x]; };
+    let cand = all, cl = [];
+    for (let i = 0; i < 40 && cand.length > 1; i++) { const c = mk(), nc = cand.filter(c[1]); if (nc.length < cand.length) { cand = nc; cl.push(c[0]); } }
+    if (cand.length !== 1) return SK_GEN[7](r, 1);
+    const k = Math.floor(r() * n), o = skOpts(r, ord[k], P);
+    return {t: "🧩 Kim nechanchi?", q: `${n} ta bola yugurdi, hech kim bir vaqtda kelmadi.<br>• ${cl.join("<br>• ")}<br><br><b>${k + 1}-bo'lib kim keldi?</b>`, html: "", ...o,
+      hint: "Bolalarni qator qilib yoz va har bir shartni birma-bir qo'llab, joylarini aniqla.", sol: `Tartib: ${ord.join(", ")}.`};
+  },
+  // m — Matematika
+  m(r, d) {
+    const t = Math.floor(r() * 3);
+    if (t === 0) { const den = skPick(r, [2, 3, 4, 5, 6, 8, 10]), num = 1 + Math.floor(r() * (den - 1)), base = den * (3 + Math.floor(r() * (6 + 4 * d)));
+      return {t: "🔢 Ulush", q: `<b>${base}</b> ning <b>${num}/${den}</b> qismini toping.`, html: "", a: base / den * num, hint: `Avval ${base} ni ${den} ga bo'l — bitta ulush. Keyin ${num} ga ko'paytir.`, sol: `${base} : ${den} = ${base / den}; ${base / den} × ${num} = ${base / den * num}.`}; }
+    if (t === 1) { const a = 10 + Math.floor(r() * 40), b = 2 + Math.floor(r() * 8), c = 2 + Math.floor(r() * 8), e = Math.floor(r() * Math.min(30, a + b * c)), v = a + b * c - e;
+      return {t: "🔢 Amallar tartibi", q: `Hisoblang: <b>${a} + ${b} × ${c} − ${e}</b>`, html: "", a: v, hint: "Avval ko'paytirish, keyin chapdan o'ngga qo'shish va ayirish.", sol: `${b} × ${c} = ${b * c}; ${a} + ${b * c} − ${e} = ${v}.`}; }
+    const w = 3 + Math.floor(r() * (5 + d)), h = 2 + Math.floor(r() * (4 + d)), P2 = 2 * (w + h);
+    return {t: "🔢 Perimetr va yuza", q: `To'g'ri to'rtburchakning perimetri <b>${P2} sm</b>, bir tomoni <b>${w} sm</b>. Uning yuzi necha kvadrat santimetr?`, html: "", a: w * h,
+      hint: "Perimetrning yarmi — ikki qo'shni tomon yig'indisi.", sol: `${P2} : 2 = ${w + h}; ikkinchi tomon ${h} sm; yuzi ${w} × ${h} = ${w * h}.`};
+  },
+};
+const SK_ORDER = ["m", "1", "2", "3", "4", "5", "6", "7"];
+const skLvl = k => { const a = (store.get("mt:sk", {})[k] || [0, 0])[0]; return {n: a, lv: Math.min(5, 1 + Math.floor(a / 10)), medal: a >= 50 ? "🥇" : a >= 25 ? "🥈" : a >= 10 ? "🥉" : ""}; };
+function skSet(k) { const L = skLvl(k), r = mgRng(Date.now() % 1e9); return Array.from({length: 5}, () => SK_GEN[k](r, L.lv)); }
+function viewMtTree() {
+  $app.innerHTML = `<div class="titlebar"><div class="badge" style="font-size:22px">🌳</div><h1>Ko'nikmalar</h1></div>
+    <p class="meta" style="margin:6px 2px 12px">Har bir ko'nikma — alohida mashq. 5 ta masala, har safar yangi. Yechgan sari daraja oshadi: 🥉 10 · 🥈 25 · 🥇 50</p>
+    <div class="sklist">${SK_ORDER.map(k => { const L = skLvl(k), nx = L.n >= 50 ? 50 : L.n >= 25 ? 50 : L.n >= 10 ? 25 : 10;
+      return `<button class="skc" data-sk="${k}"><span class="ski">${MT_SK[k][0]}</span><span class="mtx"><b>${esc(MT_SK[k][1])} ${L.medal}</b><small>${L.lv}-daraja · ${L.n} ta yechilgan</small>
+        <i><u style="width:${Math.min(100, 100 * L.n / nx)}%"></u></i></span><span class="mgbtn">Mashq ›</span></button>`; }).join("")}</div>`;
+  $app.querySelectorAll("[data-sk]").forEach(b => b.onclick = () => { haptic("sel"); go("mg_play", {sk: b.dataset.sk}); });
 }
 
 // ================= 🎮 Pro kurs: bosqichma-bosqich (o'yindagidek) =================
