@@ -726,6 +726,9 @@
   .safe.big2 b{width:46px;height:58px;font-size:28px}.dig{margin-left:8px;padding:2px 8px;border-radius:8px;background:rgba(245,158,11,.18);color:#F59E0B;font-size:14px}
   .safeopen{animation:sfo 1s ease}@keyframes sfo{0%{transform:scale(.4) rotate(-30deg);opacity:0}60%{transform:scale(1.2) rotate(8deg)}100%{transform:none}}
   .loot{margin:12px 0;padding:12px 14px;border-radius:14px;background:linear-gradient(135deg,rgba(245,158,11,.16),rgba(124,58,237,.16));border:1px solid rgba(245,158,11,.35);text-align:left}.loot small{opacity:.7}.loot p{margin:4px 0 0;font-weight:600}
+  .prf{display:flex;gap:8px;overflow-x:auto;margin:12px -14px 0;padding:2px 14px 6px;scrollbar-width:none}.prf::-webkit-scrollbar{display:none}
+  .prf button{flex:none;border:1.5px solid var(--line);background:var(--bg);border-radius:999px;padding:8px 14px;font-weight:600;font-size:13px;cursor:pointer;white-space:nowrap;display:block;min-width:max-content}
+  .prf button.on{background:var(--accent);border-color:var(--accent);color:var(--accent-text)}
   .mgcard{display:flex;align-items:center;gap:12px;width:100%;margin:0 0 12px;text-align:left;border:0;border-radius:18px;padding:14px;cursor:pointer;color:#fff;background:linear-gradient(120deg,#7C3AED,#2563EB);box-shadow:0 12px 26px -14px rgba(76,29,149,.8)}
   .mgcard .mtx small{color:#DDD6FE}.mgic{font-size:30px;width:46px;height:46px;border-radius:14px;background:rgba(255,255,255,.15);display:grid;place-items:center}.mgbtn{font-weight:800;background:#fff;color:#4C1D95;border-radius:10px;padding:8px 10px;font-size:13px}
   .mghd{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0;font-weight:800;text-align:center}.mghd span{background:var(--card,var(--bg));border:1px solid var(--line);border-radius:12px;padding:10px}.mghd .mtplay{grid-column:1/3}
@@ -4263,7 +4266,20 @@ function viewProLock() {
   setTimeout(() => inp.focus(), 80);
 }
 function viewProRating() {
-  const EG = route.g === "en", MG = route.g === "mt", R = (EG ? DATA.enrating : MG ? DATA.mtrating : DATA.prorating) || [], me = R.findIndex(r => r[0] === myHash);
+  const EG = route.g === "en", MG = route.g === "mt", R0 = (EG ? DATA.enrating : MG ? DATA.mtrating : DATA.prorating) || [];
+  // 🔎 Filtr: umumiy · kurs bo'yicha · har bir bob bo'yicha (ball shu bo'limdagi bosqichlardan qayta hisoblanadi)
+  const bPts = B => 10 * B.d + ((B.y && B.y[0]) || 0) + B.t.reduce((a, t) => a + t[1], 0) + 10 * (B.l || 0);
+  const bStg = (key, B) => B.d + (B.y && B.y[2] && !EN_KINDS.includes(key.split(":")[0]) ? 1 : 0) + (B.t.length ? 1 : 0) + (B.l || 0);
+  const allKeys = [...new Set(R0.flatMap(r => Object.keys(r[5] || {})))].sort((x, y) => { const [a, b] = x.split(":"), [c, d] = y.split(":"); return a === c ? b - d : a < c ? -1 : 1; });
+  const kinds = [...new Set(allKeys.map(k => k.split(":")[0]))];
+  const bobName = key => { const [k, b] = key.split(":"), nm = ((DATA.chapters[k] || []).find(x => x[0] === +b) || [])[1]; return `${b}-${MG ? "mavzu" : "bob"}${nm ? " · " + nm : ""}`; };
+  const F = route.f || "all", match = key => F === "all" || key === F || (F.startsWith("k:") && key.split(":")[0] === F.slice(2));
+  const R = F === "all" ? R0 : R0.map(r => { const det = {}; let pts = 0, stg = 0; for (const [key, B] of Object.entries(r[5] || {})) if (match(key)) { det[key] = B; pts += bPts(B); stg += bStg(key, B); }
+      return Object.keys(det).length ? [r[0], r[1], Math.round(pts * 10) / 10, stg, 0, det] : null; }).filter(Boolean).sort((a, b) => b[2] - a[2] || b[3] - a[3]);
+  const me = R.findIndex(r => r[0] === myHash);
+  const fchips = allKeys.length > 1 ? `<div class="prf">${[["all", "🏆 Umumiy"], ...(kinds.length > 1 ? kinds.map(k => ["k:" + k, "📚 " + ((PRO[k] || {}).name || k)]) : []),
+      ...allKeys.map(key => [key, (kinds.length > 1 ? ((PRO[key.split(":")[0]] || {}).name || key.split(":")[0]).split(" ")[0] + " · " : "") + bobName(key)])]
+    .map(([v, t]) => `<button class="${v === F ? "on" : ""}" data-f="${esc(v)}">${esc(t.length > 30 ? t.slice(0, 29) + "…" : t)}</button>`).join("")}</div>` : "";
   const open = route.open ?? (me >= 0 ? me : -1);
   // Har bob uchun: hozir qayerda va qaysi bosqichdan necha ball
   const bobLine = (key, B) => {
@@ -4284,6 +4300,7 @@ function viewProRating() {
     <div class="card" style="margin-top:12px"><p class="meta" style="margin:0">Ball: 📖 mavzu matni va topshiriqlar — <b>10</b> · ✍️ yozma ish — olgan ball · 📝 har bir test — to'g'ri javoblar soni${EG ? " · 🔤 vocabulary — <b>10</b>" : ""}.
       🔁 Qayta ishlab oshirish mumkin — <b>eng yaxshi natija</b> hisoblanadi. <b>O'quvchini bosing — qayerdan necha ball olgani va qayerga yetgani ochiladi.</b></p></div>
     ${!AUTH ? `<div class="tip">⚠️ Ilova botga ulanmagan — bosqichlaringiz reytingga tushmayapti. Botdagi pastki <b>«📝 Testlar»</b> tugmasi orqali qayta kiring.</div>` : ""}
+    ${fchips}${F !== "all" ? `<p class="meta" style="margin:8px 4px 0">📊 Faqat <b>${esc(F.startsWith("k:") ? (PRO[F.slice(2)] || {}).name || F : bobName(F))}</b> bo'yicha to'plangan ball</p>` : ""}
     ${me >= 0 ? `<div class="prme"><span>Sizning o'rningiz</span><b>${me + 1}</b><em>${R[me][2]} ball · ${R[me][3]} bosqich</em></div>` : ""}
     <div class="prlist">${R.length ? R.map((r, i) => { const det = r[5] || {}, keys = Object.keys(det).sort();
       const sub = keys.map(key => { const B = det[key]; return `📖${B.d ? "✓" : "–"} ✍️${B.y ? (B.y[0] ?? "✓") : "–"} 📝${B.t.length ? B.t.map(t => t[1]).join("+") : "–"}`; }).join(" · ");
@@ -4293,6 +4310,8 @@ function viewProRating() {
         ${i === open ? `<div class="prdet">${keys.map(key => bobLine(key, det[key])).join("") || `<p class="meta">Tafsilot yo'q</p>`}</div>` : ""}</div>`; }).join("")
       : `<div class="card"><div class="empty">Hali hech kim ball to'plamagan — birinchi bo'ling! 🚀</div></div>`}</div>
     <p class="meta" style="text-align:center">Reyting bir necha daqiqada yangilanadi</p>`;
+  $app.querySelectorAll("[data-f]").forEach(b => b.onclick = () => { haptic("sel"); route.f = b.dataset.f; route.open = null; viewProRating();
+    const on = $app.querySelector(".prf .on"); if (on) on.scrollIntoView({inline: "center", block: "nearest"}); });
   $app.querySelectorAll(".prr").forEach(el => el.onclick = () => { haptic("sel"); const i = +el.dataset.i; route.open = route.open === i || (route.open == null && i === me) ? -1 : i; viewProRating(); });
 }
 function viewPro() {
