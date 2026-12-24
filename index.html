@@ -699,6 +699,41 @@
   .sect.s3{grid-template-columns:1fr 1fr 1fr}
   .sect.s3 button{flex-direction:column;gap:1px;font-size:13px;padding:8px 4px;line-height:1.15}
   .sect.s3 em{font-size:9.5px}
+  :root.th-mt{--page:#0A1020;--bg:rgba(17,27,48,.92);--bg2:rgba(255,255,255,.05);--text:#E5EDF7;--hint:#8FA3BF;--accent:#2DD4BF;--accent-text:#042F2E;
+    --line:rgba(148,163,184,.16);--soft:rgba(45,212,191,.14);--grid:rgba(148,163,184,.05);--shadow:0 12px 30px -18px rgba(0,0,0,.8);--card:rgba(17,27,48,.92)}
+  :root.th-mt{background:radial-gradient(80% 50% at 0% 0%,rgba(45,212,191,.16),transparent 60%),radial-gradient(70% 50% at 100% 10%,rgba(99,102,241,.22),transparent 60%),#0A1020;background-attachment:fixed}
+  :root.th-mt .card,:root.th-mt .sect,:root.th-mt .nav{border:1px solid rgba(148,163,184,.14)}
+  :root.th-mt .nav{background:rgba(10,16,32,.92)}
+  :root.th-mt .titlebar h1{color:#fff}
+  :root.th-mt .sib{background:rgba(255,255,255,.07)}
+  :root.th-mt .lesson h2,:root.th-mt .lesson h3{color:#5EEAD4}
+  :root.th-mt .lesson img,:root.th-mt .qimg,:root.th-mt .ckimg,:root.th-mt .mgq img{background:#fff;padding:10px;border-radius:14px;box-shadow:0 8px 22px -12px rgba(0,0,0,.7);max-width:100%;box-sizing:border-box}
+  :root.th-mt .lesson table{background:rgba(255,255,255,.03)}
+  :root.th-mt .mthero{background:linear-gradient(150deg,#13213D,#0F172A);border-color:rgba(45,212,191,.25)}
+  :root.th-mt .mtrow{background:rgba(17,27,48,.92)}:root.th-mt .mti{background:#0B1324;border:1px solid rgba(45,212,191,.3)}
+  :root.th-mt .mto{background:rgba(255,255,255,.03)}:root.th-mt .mgpad button{background:rgba(255,255,255,.08)}
+  :root.th-mt .mgpyr b,:root.th-mt .mgseq b{background:#1E293B}:root.th-mt .mgpyr b.e{background:rgba(255,255,255,.06)}
+  :root.th-mt .mgcode div{background:rgba(255,255,255,.05)}:root.th-mt .mgcode b{background:#0B1324}
+  :root.th-mt .mgfl{background:rgba(17,27,48,.92)}:root.th-mt .mghd span{background:rgba(17,27,48,.92)}
+  .mgcard{display:flex;align-items:center;gap:12px;width:100%;margin:0 0 12px;text-align:left;border:0;border-radius:18px;padding:14px;cursor:pointer;color:#fff;background:linear-gradient(120deg,#7C3AED,#2563EB);box-shadow:0 12px 26px -14px rgba(76,29,149,.8)}
+  .mgcard .mtx small{color:#DDD6FE}.mgic{font-size:30px;width:46px;height:46px;border-radius:14px;background:rgba(255,255,255,.15);display:grid;place-items:center}.mgbtn{font-weight:800;background:#fff;color:#4C1D95;border-radius:10px;padding:8px 10px;font-size:13px}
+  .mghd{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0;font-weight:800;text-align:center}.mghd span{background:var(--card,var(--bg));border:1px solid var(--line);border-radius:12px;padding:10px}.mghd .mtplay{grid-column:1/3}
+  .mgtower{display:flex;flex-direction:column;gap:8px;align-items:center;padding:6px 0 20px}
+  .mgfl{width:84%;display:grid;grid-template-columns:44px 1fr auto;align-items:center;gap:8px;border:2px solid var(--line);background:var(--card,var(--bg));border-radius:14px;padding:9px 12px;color:inherit;cursor:pointer}
+  .mgfl b{font-size:18px}.mgfl small{color:#B45309;font-weight:700}.mgfl.done{border-color:#22C55E}.mgfl.cur{border-color:#7C3AED;box-shadow:0 0 0 4px rgba(124,58,237,.18)}.mgfl.lock{opacity:.45}
+  .mgfl:nth-child(10n+1){width:96%;background:linear-gradient(120deg,rgba(245,158,11,.12),rgba(124,58,237,.12))}
+  .mgqt{font-size:16.5px;line-height:1.5;margin:4px 0 12px}
+  .mgpyr{display:flex;flex-direction:column;align-items:center;gap:6px;margin:8px 0 14px}.mgpyr div{display:flex;gap:6px}
+  .mgpyr b,.mgseq b{min-width:46px;height:42px;padding:0 6px;border-radius:10px;display:grid;place-items:center;background:#0F172A;color:#fff;font-size:17px}
+  .mgpyr b.e{background:var(--line)}.mgpyr b.q,.mgseq b.q{background:#7C3AED}
+  .mgseq{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:8px 0 14px}.mgseq.big b{min-width:38px}
+  .mgeq{display:grid;gap:8px;margin:8px 0 14px}.mgeq div{font-size:22px;text-align:center;padding:10px;border-radius:12px;background:rgba(124,58,237,.08)}
+  .mgcode{display:grid;gap:8px;margin:8px 0 14px}.mgcode div{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;background:rgba(15,23,42,.06)}
+  .mgcode b{font-size:22px;letter-spacing:6px;background:#0F172A;color:#2DD4BF;border-radius:10px;padding:4px 10px}.mgcode span{font-size:14px}
+  .mginp{font-size:30px;font-weight:900;text-align:center;letter-spacing:3px;border:2px solid var(--line);border-radius:14px;padding:8px;margin-bottom:10px;min-height:56px}
+  .mginp.bad{border-color:#F59E0B;animation:mgsh .3s}@keyframes mgsh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+  .mgpad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.mgpad button{border:0;border-radius:14px;padding:14px 0;font-size:22px;font-weight:800;background:var(--line);color:inherit;cursor:pointer}
+  .mgpad button.ok{background:#7C3AED;color:#fff}.mgpad button:active{transform:scale(.95)}.mghb{display:block;margin:12px auto 0}
   .mthero{margin:4px 0 14px;padding:18px;border-radius:22px;background:#0F172A;color:#E2E8F0;border:1px solid #1E293B;box-shadow:0 18px 36px -20px rgba(15,23,42,.8)}
   .mthd{display:flex;justify-content:space-between;align-items:center;gap:12px}
   .mtey{font-size:10.5px;letter-spacing:1.4px;font-weight:800;color:#2DD4BF}.mthd h2{margin:4px 0 0;font-size:21px;color:#fff}
@@ -1316,10 +1351,10 @@ function render() {
   // Testning mavzuli foni (masalan, Quyosh sistemasi) — faqat shu test ochiq paytda
   const ct = ["intro", "exam", "review"].includes(route.v) && DATA && DATA.open ? DATA.open.find(x => x.code === route.code) : null;
   document.documentElement.classList.toggle("th-space", !!(ct && ct.theme === "space"));
-  const pro = inPro(); document.documentElement.classList.toggle("th-pro", pro);
+  const pro = inPro(); document.documentElement.classList.toggle("th-pro", pro); document.documentElement.classList.toggle("th-mt", !pro && typeof inMt === "function" && inMt());
   if (route.v !== "natijalar") { const rb = document.getElementById("rbg"); if (rb) rb.remove(); clearInterval(window._rsl); }
   FX.set(route.v === "game" || route.v === "dnk" || (route.v === "natijalar" && (DATA.results_bg || []).length) || (route.v === "exam" && !(ct && ct.theme === "space")) ? "off" : (ct && ct.theme === "space") || pro ? "space" : "soft");
-  (({pro_map: viewProMap, pro_level: viewProLevel, pro_dars: viewProDars, pro_yozma: viewProYozma, pro_lock: viewProLock, pro_home: viewPro, mt_home: viewMath, mt_lock: viewMtLock, mt_daily: viewMtDaily, mt_tree: viewMtTree, en_lock: viewEnLock, en_home: viewEnglish, lab: viewLab, premium: viewPremium, testlar: viewTests, biz: viewAbout, aloqa: viewContact, kurslar: viewCourses, natijalar: viewResults, dnk: viewDnk, game: viewGame, home: viewHome, section: viewSection, chapter: viewChapter, intro: viewIntro, exam: viewExam, review: viewReview, rating: viewRating, me: viewMe, en_topics: viewEnTopics, en_topic: viewEnTopic, en_learn: viewEnLearn, en_quiz: viewEnQuiz, en_rc: viewEnRC, en_rcu: viewEnRCU, en_rcp: viewEnRCP, en_jv: viewEnJV, pro_lugat: viewProLugat, rcrating: viewRcRating, staff: viewStaff, prorating: viewProRating})[enLocked() ? "en_lock" : proLocked() ? "pro_lock" : mtLocked() ? "mt_lock" : route.v === "home" && store.get("sect", "sci") === "en" ? "en_home"
+  (({pro_map: viewProMap, pro_level: viewProLevel, pro_dars: viewProDars, pro_yozma: viewProYozma, pro_lock: viewProLock, pro_home: viewPro, mt_home: viewMath, mt_lock: viewMtLock, mg: viewMg, mg_play: viewMgPlay, mt_daily: viewMtDaily, mt_tree: viewMtTree, en_lock: viewEnLock, en_home: viewEnglish, lab: viewLab, premium: viewPremium, testlar: viewTests, biz: viewAbout, aloqa: viewContact, kurslar: viewCourses, natijalar: viewResults, dnk: viewDnk, game: viewGame, home: viewHome, section: viewSection, chapter: viewChapter, intro: viewIntro, exam: viewExam, review: viewReview, rating: viewRating, me: viewMe, en_topics: viewEnTopics, en_topic: viewEnTopic, en_learn: viewEnLearn, en_quiz: viewEnQuiz, en_rc: viewEnRC, en_rcu: viewEnRCU, en_rcp: viewEnRCP, en_jv: viewEnJV, pro_lugat: viewProLugat, rcrating: viewRcRating, staff: viewStaff, prorating: viewProRating})[enLocked() ? "en_lock" : proLocked() ? "pro_lock" : mtLocked() ? "mt_lock" : route.v === "home" && store.get("sect", "sci") === "en" ? "en_home"
     : route.v === "home" && store.get("sect", "sci") === "pro" ? "pro_home"
     : route.v === "home" && store.get("sect", "sci") === "mt" ? "mt_home"
     : route.v === "section" && GAME_KINDS.includes(route.k) ? "pro_map" : route.v === "chapter" && GAME_KINDS.includes(route.k) ? "pro_level" : route.v] || viewEnglish)();
@@ -4180,8 +4215,9 @@ const inPro = () => (route.v === "home" && store.get("sect", "sci") === "pro") |
   (["section", "chapter", "pro_dars", "pro_yozma"].includes(route.v) && PAID.includes(route.k)) || (route.v === "prorating" && route.g !== "en" && route.g !== "mt") ||
   (["intro", "exam", "review"].includes(route.v) && isPaidTest(route.code));
 const proLocked = () => inPro() && !store.get("pro:ok", false) && !isTeacher();
-const inMt = () => (route.v === "home" && store.get("sect", "sci") === "mt") || String(route.v).startsWith("mt_") ||
-  (["section", "chapter", "pro_dars", "pro_yozma"].includes(route.v) && MT_KINDS.includes(route.k)) || (route.v === "prorating" && route.g === "mt");
+const inMt = () => (route.v === "home" && store.get("sect", "sci") === "mt") || String(route.v).startsWith("mt_") || String(route.v).startsWith("mg") ||
+  (["section", "chapter", "pro_dars", "pro_yozma"].includes(route.v) && MT_KINDS.includes(route.k)) || (route.v === "prorating" && route.g === "mt") ||
+  (["intro", "exam", "review"].includes(route.v) && !!(DATA && DATA.open.find(t => t.code === route.code && MT_KINDS.includes(t.kind))));
 const mtLocked = () => inMt() && !isTeacher() && DATA.mtpin !== "open" && store.get("mt:ok", "") !== (DATA.mtpin || "-");
 function viewMtLock() {
   const has = !!DATA.mtpin;
@@ -4351,6 +4387,8 @@ function viewMath() {
       <div class="mtst"><div><b>${wk}<em>/5</em></b><small>bu hafta</small></div><div><b>${solved}</b><small>yechilgan</small></div><div><b>${xp}</b><small>ball</small></div></div>
       <button class="mtplay ${doneToday ? "done" : ""}" id="mtGo">${!DATA.mtbank ? "Tez orada" : doneToday ? "✓ Bugungi mashq bajarildi" : "Bugungi mashq · 5 savol"}<span>${!DATA.mtbank || doneToday ? "" : "~10 daq ›"}</span></button>
     </section>
+    ${(() => { const P = store.get("mg:p", {}), done = Object.keys(P).filter(k => P[k] > 0).length, st = Object.values(P).reduce((a, x) => a + x, 0);
+      return `<button class="mgcard" id="mgGo"><span class="mgic">🧠</span><span class="mtx"><b>Mantiq minorasi</b><small>${done ? `${done}-qavatgacha chiqding · ⭐ ${st}` : "40 qavat · kod buzish, piramida, tarozi..."}</small></span><span class="mgbtn">${done ? "Davom" : "Boshlash"} ›</span></button>`; })()}
     <div class="mtlist">
       ${row("mt4", "4", "4-sinf", kk("mt4"))}
       ${row("mt3", "3", "3-sinf", kk("mt3"))}
@@ -4360,6 +4398,7 @@ function viewMath() {
     </div>`;
   bindChrome();
   document.getElementById("mtGo").onclick = () => { if (!DATA.mtbank) return toast("Savollar tez orada"); haptic("sel"); go("mt_daily", {m: "day"}); };
+  document.getElementById("mgGo").onclick = () => { haptic("sel"); go("mg"); };
   $app.querySelectorAll("[data-mt]").forEach(b => b.onclick = () => { haptic("sel"); const k = b.dataset.mt;
     k === "tree" ? go("mt_tree") : k === "diag" ? go("mt_daily", {m: "diag"}) : k === "rat" ? go("prorating", {g: "mt"}) : go("section", {k}); });
 }
@@ -4428,6 +4467,141 @@ function viewMtTree() {
       return `<div class="mtbr"><span>${MT_SK[k][0]}</span><b>${esc(MT_SK[k][1])}</b><em>${["🌰", "🌱", "🌿", "🌳", "🌳✨"][lv]} ${a[0]} ta</em><i><u style="width:${Math.min(100, a[0] / 30 * 100)}%"></u></i></div>`; }).join("")}</div>`;
 }
 
+// ================= 🧠 Mantiq minorasi — bosqichli mantiq o'yini (har safar yangi masalalar) =================
+function mgRng(seed) { let s = seed >>> 0 || 1; return () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; }
+const mgInt = (r, a, b) => a + Math.floor(r() * (b - a + 1));
+const MG_TYPES = {
+  piramida(r, d) {
+    const n = Math.min(3 + Math.floor(d / 2), 5), base = Array.from({length: n}, () => mgInt(r, 1, 4 + 3 * d));
+    const rows = [base]; while (rows[rows.length - 1].length > 1) { const p = rows[rows.length - 1]; rows.push(p.slice(1).map((x, i) => x + p[i])); }
+    // so'raladigan katak: oson — tepa, qiyin — pastki qatordagi biri
+    let ask; if (d <= 1) ask = [rows.length - 1, 0]; else ask = [0, mgInt(r, 0, n - 1)];
+    const hide = new Set(); if (d >= 2) for (let i = 1; i < rows.length - 1; i++) hide.add(i + ":" + mgInt(r, 0, rows[i].length - 1));
+    if (ask[0] === 0) { for (let i = 1; i < rows.length; i++) rows[i].forEach((_, j) => { if (i < rows.length - 1 && !hide.has(i + ":" + j) && r() < .5) hide.add(i + ":" + j); }); }
+    const cell = (i, j) => i === ask[0] && j === ask[1] ? `<b class="q">?</b>` : (ask[0] === 0 ? (i === 0 || i === rows.length - 1 || !hide.has(i + ":" + j)) : (i === 0 || !hide.has(i + ":" + j))) ? `<b>${rows[i][j]}</b>` : `<b class="e"></b>`;
+    // pastki qatordagi so'ralgan katakdan tashqari pastki qator ko'rinadi; tepa ko'rinadi
+    const html = `<div class="mgpyr">${rows.map((row, i) => i).reverse().map(i => `<div>${rows[i].map((_, j) => cell(i, j)).join("")}</div>`).join("")}</div>`;
+    return {t: "🔺 Son piramidasi", q: "Har bir katak — ostidagi ikki katak yig'indisi. <b>?</b> o'rniga qaysi son?", html, a: rows[ask[0]][ask[1]],
+      hint: "Ikki qo'shni katak qo'shilib, ustidagi katakni beradi. Ma'lum kataklardan boshlab, bo'shlarini birma-bir topib chiq."};
+  },
+  tarozi(r, d) {
+    const S = ["🔺", "🟢", "🟦"], v = [mgInt(r, 2, 6 + d), mgInt(r, 2, 6 + d), mgInt(r, 2, 6 + d)];
+    let eq, a, hint;
+    if (d <= 1) { const k = mgInt(r, 2, 3); eq = [`${Array(k).fill(S[0]).join(" + ")} = ${k * v[0]}`]; a = v[0]; hint = `Bir xil shakllar teng. ${k * v[0]} ni ${k} ga bo'l.`; }
+    else if (d <= 3) { eq = [`${S[0]} + ${S[0]} = ${2 * v[0]}`, `${S[0]} + ${S[1]} = ${v[0] + v[1]}`]; a = v[1]; hint = `Avval ${S[0]} ni top, keyin uni ikkinchi tenglikka qo'y.`; }
+    else { eq = [`${S[0]} + ${S[1]} = ${v[0] + v[1]}`, `${S[1]} + ${S[2]} = ${v[1] + v[2]}`, `${S[0]} + ${S[2]} = ${v[0] + v[2]}`]; a = v[2]; hint = "Uchala tenglikni qo'shsang, har bir shakl ikki martadan qatnashadi."; }
+    return {t: "⚖️ Shakllar tarozisi", q: `Har bir shakl — bitta son. <b>${d <= 1 ? S[0] : d <= 3 ? S[1] : S[2]}</b> nechaga teng?`,
+      html: `<div class="mgeq">${eq.map(e => `<div>${e}</div>`).join("")}</div>`, a, hint};
+  },
+  qator(r, d) {
+    const k = d <= 1 ? 0 : mgInt(r, 0, Math.min(4, d)); let s, hint;
+    const a0 = mgInt(r, 1, 9), st = mgInt(r, 2, 4 + d);
+    if (k === 0) { s = Array.from({length: 6}, (_, i) => a0 + st * i); hint = "Qo'shni sonlar orasidagi farqni hisobla."; }
+    else if (k === 1) { s = [a0]; for (let i = 1; i < 6; i++) s.push(s[i - 1] + i); hint = "Farqlarni yozib chiq: ular ham bir qonun bilan o'zgaradi."; }
+    else if (k === 2) { const m = mgInt(r, 2, 3); s = [mgInt(r, 1, 3)]; for (let i = 1; i < 6; i++) s.push(s[i - 1] * m); hint = "Har bir son oldingisidan necha marta katta?"; }
+    else if (k === 3) { const b0 = mgInt(r, 20, 40), s2 = mgInt(r, 1, 3); s = []; for (let i = 0; i < 6; i++) s.push(i % 2 ? b0 - s2 * (i >> 1) : a0 + st * (i >> 1)); hint = "Sonlarni bittalab tashlab qara: bu ikki xil qator aralashgan."; }
+    else { s = Array.from({length: 6}, (_, i) => (i + 1) * (i + 1) + (d > 4 ? a0 : 0)); hint = "1·1, 2·2, 3·3 ... bilan solishtir."; }
+    return {t: "🔢 Sonlar qatori", q: "Qonuniyatni top. Keyingi son qaysi?", html: `<div class="mgseq">${s.slice(0, 5).map(x => `<b>${x}</b>`).join("")}<b class="q">?</b></div>`, a: s[5], hint};
+  },
+  kod(r, d) {
+    const len = d <= 2 ? 2 : 3, digs = d <= 2 ? 6 : 9, all = [];
+    const gen = (p, used) => { if (p.length === len) { all.push(p); return; } for (let x = 1; x <= digs; x++) if (!used.includes(x)) gen(p.concat(x), used.concat(x)); };
+    gen([], []);
+    const fb = (g, c) => { let ok = 0, near = 0; g.forEach((x, i) => { if (c[i] === x) ok++; else if (c.includes(x)) near++; }); return [ok, near]; };
+    for (let tr = 0; tr < 60; tr++) {
+      const code = all[Math.floor(r() * all.length)], clues = [];
+      let cand = all.slice();
+      for (let c = 0; c < 6 && cand.length > 1; c++) {
+        const g = all[Math.floor(r() * all.length)]; if (g.join() === code.join()) continue;
+        const f = fb(g, code), nc = cand.filter(x => { const y = fb(g, x); return y[0] === f[0] && y[1] === f[1]; });
+        if (nc.length < cand.length) { cand = nc; clues.push([g, f]); }
+      }
+      if (cand.length === 1 && clues.length >= 2) {
+        const txt = ([ok, nr]) => ok + nr === 0 ? "hech bir raqam yo'q" : [ok ? `${ok} tasi to'g'ri va o'z joyida` : "", nr ? `${nr} tasi bor, lekin joyi noto'g'ri` : ""].filter(Boolean).join("; ");
+        return {t: "🔐 Kodni buz", q: `Seyf kodi — ${len} xonali son, raqamlar 1 dan ${digs} gacha va takrorlanmaydi. Kod nima?`,
+          html: `<div class="mgcode">${clues.map(([g, f]) => `<div><b>${g.join("")}</b><span>${txt(f)}</span></div>`).join("")}</div>`, a: +code.join(""),
+          hint: "«Hech bir raqam yo'q» degan qatordagi raqamlarni o'chirib tashla. Keyin «o'z joyida» degan maslahatdan boshla."};
+      }
+    }
+    return MG_TYPES.qator(r, d);
+  },
+  belgi(r, d) {
+    const OPS = d <= 1 ? ["+", "−"] : ["+", "−", "×"], ev = (a, o1, b, o2, c) => { const f = (x, o, y) => o === "+" ? x + y : o === "−" ? x - y : x * y;
+      if (o2 === "×" && o1 !== "×") return f(a, o1, b * c); return f(f(a, o1, b), o2, c); };
+    for (let tr = 0; tr < 80; tr++) {
+      const a = mgInt(r, 2, 9), b = mgInt(r, 2, 9), c = mgInt(r, 2, 9);
+      const pairs = []; OPS.forEach(x => OPS.forEach(y => pairs.push([x, y])));
+      const res = pairs.map(p => ev(a, p[0], b, p[1], c)), right = mgInt(r, 0, pairs.length - 1), val = res[right];
+      if (val < 0 || res.filter(x => x === val).length !== 1) continue;
+      const opts = [right]; while (opts.length < Math.min(4, pairs.length)) { const x = mgInt(r, 0, pairs.length - 1); if (!opts.includes(x)) opts.push(x); }
+      opts.sort(() => r() - .5);
+      return {t: "➕ Belgini qo'y", q: "Qaysi belgilar qo'yilsa, tenglik to'g'ri bo'ladi?", html: `<div class="mgseq big"><b>${a}</b><b class="q">○</b><b>${b}</b><b class="q">○</b><b>${c}</b><b>=</b><b>${val}</b></div>`,
+        opts: opts.map(i => `${a} ${pairs[i][0]} ${b} ${pairs[i][1]} ${c}`), a: opts.indexOf(right),
+        hint: d >= 2 ? "Esingda tut: avval ko'paytirish, keyin qo'shish va ayirish bajariladi." : "Har bir variantni hisoblab ko'r."};
+    }
+    return MG_TYPES.qator(r, d);
+  },
+};
+const MG_ORDER = ["qator", "tarozi", "piramida", "belgi", "kod"];
+function mgLevel(L, att) {
+  const d = 1 + Math.floor((L - 1) / 4), r = mgRng(L * 7919 + att * 104729);
+  const types = MG_ORDER.filter((_, i) => i < 2 + Math.floor((L - 1) / 2) || i < 5 && L > 8);
+  return Array.from({length: 5}, (_, i) => { const tp = types[(i + L) % types.length]; return MG_TYPES[tp](r, d); });
+}
+const MG_TOTAL = 40;
+function viewMg() {
+  const P = store.get("mg:p", {}), top = Math.max(1, ...Object.keys(P).map(Number).filter(n => P[n] > 0).map(n => n + 1));
+  const stars = Object.values(P).reduce((a, x) => a + x, 0);
+  $app.innerHTML = `<div class="titlebar"><div class="badge" style="font-size:22px">🧠</div><h1>Mantiq minorasi</h1></div>
+    <div class="mghd"><span>⭐ ${stars} / ${MG_TOTAL * 3}</span><span>🏁 ${Object.keys(P).filter(k => P[k] > 0).length} / ${MG_TOTAL} qavat</span>
+      <button class="mtplay" id="mgCont">▶ ${top}-qavat</button></div>
+    <div class="mgtower">${Array.from({length: MG_TOTAL}, (_, i) => MG_TOTAL - i).map(L => { const s = P[L] || 0, lock = L > top && !isTeacher();
+      return `<button class="mgfl ${lock ? "lock" : s ? "done" : L === top ? "cur" : ""}" data-l="${L}" ${lock ? "disabled" : ""}><b>${L}</b><span>${lock ? "🔒" : s ? "⭐".repeat(s) + "☆".repeat(3 - s) : L === top ? "▶" : ""}</span><small>${L % 10 === 0 ? "👑 boss qavat" : ""}</small></button>`; }).join("")}</div>`;
+  document.getElementById("mgCont").onclick = () => { haptic("sel"); go("mg_play", {l: Math.min(top, MG_TOTAL)}); };
+  $app.querySelectorAll("[data-l]").forEach(b => b.onclick = () => { haptic("sel"); go("mg_play", {l: +b.dataset.l}); });
+  const cur = $app.querySelector(".mgfl.cur"); if (cur) setTimeout(() => cur.scrollIntoView({block: "center"}), 50);
+}
+function viewMgPlay() {
+  const L = route.l || 1;
+  if (!route.g) { const att = (store.get("mg:att", {})[L] || 0); route.g = {P: mgLevel(L, att), i: 0, ok: 0, miss: 0, inp: "", hint: false, wrong: false, done: null};
+    const A = store.get("mg:att", {}); A[L] = att + 1; store.set("mg:att", A); }
+  const G = route.g;
+  if (G.i >= G.P.length) return mgEnd(L, G);
+  const p = G.P[G.i];
+  const pad = p.opts ? `<div class="mtops">${p.opts.map((o, i) => `<button class="mto" data-op="${i}"><b>${"ABCD"[i]}</b><span>${esc(o)}</span></button>`).join("")}</div>`
+    : `<div class="mginp ${G.wrong ? "bad" : ""}">${G.inp || "&nbsp;"}</div><div class="mgpad">${[1, 2, 3, 4, 5, 6, 7, 8, 9, "⌫", 0, "✓"].map(k => `<button data-k="${k}" class="${k === "✓" ? "ok" : ""}">${k}</button>`).join("")}</div>`;
+  $app.innerHTML = `<div class="titlebar"><div class="badge" style="font-size:18px">🧠</div><h1>${L}-qavat${L % 10 === 0 ? " 👑" : ""}</h1></div>
+    <div class="mtbar">${G.P.map((_, i) => `<i class="${i < G.i ? (G.res && G.res[i] ? "ok" : "no") : i === G.i ? "cur" : ""}"></i>`).join("")}</div>
+    <div class="card mgq"><div class="mtsk">${p.t}</div><p class="mgqt">${p.q}</p>${p.html}
+      ${G.hint ? `<div class="mth"><b>💡 Maslahat</b>${esc(p.hint)}</div>` : ""}
+      ${G.wrong && !G.done ? `<p class="meta mtw">🤔 Yana bir bor o'ylab ko'r${G.hint ? "" : " — yoki maslahatni och"}.</p>` : ""}
+      ${G.done ? `<div class="mtsol ${G.done === "ok" ? "ok" : ""}"><b>${G.done === "ok" ? "✅ To'g'ri!" : `📘 Javob: ${p.opts ? esc(p.opts[p.a]) : p.a}`}</b><button class="scta wide" id="mgN">${G.i + 1 < G.P.length ? "Keyingisi ›" : "Natija ✦"}</button></div>`
+        : pad + (G.hint ? "" : `<button class="lnk mghb" id="mgH">💡 Maslahat</button>`)}
+    </div>`;
+  const check = val => {
+    if (val === p.a) { haptic("success"); G.done = "ok"; (G.res = G.res || [])[G.i] = 1; G.ok++; }
+    else { haptic("error"); G.miss++; if (G.wrong) { G.done = "no"; (G.res = G.res || [])[G.i] = 0; } G.wrong = true; G.inp = ""; }
+    viewMgPlay();
+  };
+  $app.querySelectorAll("[data-k]").forEach(b => b.onclick = () => { const k = b.dataset.k;
+    if (k === "⌫") G.inp = G.inp.slice(0, -1); else if (k === "✓") { if (G.inp) return check(+G.inp); } else if (G.inp.length < 6) G.inp += k;
+    haptic("sel"); const el = $app.querySelector(".mginp"); if (el) { el.innerHTML = G.inp || "&nbsp;"; el.classList.remove("bad"); } });
+  $app.querySelectorAll("[data-op]").forEach(b => b.onclick = () => check(+b.dataset.op));
+  const h = document.getElementById("mgH"); if (h) h.onclick = () => { haptic("sel"); G.hint = true; viewMgPlay(); };
+  const n = document.getElementById("mgN"); if (n) n.onclick = () => { haptic("sel"); G.i++; G.inp = ""; G.hint = false; G.wrong = false; G.done = null; viewMgPlay(); window.scrollTo({top: 0}); };
+}
+function mgEnd(L, G) {
+  const pass = G.ok >= 3, st = !pass ? 0 : G.ok === 5 && G.miss === 0 ? 3 : G.ok >= 4 ? 2 : 1;
+  if (pass) { const P = store.get("mg:p", {}); if ((P[L] || 0) < st) { store.set("mt:xp", store.get("mt:xp", 0) + (st - (P[L] || 0)) * 5); P[L] = st; store.set("mg:p", P); } confetti(); }
+  $app.innerHTML = `<div class="card enfin"><div class="big">${pass ? "🏆" : "🧗"}</div><h2>${pass ? `${L}-qavat zabt etildi!` : "Bu safar chiqa olmading"}</h2>
+    <p style="font-size:28px;margin:6px 0">${pass ? "⭐".repeat(st) + "☆".repeat(3 - st) : ""}</p>
+    <p>${G.ok} / 5 to'g'ri${pass ? "" : " · o'tish uchun kamida 3 ta kerak. Masalalar har safar yangi bo'ladi!"}</p>
+    <button class="scta wide" id="mgA">${pass ? (L < MG_TOTAL ? `▶ ${L + 1}-qavat` : "🏰 Minora") : "🔁 Qayta urinish"}</button>
+    <button class="scta ghost wide" id="mgT">🏰 Minoraga qaytish</button></div>`;
+  document.getElementById("mgA").onclick = () => { haptic("sel"); route = {v: "mg_play", l: pass ? Math.min(L + 1, MG_TOTAL) : L}; render(); };
+  document.getElementById("mgT").onclick = () => { haptic("sel"); history_.pop(); route = {v: "mg"}; render(); };
+}
+
 // ================= 🎮 Pro kurs: bosqichma-bosqich (o'yindagidek) =================
 // Har bob = level: 📖 mavzu matni → ✍️ yozma ish → 📝 test. Oldingisini tugatmaguncha keyingisi ochilmaydi.
 const GAME_KINDS = ["kurs5", "kurs6", "en4", "en5", "en6", "mt3", "mt4"];
@@ -4480,17 +4654,17 @@ function viewProMap() {
   const k = route.k, P = PRO[k], L = levels(k), cur = L.find(l => !l.locked && l.list.length && !l.complete);
   const totalStars = L.reduce((a, l) => a + l.stars, 0), maxStars = L.reduce((a, l) => a + l.list.length, 0);
   $app.innerHTML = `<div class="titlebar"><div class="badge" style="font-size:22px">${P.ico}</div><h1>${esc(P.name)}</h1></div>
-    <div class="gstat"><span>⭐ ${totalStars}${maxStars ? " / " + maxStars : ""}</span><span>🏁 ${L.filter(l => l.complete).length} / ${L.length} ${EN_KINDS.includes(k) ? "unit" : "bob"}</span>
-      ${cur ? `<button class="scta pro" id="gcont">▶ Davom etish: ${EN_KINDS.includes(k) ? esc(cur.name || "Unit " + cur.b) : cur.b + "-bob"}</button>` : ""}</div>
+    <div class="gstat"><span>⭐ ${totalStars}${maxStars ? " / " + maxStars : ""}</span><span>🏁 ${L.filter(l => l.complete).length} / ${L.length} ${EN_KINDS.includes(k) ? "unit" : MT_KINDS.includes(k) ? "mavzu" : "bob"}</span>
+      ${cur ? `<button class="scta pro" id="gcont">▶ Davom etish: ${EN_KINDS.includes(k) ? esc(cur.name || "Unit " + cur.b) : cur.b + (MT_KINDS.includes(k) ? "-mavzu" : "-bob")}</button>` : ""}</div>
     <div class="gmap">${L.map((l, i) => {
       const st = l.locked ? "lock" : !l.list.length ? "soon" : l.complete ? "done" : l === cur ? "cur" : "open";
       return `<div class="gnode ${i % 2 ? "r" : "l"} ${st}">
         <button class="gball" data-b="${l.b}" ${st === "lock" || st === "soon" ? "data-x" : ""}>
           <span>${st === "lock" ? "🔒" : st === "done" ? "👑" : l.b}</span></button>
-        <div class="glab"><b>${EN_KINDS.includes(k) ? esc(l.name || "Unit " + l.b) : `${l.b}-bob${l.name ? ": " + esc(l.name) : ""}`}</b>
-          <small>${st === "soon" ? "Tez orada" : st === "lock" ? (EN_KINDS.includes(k) ? "Oldingi unitni tugating" : "Oldingi bobni tugating") : `${"★".repeat(l.stars)}${"☆".repeat(l.list.length - l.stars)}`}</small></div></div>`;
+        <div class="glab"><b>${EN_KINDS.includes(k) ? esc(l.name || "Unit " + l.b) : `${l.b}-${MT_KINDS.includes(k) ? "mavzu" : "bob"}${l.name ? ": " + esc(l.name) : ""}`}</b>
+          <small>${st === "soon" ? "Tez orada" : st === "lock" ? (EN_KINDS.includes(k) ? "Oldingi unitni tugating" : MT_KINDS.includes(k) ? "Oldingi mavzuni tugating" : "Oldingi bobni tugating") : `${"★".repeat(l.stars)}${"☆".repeat(l.list.length - l.stars)}`}</small></div></div>`;
     }).join("")}</div>
-    <p class="meta" style="text-align:center;margin-top:18px">${EN_KINDS.includes(k) ? "Har unitda: 📖 matn va topshiriqlar → ✍️ yozma ish → 📝 test → 🔤 vocabulary. Hammasini bajarsangiz — keyingi unit ochiladi 👑" : "Har bobda: 📖 mavzu → ✍️ yozma ish → 📝 test. Hammasini bajarsangiz — keyingi bob ochiladi 👑"}</p>
+    <p class="meta" style="text-align:center;margin-top:18px">${EN_KINDS.includes(k) ? "Har unitda: 📖 matn va topshiriqlar → ✍️ yozma ish → 📝 test → 🔤 vocabulary. Hammasini bajarsangiz — keyingi unit ochiladi 👑" : MT_KINDS.includes(k) ? "Har mavzuda: 📖 tushuntirish va topshiriqlar → 📝 test. Hammasini bajarsangiz — keyingi mavzu ochiladi 👑" : "Har bobda: 📖 mavzu → ✍️ yozma ish → 📝 test. Hammasini bajarsangiz — keyingi bob ochiladi 👑"}</p>
     ${EN_KINDS.includes(k) ? `<button class="prbtn" id="enr" style="margin-top:14px"><span>🏆</span><span class="pt"><b>Ingliz tili reytingi</b><small>Ball: 📖 10 · ✍️ yozma bali · 📝 test · 🔤 10</small></span><span class="pgo">›</span></button>` : ""}`;
   { const er = document.getElementById("enr"); if (er) er.onclick = () => { haptic("sel"); go("prorating", {g: "en"}); }; }
   $app.querySelectorAll(".gball").forEach(b => b.onclick = () => {
@@ -4694,7 +4868,7 @@ async function viewProDars() {
     const res = document.getElementById("ckres");
     if (!bad) {
       setProg(k, b, "dars"); store.del(kD); haptic("success"); confetti();
-      res.innerHTML = `<div class="gwin">🎉 Hammasi to'g'ri! ✍️ Yozma ish ochildi.</div>`;
+      res.innerHTML = `<div class="gwin">🎉 Hammasi to'g'ri! ${levelInfo(k, b).has.yozma ? "✍️ Yozma ish" : "📝 Test"} ochildi.</div>`;
       btn.textContent = "Keyingi bosqich ›"; btn.disabled = false; btn.onclick = () => back();
     } else {
       haptic("error"); store.set(kW, Date.now() + 30000);
@@ -5017,6 +5191,7 @@ function whereLabel() {
   if (r.v === "chapter" || r.v === "section") return (PAID.includes(r.k) ? "💎 " : "📚 ") + (r.k || "") + (r.b ? ` ${r.b}-bob` : "");
   if (String(r.v).startsWith("en_rc")) return "📘 Reading Challenge" + (r.t ? " " + r.t.replace("rc1-", "unit ").replace("-p", " · bosqich ") : "");
   if (String(r.v).startsWith("en_")) return "🇬🇧 Ingliz tili";
+  if (String(r.v).startsWith("mg")) return "🧠 Mantiq minorasi" + (r.l ? ` · ${r.l}-qavat` : "");
   if (String(r.v).startsWith("mt_")) return "🧮 Matematika · kunlik mantiq";
   if (r.v === "home") return ({sci: "🏠 Tabiiy fan", en: "🇬🇧 Ingliz tili", pro: "💎 Pro kurs", mt: "🧮 Matematika"})[store.get("sect", "sci")];
   return "📱 " + r.v;
