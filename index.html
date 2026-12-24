@@ -1040,7 +1040,7 @@ uz: {
   sections:"Bo'limlar", chapters:"Boblar", bob_n:"{n}-bob", chap_tests:"{n} ta test", chap_done:"{d}/{n} ishlangan",
   soon_tests:"Testlar tez orada", other_tests:"Boshqa testlar", chap_empty:"Bu bobda hozircha ochiq test yo'q. Yangi test qo'shilganda bot xabar beradi.",
   chap_rating:"{s} reytingi", open_n:"{n} ta ochiq test", none_yet:"Hozircha test yo'q", fresh:", {n} tasi yangi", updated:"Yangilangan: {d}",
-  k_mock:"Mock exam", k_enmock:"Mock exam (English)", k_sinf5:"5-sinf", k_sinf6:"6-sinf", k_ingliz:"Ingliz tili imtihoni", k_dnk:"DNK masalalari", d_dnk:"180 ta masala (HEMIS) va DNK Duel 🎡", d_ingliz:"SUPER 100 — 100 ta savol, natija va tahlil darhol",
+  k_mock:"Mock exam", k_enmock:"Mock exam (English)", k_mt4x:"Qiynalayotganlar uchun · 4-sinf", d_mt4x:"Har mavzu bo‘yicha 3 daraja: oson → o‘rta → qiyin", k_sinf5:"5-sinf", k_sinf6:"6-sinf", k_ingliz:"Ingliz tili imtihoni", k_dnk:"DNK masalalari", d_dnk:"180 ta masala (HEMIS) va DNK Duel 🎡", d_ingliz:"SUPER 100 — 100 ta savol, natija va tahlil darhol",
   subsecs:"Bo'limlar", k_mavzu:"Mavzulashtirilgan",
   d_mock:"Ibn Sino formatidagi to'liq sinovlar", d_sinf:"Mavzular bo'yicha testlar, natija darhol", d_mavzu:"Mavzulashtirilgan testlar",
   open_tests:"Ochiq testlar", no_open:"Hozircha ochiq test yo'q. Yangi test qo'shilganda shu yerda chiqadi va bot xabar beradi.",
@@ -1109,7 +1109,7 @@ ru: {
   sections:"Разделы", chapters:"Главы", bob_n:"Глава {n}", chap_tests:"Тестов: {n}", chap_done:"решено {d}/{n}",
   soon_tests:"Тесты скоро появятся", other_tests:"Другие тесты", chap_empty:"В этой главе пока нет открытых тестов. Когда тест появится, бот пришлёт уведомление.",
   chap_rating:"Рейтинг: {s}", open_n:"Открытых тестов: {n}", none_yet:"Пока тестов нет", fresh:", новых: {n}", updated:"Обновлено: {d}",
-  k_mock:"Mock exam", k_enmock:"Mock exam (English)", k_sinf5:"5 класс", k_sinf6:"6 класс", k_ingliz:"Экзамен по английскому", k_dnk:"Задачи по ДНК", d_dnk:"180 задач (HEMIS) и DNK Duel 🎡", d_ingliz:"SUPER 100 — 100 вопросов, результат и разбор сразу",
+  k_mock:"Mock exam", k_enmock:"Mock exam (English)", k_mt4x:"Qiynalayotganlar uchun · 4-sinf", d_mt4x:"Har mavzu bo‘yicha 3 daraja: oson → o‘rta → qiyin", k_sinf5:"5 класс", k_sinf6:"6 класс", k_ingliz:"Экзамен по английскому", k_dnk:"Задачи по ДНК", d_dnk:"180 задач (HEMIS) и DNK Duel 🎡", d_ingliz:"SUPER 100 — 100 вопросов, результат и разбор сразу",
   subsecs:"Разделы", k_mavzu:"Тематические",
   d_mock:"Полные пробные экзамены в формате Ибн Сино", d_sinf:"Тесты по темам, результат сразу", d_mavzu:"Тематические тесты",
   open_tests:"Открытые тесты", no_open:"Открытых тестов пока нет. Новый тест появится здесь, и бот пришлёт уведомление.",
@@ -1251,6 +1251,7 @@ const medal = i => ["🥇","🥈","🥉"][i] || "";
 const haptic = t => { try { t === "sel" ? tg.HapticFeedback.selectionChanged() : tg.HapticFeedback.notificationOccurred(t); } catch (e) {} };
 const ICO = p => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
 const SEC = {
+  mt4x:  {c: "#F59E0B", d: "d_mt4x", icon: "🪜"},
   mock:  {c: "var(--c-mock)",  d: "d_mock", icon: ICO('<path d="M9 3h6M10 3v6.2L4.6 18.4A1.8 1.8 0 0 0 6.2 21h11.6a1.8 1.8 0 0 0 1.6-2.6L14 9.2V3"/><path d="M7.3 15h9.4"/>')},
   sinf5: {c: "var(--c-sinf5)", d: "d_sinf", icon: ICO('<path d="M5 20C5 11 11 5 20 5c0 9-6 15-15 15Z"/><path d="M5 20l8-8"/>')},
   sinf6: {c: "var(--c-sinf6)", d: "d_sinf", icon: ICO('<circle cx="12" cy="12" r="1.4" fill="currentColor"/><ellipse cx="12" cy="12" rx="9.5" ry="3.8"/><ellipse cx="12" cy="12" rx="9.5" ry="3.8" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9.5" ry="3.8" transform="rotate(120 12 12)"/>')},
@@ -2010,7 +2011,7 @@ function viewPremium() {
 function viewTests() {
   $app.innerHTML = `<div class="titlebar" style="--c:var(--c-sinf5)"><div class="badge" style="font-size:22px">📝</div><h1>Testlar</h1></div>
     <p class="meta" style="margin:6px 4px 0">Bo'limni tanlang — testlar HEMIS uslubida, natija darhol chiqadi.</p>
-    ${DATA.sections.filter(([k]) => !PAID.includes(k) && !EN_KINDS.includes(k) && k !== "enmock").map(([k]) => {
+    ${DATA.sections.filter(([k]) => !PAID.includes(k) && !EN_KINDS.includes(k) && k !== "enmock" && !["mt3", "mt4", "mt4x"].includes(k)).map(([k]) => {
       const s = SEC[k] || SEC.mavzu, open = DATA.open.filter(t => t.kind === k);
       const fresh = open.filter(t => !isDone(t.code)).length;
       return `<button class="cat" style="--c:${s.c}" data-k="${k}">
@@ -2176,12 +2177,13 @@ const chapTitle = (k, b) => T("bob_n", {n: b}) + (chapName(k, b) ? ": " + chapNa
 function viewSection() {
   const k = route.k, s = SEC[k] || SEC.mavzu, open = DATA.open.filter(t => t.kind === k);
   const fin = (DATA.kinds[k] || {tests: [], rating: []});
-  const chs = (DATA.chapters || {})[k];
+  let chs = (DATA.chapters || {})[k];
+  if (k === "mt4x" && chs) chs = chs.filter(([b]) => open.some(t => t.bob === b) || fin.tests.some(t => t.bob === b));
   let body;
   if (chs && chs.length) {
     // Boblar ro'yxati
     const loose = open.filter(t => !t.bob).length + fin.tests.filter(t => !t.bob).length;
-    body = `<h2 class="sec" style="margin:18px 2px 0">${T(k === "ingliz" ? "subsecs" : "chapters")}</h2>
+    body = `<h2 class="sec" style="margin:18px 2px 0">${k === "mt4x" ? "Mavzular · har birida 3 daraja: oson → o‘rta → qiyin" : T(k === "ingliz" ? "subsecs" : "chapters")}</h2>
       <div class="chaps">${chs.map(([b, name]) => {
         const o = open.filter(t => t.bob === b), f = fin.tests.filter(t => t.bob === b);
         const total = o.length + f.length, done = o.filter(t => isDone(t.code)).length;
@@ -4233,8 +4235,8 @@ const inPro = () => (route.v === "home" && store.get("sect", "sci") === "pro") |
   (["intro", "exam", "review"].includes(route.v) && isPaidTest(route.code));
 const proLocked = () => inPro() && !store.get("pro:ok", false) && !isTeacher();
 const inMt = () => (route.v === "home" && store.get("sect", "sci") === "mt") || String(route.v).startsWith("mt_") || String(route.v).startsWith("mg") ||
-  (["section", "chapter", "pro_dars", "pro_yozma"].includes(route.v) && MT_KINDS.includes(route.k)) || (route.v === "prorating" && route.g === "mt") ||
-  (["intro", "exam", "review"].includes(route.v) && !!(DATA && DATA.open.find(t => t.code === route.code && MT_KINDS.includes(t.kind))));
+  (["section", "chapter", "pro_dars", "pro_yozma"].includes(route.v) && (MT_KINDS.includes(route.k) || route.k === "mt4x")) || (route.v === "prorating" && route.g === "mt") ||
+  (["intro", "exam", "review"].includes(route.v) && !!(DATA && DATA.open.find(t => t.code === route.code && (MT_KINDS.includes(t.kind) || t.kind === "mt4x"))));
 const mtLocked = () => inMt() && !isTeacher() && DATA.mtpin !== "open" && store.get("mt:ok", "") !== (DATA.mtpin || "-");
 function viewMtLock() {
   const has = !!DATA.mtpin;
@@ -4424,6 +4426,7 @@ function viewMath() {
       return `<button class="mgcard" id="mgGo"><span class="mgic">🧠</span><span class="mtx"><b>Mantiq minorasi</b><small>${done ? `${done}-qavatgacha chiqding · ⭐ ${st}` : "40 qavat · kod buzish, piramida, tarozi..."}</small></span><span class="mgbtn">${done ? "Davom" : "Boshlash"} ›</span></button>`; })()}
     <div class="mtlist">
       ${row("mt4", "4", "4-sinf", kk("mt4"))}
+      ${(() => { const n = DATA.open.filter(t => t.kind === "mt4x").length; return row("mt4x", "＋", "Qiynalayotganlar uchun · 4-sinf", n ? `${n} ta darajali test · osondan qiyinga` : "Mavzulashgan darajali testlar"); })()}
       ${row("mt3", "3", "3-sinf", kk("mt3"))}
       ${DATA.mtbank && !store.get("mt:diag", null) ? row("diag", "◎", "Diagnostika", "14 savol · kuchli va zaif tomonlar") : ""}
       ${row("tree", "↗", "Ko'nikmalar", "7 ko'nikma bo'yicha o'sish")}
