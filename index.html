@@ -1040,7 +1040,7 @@ uz: {
   sections:"Bo'limlar", chapters:"Boblar", bob_n:"{n}-bob", chap_tests:"{n} ta test", chap_done:"{d}/{n} ishlangan",
   soon_tests:"Testlar tez orada", other_tests:"Boshqa testlar", chap_empty:"Bu bobda hozircha ochiq test yo'q. Yangi test qo'shilganda bot xabar beradi.",
   chap_rating:"{s} reytingi", open_n:"{n} ta ochiq test", none_yet:"Hozircha test yo'q", fresh:", {n} tasi yangi", updated:"Yangilangan: {d}",
-  k_mock:"Mock exam", k_sinf5:"5-sinf", k_sinf6:"6-sinf", k_ingliz:"Ingliz tili imtihoni", k_dnk:"DNK masalalari", d_dnk:"180 ta masala (HEMIS) va DNK Duel 🎡", d_ingliz:"SUPER 100 — 100 ta savol, natija va tahlil darhol",
+  k_mock:"Mock exam", k_enmock:"Mock exam (English)", k_sinf5:"5-sinf", k_sinf6:"6-sinf", k_ingliz:"Ingliz tili imtihoni", k_dnk:"DNK masalalari", d_dnk:"180 ta masala (HEMIS) va DNK Duel 🎡", d_ingliz:"SUPER 100 — 100 ta savol, natija va tahlil darhol",
   subsecs:"Bo'limlar", k_mavzu:"Mavzulashtirilgan",
   d_mock:"Ibn Sino formatidagi to'liq sinovlar", d_sinf:"Mavzular bo'yicha testlar, natija darhol", d_mavzu:"Mavzulashtirilgan testlar",
   open_tests:"Ochiq testlar", no_open:"Hozircha ochiq test yo'q. Yangi test qo'shilganda shu yerda chiqadi va bot xabar beradi.",
@@ -1109,7 +1109,7 @@ ru: {
   sections:"Разделы", chapters:"Главы", bob_n:"Глава {n}", chap_tests:"Тестов: {n}", chap_done:"решено {d}/{n}",
   soon_tests:"Тесты скоро появятся", other_tests:"Другие тесты", chap_empty:"В этой главе пока нет открытых тестов. Когда тест появится, бот пришлёт уведомление.",
   chap_rating:"Рейтинг: {s}", open_n:"Открытых тестов: {n}", none_yet:"Пока тестов нет", fresh:", новых: {n}", updated:"Обновлено: {d}",
-  k_mock:"Mock exam", k_sinf5:"5 класс", k_sinf6:"6 класс", k_ingliz:"Экзамен по английскому", k_dnk:"Задачи по ДНК", d_dnk:"180 задач (HEMIS) и DNK Duel 🎡", d_ingliz:"SUPER 100 — 100 вопросов, результат и разбор сразу",
+  k_mock:"Mock exam", k_enmock:"Mock exam (English)", k_sinf5:"5 класс", k_sinf6:"6 класс", k_ingliz:"Экзамен по английскому", k_dnk:"Задачи по ДНК", d_dnk:"180 задач (HEMIS) и DNK Duel 🎡", d_ingliz:"SUPER 100 — 100 вопросов, результат и разбор сразу",
   subsecs:"Разделы", k_mavzu:"Тематические",
   d_mock:"Полные пробные экзамены в формате Ибн Сино", d_sinf:"Тесты по темам, результат сразу", d_mavzu:"Тематические тесты",
   open_tests:"Открытые тесты", no_open:"Открытых тестов пока нет. Новый тест появится здесь, и бот пришлёт уведомление.",
@@ -1255,6 +1255,7 @@ const SEC = {
   sinf5: {c: "var(--c-sinf5)", d: "d_sinf", icon: ICO('<path d="M5 20C5 11 11 5 20 5c0 9-6 15-15 15Z"/><path d="M5 20l8-8"/>')},
   sinf6: {c: "var(--c-sinf6)", d: "d_sinf", icon: ICO('<circle cx="12" cy="12" r="1.4" fill="currentColor"/><ellipse cx="12" cy="12" rx="9.5" ry="3.8"/><ellipse cx="12" cy="12" rx="9.5" ry="3.8" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9.5" ry="3.8" transform="rotate(120 12 12)"/>')},
   ingliz:{c: "var(--c-ingliz)", d: "d_ingliz", icon: ICO('<path d="M4 5h11a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3H9l-4 3v-3a3 3 0 0 1-1-2.2V5Z"/><path d="M7.5 13l2-6 2 6M8.2 11h2.6"/><path d="M18 9h1.5A1.5 1.5 0 0 1 21 10.5V19l-2.5-2H14"/>')},
+  enmock:{c: "#1E4FA8", d: "d_mock", icon: "🏆"},
   dnk:   {c: "var(--c-dnk)", d: "d_dnk", icon: ICO('<path d="M7 3c0 6 10 6 10 12s-10 6-10 6M17 3c0 6-10 6-10 12s10 6 10 6M8 7h8M8 17h8"/>')},
   kurs5: {c: "#FF5FA2", d: "d_sinf", icon: "🌱"}, kurs6: {c: "#7C5CFF", d: "d_sinf", icon: "⚛️"}, mockpro: {c: "#FFB020", d: "d_mock", icon: "🏆"},
   mavzu: {c: "var(--c-mavzu)", d: "d_mavzu", icon: ICO('<path d="M4 5h16M4 12h16M4 19h10"/>')},
@@ -2009,7 +2010,7 @@ function viewPremium() {
 function viewTests() {
   $app.innerHTML = `<div class="titlebar" style="--c:var(--c-sinf5)"><div class="badge" style="font-size:22px">📝</div><h1>Testlar</h1></div>
     <p class="meta" style="margin:6px 4px 0">Bo'limni tanlang — testlar HEMIS uslubida, natija darhol chiqadi.</p>
-    ${DATA.sections.filter(([k]) => !PAID.includes(k) && !EN_KINDS.includes(k)).map(([k]) => {
+    ${DATA.sections.filter(([k]) => !PAID.includes(k) && !EN_KINDS.includes(k) && k !== "enmock").map(([k]) => {
       const s = SEC[k] || SEC.mavzu, open = DATA.open.filter(t => t.kind === k);
       const fresh = open.filter(t => !isDone(t.code)).length;
       return `<button class="cat" style="--c:${s.c}" data-k="${k}">
@@ -4021,6 +4022,7 @@ function viewEnglish() {
       ${SR ? stile("en_quiz:speak", "🎤", "#D2466E", "Talaffuz", "So'zni ovoz chiqarib ayting") : ""}
       ${stile("en_topics", "📚", "#0E6E61", "Lug'at", `${EN_BASE.length} ta mavzu, ${EN_ALL.length} so'z`)}
       ${stile("ingliz", "📝", "var(--c-ingliz)", "Ingliz tili testlari", ing ? `${ing} ta ochiq test` : "SUPER 100 va boshqalar")}
+      ${stile("enmock", "🏆", "#1E4FA8", "Mock exam", (() => { const n = DATA.open.filter(t => t.kind === "enmock").length; return n ? `${n} ta imtihon ochiq` : "Imtihon formatidagi sinov"; })())}
     </div>
     <div class="shd"><h2>Mavzular</h2><button class="more" data-go2="en_topics">Barchasi ›</button></div>
     <div class="entops">${EN_BASE.slice(0, 6).map(enTopicBtn).join("")}</div>
@@ -4041,6 +4043,7 @@ function enBind() {
   $app.querySelectorAll("[data-go2]").forEach(b => b.onclick = () => {
     haptic("sel"); const k = b.dataset.go2;
     if (k === "ingliz") return go("section", {k: "ingliz"});
+    if (k === "enmock") return go("section", {k: "enmock"});
     if (k.startsWith("en_quiz:")) return go("en_quiz", {mode: k.split(":")[1]});
     go(k);
   });
