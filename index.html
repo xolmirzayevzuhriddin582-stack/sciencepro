@@ -729,6 +729,11 @@
   .prf{display:flex;gap:8px;overflow-x:auto;margin:12px -14px 0;padding:2px 14px 6px;scrollbar-width:none}.prf::-webkit-scrollbar{display:none}
   .prf button{flex:none;border:1.5px solid var(--line);background:var(--bg);border-radius:999px;padding:8px 14px;font-weight:600;font-size:13px;cursor:pointer;white-space:nowrap;display:block;min-width:max-content}
   .prf button.on{background:var(--accent);border-color:var(--accent);color:var(--accent-text)}
+  .solbox{margin-top:16px;border:2px solid #4E9A2E;background:#F1F7E8;color:#1E3A12;border-radius:16px;padding:14px 16px;font-size:15px;line-height:1.5}
+  .solbox .solh{font-weight:800;color:#3F7F22;margin-bottom:6px}
+  .solbox p{margin:6px 0}.solbox b{color:#3F7F22}.solbox ol{margin:4px 0 6px;padding-left:22px}.solbox li{margin:3px 0}
+  .solbox img{display:block;max-width:100%;border-radius:10px;margin:10px auto;background:#fff;cursor:zoom-in}
+  .solbox .solj{font-weight:700}.solbox .sole{border-top:1px dashed #9CC57F;padding-top:8px;margin-top:8px}
   .mgcard{display:flex;align-items:center;gap:12px;width:100%;margin:0 0 12px;text-align:left;border:0;border-radius:18px;padding:14px;cursor:pointer;color:#fff;background:linear-gradient(120deg,#7C3AED,#2563EB);box-shadow:0 12px 26px -14px rgba(76,29,149,.8)}
   .mgcard .mtx small{color:#DDD6FE}.mgic{font-size:30px;width:46px;height:46px;border-radius:14px;background:rgba(255,255,255,.15);display:grid;place-items:center}.mgbtn{font-weight:800;background:#fff;color:#4C1D95;border-radius:10px;padding:8px 10px;font-size:13px}
   .mghd{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0;font-weight:800;text-align:center}.mghd span{background:var(--card,var(--bg));border:1px solid var(--line);border-radius:12px;padding:10px}.mghd .mtplay{grid-column:1/3}
@@ -2381,6 +2386,13 @@ async function viewReview() {
     <div class="card rvq ${good === false ? "is-bad" : ""}" id="rvq"><div class="qnum" style="margin:0 0 6px"><b>${T("q_of", {i: i + 1, n})}</b>${badge}</div>
       ${q.topic ? `<div class="topic" style="margin:0 0 8px">${esc(q.topic)}</div>` : ""}
       <div class="qcard" style="box-shadow:none;padding:0;background:none">${body}</div><div class="opts" style="margin-top:12px">${opts}</div>
+      ${(() => { const S = data.sol && data.sol[i]; if (!S) return "";
+        return `<div class="solbox"><div class="solh">🟩 Izohli yechim</div>
+          ${S.qoida ? `<p class="solq"><b>Qoida:</b> ${safe(S.qoida)}</p>` : ""}
+          ${S.steps && S.steps.length ? `<p class="solt"><b>Yechilishi:</b></p><ol>${S.steps.map(x => `<li>${safe(x)}</li>`).join("")}</ol>` : ""}
+          ${(S.imgs || []).map(u => `<img src="data:image/webp;base64,${u}" alt="" data-zoom>`).join("")}
+          ${S.javob ? `<p class="solj"><b>Javob:</b> ${safe(S.javob)}</p>` : ""}
+          ${S.eslab ? `<p class="sole"><b>💡 Eslab qol:</b> ${safe(S.eslab)}</p>` : ""}</div>`; })()}
       <div class="rvnav"><button class="btn ghost" id="rp" ${i ? "" : "disabled"}>${T("prev")}</button>
         <button class="btn ghost" id="rn" ${i < n - 1 ? "" : "disabled"}>${T("next")}</button></div></div>
     ${marks && wrong ? `<button class="btn" id="rw">❌ ${T("rv_next_wrong")}</button>` : ""}`;
