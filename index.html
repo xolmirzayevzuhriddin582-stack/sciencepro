@@ -5110,9 +5110,27 @@ async function viewProDars() {
 }
 // ✍️ Ballik yozma ish (v2): har qism avtomatik baholanadi, 70% dan o'tsa test ochiladi
 const ynorm = s => String(s ?? "").toLowerCase().replace(/[ʻʼ‘’`'´]/g, "").replace(/[-–]/g, " ").replace(/\s+/g, " ").trim();
+// ✏️ Kichik imlo xatolarini kechiramiz: «kamfulyaj» = «kamuflyaj» (1 ta harf almashgan / tushgan / ortiqcha / o'rni almashgan)
+function yosa(a, b) {
+  const m = a.length, n = b.length, d = Array.from({length: m + 1}, (_, i) => [i, ...Array(n).fill(0)]);
+  for (let j = 1; j <= n; j++) d[0][j] = j;
+  for (let i = 1; i <= m; i++) for (let j = 1; j <= n; j++) {
+    const c = a[i - 1] === b[j - 1] ? 0 : 1;
+    d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + c);
+    if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1);
+  }
+  return d[m][n];
+}
+function yhas(n, alt) {
+  const A = ynorm(alt); if (!A) return false;
+  if (n.includes(A)) return true;
+  if (A.includes(" ") || A.length < 5) return false;
+  const lim = A.length >= 9 ? 2 : 1;
+  return n.split(/[^a-z0-9]+/).some(w => w.length >= A.length - lim && (yosa(w, A) <= lim || (w.length > A.length && yosa(w.slice(0, A.length), A) <= lim)));
+}
 function yfield(c, v) {
   const t = c[0], n = ynorm(v);
-  if (t === "kw") { const g = c[1], need = c[2] || (g.length >= 3 ? g.length - 1 : g.length); /* 3+ tushunchadan bittasi yetishmasa ham to'liq ball */ const m = g.filter(alts => alts.some(a => n.includes(ynorm(a)))).length; return Math.min(1, m / need); }
+  if (t === "kw") { const g = c[1], need = c[2] || (g.length >= 3 ? g.length - 1 : g.length); /* 3+ tushunchadan bittasi yetishmasa ham to'liq ball */ const m = g.filter(alts => alts.some(a => yhas(n, a))).length; return Math.min(1, m / need); }
   if (t === "set") { const toks = new Set((n.match(/\b[a-z]\b|\d+/g) || []).map(x => x.toUpperCase())); return toks.size === c[1].length && c[1].every(x => toks.has(x)) ? 1 : 0; }
   if (t === "num") return (n.match(/\d+(?:[.,]\d+)?/g) || []).map(x => parseFloat(x.replace(",", "."))).includes(c[1]) ? 1 : 0;
   if (t === "nums") { const ns = new Set((n.match(/\d+/g) || []).map(Number)); return c[1].every(x => ns.has(x)) ? 1 : 0; }
@@ -5126,6 +5144,7 @@ function yfield(c, v) {
       if (/^[—–-]$/.test(a.trim())) { if (/^([—–-]|x|0|yoq|no)$/i.test(raw)) return 1; continue; }
       const A = nz(a), V = nz(raw); if (!V) continue;
       if (A === V) return 1;
+      if (!A.includes(" ") && !V.includes(" ") && A.length >= 5 && yosa(A, V) <= (A.length >= 9 ? 2 : 1)) return 1;
       const at = A.split(" "), vt = V.split(" ");
       if (at.length <= 2) continue;
       const pool = [...vt]; let hit = 0;
