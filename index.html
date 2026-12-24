@@ -5168,7 +5168,7 @@ function viewYozma2(d, k, b, O = {}) {
     const v = dr[id] ?? "";
     if (chk && chk[0] === "pick") return `<label class="yf${mc(id)}" data-f="${id}"><span>${esc(label)}</span><span class="ypick${chk[1].some(o => String(o).length > 14) ? " long" : ""}">${chk[1].map((o, i) => `<button data-pk="${id}" data-v="${i}" class="${String(v) === String(i) ? "on" : ""}">${esc(o)}</button>`).join("")}</span></label>`;
     const short = chk && (["set", "num", "nums", "seq"].includes(chk[0]) || (chk[0] === "txt" && chk[1].every(a => a.split(" ").length <= 3)));
-    return `<label class="yf${mc(id)}" data-f="${id}"><span>${esc(label)}</span>${short ? `<input data-y="${id}" value="${esc(v)}">` : `<textarea data-y="${id}" rows="2">${esc(v)}</textarea>`}</label>`;
+    return `<label class="yf${mc(id)}" data-f="${id}"><span>${esc(label)}</span>${short ? `<input data-y="${id}" value="${esc(v)}"${chk[0] === "num" ? ` inputmode="decimal" autocomplete="off"` : chk[0] === "nums" || chk[0] === "seq" ? ` inputmode="numeric" autocomplete="off"` : ""}>` : `<textarea data-y="${id}" rows="2">${esc(v)}</textarea>`}</label>`;
   };
   const goal = () => done() ? `✅ Test ochiq${last ? ` · eng yaxshi natija: <b>${store.get(key + ":r", last).sc}/${total}</b>` : ""} — xatolarni tuzatib, ballni oshirishingiz mumkin`
     : `🎯 Test ochilishi uchun kamida <b>${pass} ball</b> (70%) to'plang${last ? ` · eng yaxshi natija: <b>${last.sc}/${total}</b>` : ""}`;
