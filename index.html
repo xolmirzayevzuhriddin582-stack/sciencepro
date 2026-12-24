@@ -699,6 +699,30 @@
   .sect.s3{grid-template-columns:1fr 1fr 1fr}
   .sect.s3 button{flex-direction:column;gap:1px;font-size:13px;padding:8px 4px;line-height:1.15}
   .sect.s3 em{font-size:9.5px}
+  .mthero{margin:4px 0 14px;padding:18px;border-radius:22px;background:#0F172A;color:#E2E8F0;border:1px solid #1E293B;box-shadow:0 18px 36px -20px rgba(15,23,42,.8)}
+  .mthd{display:flex;justify-content:space-between;align-items:center;gap:12px}
+  .mtey{font-size:10.5px;letter-spacing:1.4px;font-weight:800;color:#2DD4BF}.mthd h2{margin:4px 0 0;font-size:21px;color:#fff}
+  .mtring{flex:none;width:70px;height:70px;border-radius:50%;display:grid;place-content:center;text-align:center;background:radial-gradient(#0F172A 60%,transparent 61%),conic-gradient(#2DD4BF calc(var(--p)*1%),#1E293B 0)}
+  .mtring b{font-size:17px;color:#fff;line-height:1}.mtring small{font-size:9.5px;color:#94A3B8}
+  .mtst{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0}.mtst div{background:#111C33;border:1px solid #1E293B;border-radius:14px;padding:10px;text-align:center}
+  .mtst b{display:block;font-size:20px;color:#fff}.mtst em{font-style:normal;font-size:13px;color:#64748B}.mtst small{font-size:11.5px;color:#94A3B8}
+  .mtplay{width:100%;border:0;border-radius:14px;padding:15px 16px;display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:16px;color:#042F2E;background:#2DD4BF;cursor:pointer}
+  .mtplay span{font-weight:700;font-size:13.5px;opacity:.75}.mtplay.done{background:#1E293B;color:#5EEAD4}.mtplay:active{opacity:.85}
+  .mtlist{display:grid;gap:8px}.mtrow{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:1px solid var(--line);background:var(--card,var(--bg));border-radius:16px;padding:13px 14px;cursor:pointer;color:inherit}
+  .mti{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-weight:900;font-size:17px;background:#0F172A;color:#2DD4BF}
+  .mtx{flex:1}.mtx b{display:block;font-size:15.5px}.mtx small{color:var(--muted);font-size:12.5px}
+  .shero.mt{background:linear-gradient(135deg,#0F766E,#1D4ED8 60%,#7C3AED)}
+  .mtbar{display:flex;gap:6px;margin:10px 0}.mtbar i{flex:1;height:8px;border-radius:9px;background:var(--line)}.mtbar i.ok{background:#22C55E}.mtbar i.no{background:#F59E0B}.mtbar i.cur{background:var(--accent)}
+  .mtq .mtsk{font-size:12.5px;font-weight:700;color:var(--muted);margin-bottom:8px}.mtq .mtt{font-size:17px;line-height:1.55;margin-bottom:10px}
+  .mtops{display:grid;gap:8px;margin-top:8px}.mto{display:flex;gap:10px;align-items:flex-start;text-align:left;border:2px solid var(--line);background:var(--bg);border-radius:14px;padding:11px 12px;font-size:15.5px;cursor:pointer;color:inherit}
+  .mto b{flex:none;width:26px;height:26px;border-radius:8px;background:var(--line);display:grid;place-items:center;font-size:13px}
+  .mto.ok{border-color:#22C55E;background:rgba(34,197,94,.12)}.mto.ok b{background:#22C55E;color:#fff}.mto.no{border-color:#F59E0B;background:rgba(245,158,11,.1);opacity:.75}
+  .mth{margin-top:10px;padding:10px 12px;border-radius:12px;background:rgba(59,130,246,.1);border-left:4px solid #3B82F6;font-size:15px;line-height:1.5}.mth b{display:block;font-size:13px;margin-bottom:2px}
+  .mtw{color:#B45309;margin-top:10px}.mtwhy{margin-top:12px;display:grid;gap:8px}.mtsol{margin-top:12px;padding:12px;border-radius:14px;background:rgba(59,130,246,.08);line-height:1.55}.mtsol.ok{background:rgba(34,197,94,.1)}
+  .mttree{display:grid;gap:12px}.mtbr{display:grid;grid-template-columns:28px 1fr auto;gap:2px 8px;align-items:center}.mtbr span{font-size:20px;grid-row:span 2}.mtbr em{font-style:normal;font-size:12.5px;color:var(--muted)}
+  .mtbr i{grid-column:2/4;height:8px;border-radius:9px;background:var(--line);overflow:hidden}.mtbr u{display:block;height:100%;background:linear-gradient(90deg,#22C55E,#10B981)}
+  .sect.s4{grid-template-columns:repeat(4,1fr)}.sect.s4 button{font-size:12px;padding:7px 2px}
+  .sect button[data-sect="mt"].on{background:#0F172A;color:#2DD4BF}
   .sect em.paid{background:linear-gradient(90deg,#FF5FA2,#7C5CFF);color:#fff}
   .sect button[data-sect="pro"].on{background:linear-gradient(120deg,#FF5FA2,#7C5CFF 55%,#22D3EE);color:#fff}
   :root.th-pro{--page:#120B2E;--bg:rgba(36,24,84,.78);--bg2:rgba(255,255,255,.07);--text:#F4F0FF;--hint:#B9AEE6;
@@ -1295,8 +1319,9 @@ function render() {
   const pro = inPro(); document.documentElement.classList.toggle("th-pro", pro);
   if (route.v !== "natijalar") { const rb = document.getElementById("rbg"); if (rb) rb.remove(); clearInterval(window._rsl); }
   FX.set(route.v === "game" || route.v === "dnk" || (route.v === "natijalar" && (DATA.results_bg || []).length) || (route.v === "exam" && !(ct && ct.theme === "space")) ? "off" : (ct && ct.theme === "space") || pro ? "space" : "soft");
-  (({pro_map: viewProMap, pro_level: viewProLevel, pro_dars: viewProDars, pro_yozma: viewProYozma, pro_lock: viewProLock, pro_home: viewPro, en_lock: viewEnLock, en_home: viewEnglish, lab: viewLab, premium: viewPremium, testlar: viewTests, biz: viewAbout, aloqa: viewContact, kurslar: viewCourses, natijalar: viewResults, dnk: viewDnk, game: viewGame, home: viewHome, section: viewSection, chapter: viewChapter, intro: viewIntro, exam: viewExam, review: viewReview, rating: viewRating, me: viewMe, en_topics: viewEnTopics, en_topic: viewEnTopic, en_learn: viewEnLearn, en_quiz: viewEnQuiz, en_rc: viewEnRC, en_rcu: viewEnRCU, en_rcp: viewEnRCP, en_jv: viewEnJV, pro_lugat: viewProLugat, rcrating: viewRcRating, staff: viewStaff, prorating: viewProRating})[enLocked() ? "en_lock" : proLocked() ? "pro_lock" : route.v === "home" && store.get("sect", "sci") === "en" ? "en_home"
+  (({pro_map: viewProMap, pro_level: viewProLevel, pro_dars: viewProDars, pro_yozma: viewProYozma, pro_lock: viewProLock, pro_home: viewPro, mt_home: viewMath, mt_lock: viewMtLock, mt_daily: viewMtDaily, mt_tree: viewMtTree, en_lock: viewEnLock, en_home: viewEnglish, lab: viewLab, premium: viewPremium, testlar: viewTests, biz: viewAbout, aloqa: viewContact, kurslar: viewCourses, natijalar: viewResults, dnk: viewDnk, game: viewGame, home: viewHome, section: viewSection, chapter: viewChapter, intro: viewIntro, exam: viewExam, review: viewReview, rating: viewRating, me: viewMe, en_topics: viewEnTopics, en_topic: viewEnTopic, en_learn: viewEnLearn, en_quiz: viewEnQuiz, en_rc: viewEnRC, en_rcu: viewEnRCU, en_rcp: viewEnRCP, en_jv: viewEnJV, pro_lugat: viewProLugat, rcrating: viewRcRating, staff: viewStaff, prorating: viewProRating})[enLocked() ? "en_lock" : proLocked() ? "pro_lock" : mtLocked() ? "mt_lock" : route.v === "home" && store.get("sect", "sci") === "en" ? "en_home"
     : route.v === "home" && store.get("sect", "sci") === "pro" ? "pro_home"
+    : route.v === "home" && store.get("sect", "sci") === "mt" ? "mt_home"
     : route.v === "section" && GAME_KINDS.includes(route.k) ? "pro_map" : route.v === "chapter" && GAME_KINDS.includes(route.k) ? "pro_level" : route.v] || viewEnglish)();
 }
 
@@ -1504,7 +1529,7 @@ function viewHome() {
 const stile = (k, ico, c, t, d) => `<button class="stile" style="--c:${c}" data-go2="${k}"><span class="ico">${ico}</span><b>${esc(t)}</b><small>${esc(d)}</small><span class="go">Ochish →</span></button>`;
 function goPage(k) {
   if (k === "staff") { go("staff"); return; }
-  if (k === "en" || k === "sci" || k === "pro") { store.set("sect", k); history_ = []; route = {v: "home"}; render(); window.scrollTo({top: 0}); return; }
+  if (k === "en" || k === "sci" || k === "pro" || k === "mt") { store.set("sect", k); history_ = []; route = {v: "home"}; render(); window.scrollTo({top: 0}); return; }
   if (k === "mock") return go("section", {k: "mock"});
   if (k === "game") return go("game");
   go(k);
@@ -3894,8 +3919,9 @@ function enHeader(title) {
 }
 const sectSwitch = () => {
   const s = store.get("sect", "sci");
-  return `<div class="sect s3" role="tablist"><button role="tab" data-sect="sci" class="${s === "sci" ? "on" : ""}">🔬 Tabiiy fan</button>
+  return `<div class="sect s3 s4" role="tablist"><button role="tab" data-sect="sci" class="${s === "sci" ? "on" : ""}">🔬 Tabiiy fan</button>
     <button role="tab" data-sect="en" class="${s === "en" ? "on" : ""}">🇬🇧 Ingliz tili <em>bepul</em></button>
+    <button role="tab" data-sect="mt" class="${s === "mt" ? "on" : ""}">🧮 Matematika <em class="paid">kodli</em></button>
     <button role="tab" data-sect="pro" class="${s === "pro" ? "on" : ""}">💎 Pro kurs <em class="paid">pullik</em></button></div>`;
 };
 function bindChrome() {
@@ -4145,13 +4171,34 @@ const PRO = {
   mockpro: {name: "MOCK PRO EXAM", ico: "🏆", d: "Imtihon formatidagi kuchaytirilgan sinov", g: "linear-gradient(135deg,#FFB020,#FF4D6D)"},
   en4:     {name: "4-sinf Ingliz tili", ico: "🧒", d: "Unitlar: qoida va topshiriqlar → test → vocabulary", g: "linear-gradient(135deg,#FF8A3D,#FF5FA2)"},
   en5:     {name: "5-sinf Ingliz tili", ico: "🇬🇧", d: "Unitlar: matn → yozma → test → vocabulary", g: "linear-gradient(135deg,#1E4FA8,#22D3EE)"},
+  mt3:     {name: "3-sinf Matematika", ico: "🧮", d: "Mavzu va topshiriqlar → yozma → test", g: "linear-gradient(135deg,#F59E0B,#EF4444)"},
+  mt4:     {name: "4-sinf Matematika", ico: "🏅", d: "Prezident maktabiga tayyorlov: mavzu → topshiriq → test", g: "linear-gradient(135deg,#10B981,#3B82F6)"},
   en6:     {name: "6-sinf Ingliz tili", ico: "🎓", d: "Unitlar: matn → yozma → test → vocabulary", g: "linear-gradient(135deg,#0E9F6E,#7C5CFF)"},
 };
 const isPaidTest = code => { const t = DATA && DATA.open.find(x => x.code === code); return !!(t && PAID.includes(t.kind)); };
 const inPro = () => (route.v === "home" && store.get("sect", "sci") === "pro") ||
-  (["section", "chapter", "pro_dars", "pro_yozma"].includes(route.v) && PAID.includes(route.k)) || (route.v === "prorating" && route.g !== "en") ||
+  (["section", "chapter", "pro_dars", "pro_yozma"].includes(route.v) && PAID.includes(route.k)) || (route.v === "prorating" && route.g !== "en" && route.g !== "mt") ||
   (["intro", "exam", "review"].includes(route.v) && isPaidTest(route.code));
 const proLocked = () => inPro() && !store.get("pro:ok", false) && !isTeacher();
+const inMt = () => (route.v === "home" && store.get("sect", "sci") === "mt") || String(route.v).startsWith("mt_") ||
+  (["section", "chapter", "pro_dars", "pro_yozma"].includes(route.v) && MT_KINDS.includes(route.k)) || (route.v === "prorating" && route.g === "mt");
+const mtLocked = () => inMt() && !isTeacher() && DATA.mtpin !== "open" && store.get("mt:ok", "") !== (DATA.mtpin || "-");
+function viewMtLock() {
+  const has = !!DATA.mtpin;
+  $app.innerHTML = `${enHeader("Matematika")}${sectSwitch()}
+    <div class="card enfin prolock"><div class="big">🧮</div><h2>Matematika</h2>
+      ${has ? `<p>Kirish uchun ustoz bergan kodni kiriting.</p>
+      <input class="qin" id="mtpin" type="password" inputmode="numeric" autocomplete="off" maxlength="8" placeholder="••••">
+      <div class="qres bad" id="mtbad" style="display:none">❌ Kod noto'g'ri</div>
+      <button class="scta wide" id="mtok">Kirish</button>` : `<p>Bo'lim tez orada ochiladi.</p>`}</div>`;
+  bindChrome(); if (!has) return;
+  const inp = document.getElementById("mtpin"), ok = () => {
+    if (pinHash(inp.value.trim()) === DATA.mtpin) { haptic("success"); store.set("mt:ok", DATA.mtpin); render(); }
+    else { haptic("error"); document.getElementById("mtbad").style.display = ""; inp.value = ""; inp.focus(); }
+  };
+  document.getElementById("mtok").onclick = ok; inp.onkeydown = e => { if (e.key === "Enter") ok(); };
+  setTimeout(() => inp.focus(), 80);
+}
 function viewProLock() {
   $app.innerHTML = `${enHeader("💎 Pro kurs — pullik bo'lim")}${sectSwitch()}
     <div class="card enfin prolock"><div class="big">💎</div><h2>Pro kurs</h2>
@@ -4169,7 +4216,7 @@ function viewProLock() {
   setTimeout(() => inp.focus(), 80);
 }
 function viewProRating() {
-  const EG = route.g === "en", R = (EG ? DATA.enrating : DATA.prorating) || [], me = R.findIndex(r => r[0] === myHash);
+  const EG = route.g === "en", MG = route.g === "mt", R = (EG ? DATA.enrating : MG ? DATA.mtrating : DATA.prorating) || [], me = R.findIndex(r => r[0] === myHash);
   const open = route.open ?? (me >= 0 ? me : -1);
   // Har bob uchun: hozir qayerda va qaysi bosqichdan necha ball
   const bobLine = (key, B) => {
@@ -4186,7 +4233,7 @@ function viewProRating() {
         <div class="${B.t.length ? "ok" : ""}"><i>📝</i><b>${tsum}</b><small>Testlar</small></div>${EN_KINDS.includes(k) ? `<div class="${B.l ? "ok" : ""}"><i>🔤</i><b>${B.l ? 10 : 0}</b><small>Vocabulary</small></div>` : ""}</div>
       ${B.t.length ? `<div class="prts">${B.t.map(t => `<span>${esc(t[0])}<b>${t[1]}/${t[2]}</b></span>`).join("")}</div>` : ""}</div>`;
   };
-  $app.innerHTML = `<div class="titlebar"><div class="badge" style="font-size:22px">🏆</div><h1>${EG ? "Ingliz tili reytingi" : "Pro reyting"}</h1></div>
+  $app.innerHTML = `<div class="titlebar"><div class="badge" style="font-size:22px">🏆</div><h1>${EG ? "Ingliz tili reytingi" : MG ? "Matematika reytingi" : "Pro reyting"}</h1></div>
     <div class="card" style="margin-top:12px"><p class="meta" style="margin:0">Ball: 📖 mavzu matni va topshiriqlar — <b>10</b> · ✍️ yozma ish — olgan ball · 📝 har bir test — to'g'ri javoblar soni${EG ? " · 🔤 vocabulary — <b>10</b>" : ""}.
       🔁 Qayta ishlab oshirish mumkin — <b>eng yaxshi natija</b> hisoblanadi. <b>O'quvchini bosing — qayerdan necha ball olgani va qayerga yetgani ochiladi.</b></p></div>
     ${!AUTH ? `<div class="tip">⚠️ Ilova botga ulanmagan — bosqichlaringiz reytingga tushmayapti. Botdagi pastki <b>«📝 Testlar»</b> tugmasi orqali qayta kiring.</div>` : ""}
@@ -4242,9 +4289,149 @@ function viewPro() {
   document.getElementById("prr").onclick = () => { haptic("sel"); go("prorating"); };
 }
 
+// ================= 🧮 Matematika (bepul): boblar + kunlik mantiq =================
+const MT_SK = {1: ["🔍", "O'xshashlikni topish"], 2: ["🧭", "Yo'lni topish"], 3: ["🎯", "Keraklisini tanlash"],
+  4: ["⚖️", "Dalilni baholash"], 5: ["✅", "Xulosani baholash"], 6: ["🕵️", "Xatoni topish"], 7: ["🧩", "Mantiqiy tahlil"], m: ["🔢", "Matematika"]};
+const MT_SEC = {math: "🔢 Matematika", ps: "🧩 Muammo yechish", ct: "🧠 Tanqidiy fikrlash"};
+let MTB = null, MTB_L = null;
+async function loadMtBank() {
+  if (MTB) return MTB; if (!DATA.mtbank) return null;
+  MTB_L = MTB_L || fetch(`mt/bank.json?v=${DATA.mtbank}`).then(r => r.ok ? r.json() : null).catch(() => null);
+  const d = await MTB_L; MTB_L = null; if (!d) return null;
+  MTB = (d.q || []).filter(q => q.st !== "draft" && (q.opts || []).length >= 2); return MTB;
+}
+const mtToday = () => { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
+const mtSkOf = q => q.sec === "math" ? "m" : String(q.sk || "m");
+const mtAcc = sk => { const a = (store.get("mt:sk", {})[sk] || [0, 0]); return a[1] ? a[0] / a[1] : .5; };
+function mtWeek() { const ds = store.get("mt:days", []), now = Date.now(); return ds.filter(d => now - new Date(d).getTime() < 7 * 864e5).length; }
+function mtPick(pool, n, sec, used) {
+  // zaif ko'nikma ko'proq; ko'rilmaganlar avval
+  const seen = store.get("mt:seen", {});
+  const c = pool.filter(q => (!sec || sec.includes(q.sec)) && !used.has(q.id));
+  c.sort((a, b) => ((seen[a.id] || 0) - (seen[b.id] || 0)) || (mtAcc(mtSkOf(a)) - mtAcc(mtSkOf(b))) || (Math.random() - .5));
+  const out = c.slice(0, n); out.forEach(q => used.add(q.id)); return out;
+}
+function mtBuild(mode) {
+  const B = MTB || [], used = new Set(), err = store.get("mt:err", []), now = Date.now();
+  let ids = [];
+  if (mode === "diag") {
+    for (let k = 1; k <= 7; k++) ids.push(...mtPick(B.filter(q => String(q.sk) === String(k) && q.sec !== "math"), 2, null, used).map(q => q.id));
+  } else {
+    // xatolar daftari: muddati kelgan ko'nikmadan boshqa savol
+    err.filter(e => e.due <= now).slice(0, 2).forEach(e => { const q = mtPick(B.filter(x => mtSkOf(x) === e.sk), 1, null, used)[0]; if (q) ids.push(q.id); });
+    const need = {math: 2, ps: 2, ct: 1};
+    ids.forEach(id => { const q = B.find(x => x.id === id); if (q && need[q.sec] > 0) need[q.sec]--; });
+    for (const sec of ["math", "ps", "ct"]) ids.push(...mtPick(B, need[sec], [sec], used).map(q => q.id));
+    if (ids.length < 5) ids.push(...mtPick(B, 5 - ids.length, null, used).map(q => q.id));
+    ids = ids.slice(0, 5);
+  }
+  const ses = {mode, day: mtToday(), ids, i: 0, res: []};
+  store.set("mt:ses", ses); return ses;
+}
+function mtRecord(q, pts, first) {
+  const sk = mtSkOf(q), S = store.get("mt:sk", {}); S[sk] = S[sk] || [0, 0]; S[sk][1]++; if (pts > 0) S[sk][0]++; store.set("mt:sk", S);
+  const seen = store.get("mt:seen", {}); seen[q.id] = Date.now(); store.set("mt:seen", seen);
+  store.set("mt:xp", store.get("mt:xp", 0) + pts);
+  let err = store.get("mt:err", []); const i = err.findIndex(e => e.sk === sk), STEP = [2, 7, 21];
+  if (!first) { if (i >= 0) { err[i].st = 0; err[i].due = Date.now() + 2 * 864e5; } else err.push({sk, st: 0, due: Date.now() + 2 * 864e5}); }
+  else if (i >= 0 && err[i].due <= Date.now()) { err[i].st++; if (err[i].st >= STEP.length) err.splice(i, 1); else err[i].due = Date.now() + STEP[err[i].st] * 864e5; }
+  store.set("mt:err", err);
+}
+function viewMath() {
+  const xp = store.get("mt:xp", 0), wk = mtWeek(), ses = store.get("mt:ses", null), today = mtToday();
+  const doneToday = ses && ses.mode === "day" && ses.day === today && ses.i >= ses.ids.length;
+  const S = store.get("mt:sk", {}), vals = Object.values(S), solved = vals.reduce((a, x) => a + x[0], 0), tot = vals.reduce((a, x) => a + x[1], 0);
+  const acc = tot ? Math.round(100 * solved / tot) : 0;
+  const row = (k, ico, t, sub) => `<button class="mtrow" data-mt="${k}"><span class="mti">${ico}</span><span class="mtx"><b>${t}</b><small>${sub}</small></span><span class="pgo">›</span></button>`;
+  const kk = k => { const L = levels(k), r = L.filter(l => l.list.length).length; return r ? `${L.filter(l => l.complete).length} / ${r} mavzu tugatilgan` : "Mavzular tez orada"; };
+  $app.innerHTML = `${enHeader("Matematika")}${sectSwitch()}
+    <section class="mthero">
+      <div class="mthd"><div><span class="mtey">PREZIDENT MAKTABIGA TAYYORLOV</span><h2>Matematika va mantiq</h2></div>
+        <div class="mtring" style="--p:${acc}"><b>${tot ? acc + "%" : "—"}</b><small>aniqlik</small></div></div>
+      <div class="mtst"><div><b>${wk}<em>/5</em></b><small>bu hafta</small></div><div><b>${solved}</b><small>yechilgan</small></div><div><b>${xp}</b><small>ball</small></div></div>
+      <button class="mtplay ${doneToday ? "done" : ""}" id="mtGo">${!DATA.mtbank ? "Tez orada" : doneToday ? "✓ Bugungi mashq bajarildi" : "Bugungi mashq · 5 savol"}<span>${!DATA.mtbank || doneToday ? "" : "~10 daq ›"}</span></button>
+    </section>
+    <div class="mtlist">
+      ${row("mt4", "4", "4-sinf", kk("mt4"))}
+      ${row("mt3", "3", "3-sinf", kk("mt3"))}
+      ${DATA.mtbank && !store.get("mt:diag", null) ? row("diag", "◎", "Diagnostika", "14 savol · kuchli va zaif tomonlar") : ""}
+      ${row("tree", "↗", "Ko'nikmalar", "7 ko'nikma bo'yicha o'sish")}
+      ${row("rat", "★", "Reyting", (DATA.mtrating || []).length ? `${DATA.mtrating.length} o'quvchi` : "Mavzular bo'yicha ball")}
+    </div>`;
+  bindChrome();
+  document.getElementById("mtGo").onclick = () => { if (!DATA.mtbank) return toast("Savollar tez orada"); haptic("sel"); go("mt_daily", {m: "day"}); };
+  $app.querySelectorAll("[data-mt]").forEach(b => b.onclick = () => { haptic("sel"); const k = b.dataset.mt;
+    k === "tree" ? go("mt_tree") : k === "diag" ? go("mt_daily", {m: "diag"}) : k === "rat" ? go("prorating", {g: "mt"}) : go("section", {k}); });
+}
+function mtTxt(t) { return esc(t || "").replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\n/g, "<br>"); }
+function viewMtDaily() {
+  if (!MTB) { $app.innerHTML = `<div class="card"><div class="empty">${T("loading")}</div></div>`; loadMtBank().then(b => { if (route.v === "mt_daily") b ? render() : ($app.innerHTML = `<div class="card"><div class="empty">Savollar hali yuklanmagan 🙂</div></div>`); }); return; }
+  const mode = route.m || "day";
+  let ses = store.get("mt:ses", null);
+  if (!ses || ses.mode !== mode || (mode === "day" && ses.day !== mtToday())) ses = mtBuild(mode);
+  if (!ses.ids.length) { $app.innerHTML = `<div class="card"><div class="empty">Bu bo'lim uchun savollar hali yetarli emas 🙂</div></div>`; return; }
+  if (ses.i >= ses.ids.length) return mtFinish(ses);
+  const q = MTB.find(x => x.id === ses.ids[ses.i]); if (!q) { ses.i++; store.set("mt:ses", ses); return viewMtDaily(); }
+  const st = route.st || (route.st = {picked: [], hints: 0, phase: "ask", why: null});
+  const L = "ABCDE", sk = MT_SK[mtSkOf(q)] || MT_SK.m;
+  const ok = st.picked.includes(q.a);
+  const pts = !ok ? 0 : st.hints === 0 ? 3 : st.hints === 1 ? 2 : 1;
+  $app.innerHTML = `<div class="titlebar"><div class="badge" style="font-size:20px">${mode === "diag" ? "🧭" : "🧮"}</div><h1>${mode === "diag" ? "Boshlang'ich sinov" : "Bugungi savollar"}</h1></div>
+    <div class="mtbar">${ses.ids.map((_, i) => `<i class="${i < ses.i ? (ses.res[i] > 0 ? "ok" : "no") : i === ses.i ? "cur" : ""}"></i>`).join("")}</div>
+    <div class="card mtq"><div class="mtsk">${sk[0]} ${esc(sk[1])} · ${MT_SEC[q.sec] || ""} ${"⭐".repeat(q.lvl || 1)}</div>
+      <div class="mtt">${mtTxt(q.q)}</div>${q.img ? `<img class="qimg" src="mt/${esc(q.img)}" alt="">` : ""}
+      <div class="mtops">${q.opts.map((o, i) => { const p = st.picked.includes(i), cls = p ? (i === q.a ? "ok" : "no") : st.phase === "sol" && i === q.a ? "ok" : "";
+        return `<button class="mto ${cls}" data-o="${i}" ${p || st.phase !== "ask" ? "disabled" : ""}><b>${L[i]}</b><span>${mtTxt(o)}</span></button>`; }).join("")}</div>
+      ${q.hints && st.hints ? q.hints.slice(0, st.hints).map((h, i) => `<div class="mth"><b>💡 ${i + 1}-maslahat</b>${mtTxt(h)}</div>`).join("") : ""}
+      ${st.phase === "ask" && st.picked.length && !ok ? `<p class="meta mtw">🤔 Hali emas — maslahatni o'qib, yana urinib ko'r!</p>` : ""}
+      ${st.phase === "why" ? `<div class="mtwhy"><b>👏 To'g'ri! Qayerdan bilding?</b>${(q.reasons || []).map((r, i) => `<button class="mto" data-w="${i}"><span>${mtTxt(r)}</span></button>`).join("")}</div>` : ""}
+      ${st.phase === "sol" ? `<div class="mtsol ${ok ? "ok" : ""}"><b>${ok ? (st.hints ? `🌱 Zo'r — o'zing topding! +${pts} ball` : `🎉 Ajoyib! +${pts} ball`) : "📘 Keling, birga ko'rib chiqamiz"}</b>
+        ${st.why != null && q.reasons ? `<p>${st.why === q.r ? "✅ Mulohazang ham to'g'ri!" : `💭 Eng aniq sabab: ${mtTxt(q.reasons[q.r])}`}</p>` : ""}
+        ${!ok && q.why && st.picked.length ? `<p>${st.picked.filter(i => i !== q.a && q.why[i]).map(i => `${L[i]}) ${mtTxt(q.why[i])}`).join("<br>")}</p>` : ""}
+        <p><b>Yechim:</b> ${mtTxt(q.sol)}</p>
+        <button class="scta wide" id="mtNext">${ses.i + 1 < ses.ids.length ? "Keyingi savol ›" : "Yakunlash ✦"}</button></div>` : ""}
+    </div>`;
+  $app.querySelectorAll("[data-o]").forEach(b => b.onclick = () => {
+    const i = +b.dataset.o; st.picked.push(i);
+    if (i === q.a) { haptic("success"); st.phase = st.hints === 0 && (q.reasons || []).length ? "why" : "sol"; }
+    else { haptic("error"); if (st.hints < Math.min(3, (q.hints || []).length)) st.hints++; else st.phase = "sol"; }
+    viewMtDaily();
+  });
+  $app.querySelectorAll("[data-w]").forEach(b => b.onclick = () => { haptic("sel"); st.why = +b.dataset.w; st.phase = "sol"; viewMtDaily(); });
+  const nx = document.getElementById("mtNext");
+  if (nx) nx.onclick = () => { haptic("sel"); mtRecord(q, pts, ok && st.hints === 0); ses.res[ses.i] = pts; ses.i++; store.set("mt:ses", ses); route.st = null; viewMtDaily(); window.scrollTo({top: 0}); };
+}
+function mtFinish(ses) {
+  const days = store.get("mt:days", []); if (ses.mode === "day" && !days.includes(ses.day)) { days.push(ses.day); store.set("mt:days", days.slice(-60)); }
+  const got = ses.res.reduce((a, x) => a + (x || 0), 0), okN = ses.res.filter(x => x > 0).length;
+  let extra = "";
+  if (ses.mode === "diag") {
+    store.set("mt:diag", Date.now());
+    const by = {}; ses.ids.forEach((id, i) => { const q = MTB.find(x => x.id === id); if (!q) return; const k = mtSkOf(q); by[k] = by[k] || [0, 0]; by[k][1]++; if (ses.res[i] === 3) by[k][0]++; });
+    const strong = Object.keys(by).filter(k => by[k][0] / by[k][1] >= .5), grow = Object.keys(by).filter(k => by[k][0] / by[k][1] < .5);
+    extra = `${strong.length ? `<p><b>💪 Kuchli tomonlaring:</b><br>${strong.map(k => MT_SK[k][0] + " " + MT_SK[k][1]).join("<br>")}</p>` : ""}
+      ${grow.length ? `<p><b>🌱 Birga o'stiramiz:</b><br>${grow.map(k => MT_SK[k][0] + " " + MT_SK[k][1]).join("<br>")}</p>` : ""}
+      <p class="meta">Kunlik savollar shu yo'nalishlarga ko'proq e'tibor beradi.</p>`;
+  }
+  confetti();
+  $app.innerHTML = `<div class="card enfin"><div class="big">${ses.mode === "diag" ? "🧭" : "🌟"}</div><h2>${ses.mode === "diag" ? "Sinov tugadi!" : "Bugungi mashq bajarildi!"}</h2>
+    <p>${okN} / ${ses.ids.length} savolni yechding${ses.mode === "day" ? ` · +${got} ball` : ""}. Bu hafta: <b>${mtWeek()}/5</b> kun.</p>${extra}
+    <button class="scta wide" id="mtHome">🏠 Matematika bo'limiga</button><button class="scta ghost wide" id="mtT">🌳 Ko'nikmalarim</button></div>`;
+  document.getElementById("mtHome").onclick = () => { store.set("sect", "mt"); history_ = []; route = {v: "home"}; render(); };
+  document.getElementById("mtT").onclick = () => go("mt_tree");
+}
+function viewMtTree() {
+  const S = store.get("mt:sk", {});
+  $app.innerHTML = `<div class="titlebar"><div class="badge" style="font-size:22px">🌳</div><h1>Ko'nikmalar daraxti</h1></div>
+    <div class="card"><p class="meta" style="margin:0">Har bir shox — bitta ko'nikma. Shu turdagi masala yechilgan sari o'sadi 🌱 Faqat o'zingning o'sishing ko'rinadi.</p></div>
+    <div class="card mttree">${["m", "1", "2", "3", "4", "5", "6", "7"].map(k => { const a = S[k] || [0, 0], lv = a[0] >= 30 ? 4 : a[0] >= 15 ? 3 : a[0] >= 6 ? 2 : a[0] >= 1 ? 1 : 0;
+      return `<div class="mtbr"><span>${MT_SK[k][0]}</span><b>${esc(MT_SK[k][1])}</b><em>${["🌰", "🌱", "🌿", "🌳", "🌳✨"][lv]} ${a[0]} ta</em><i><u style="width:${Math.min(100, a[0] / 30 * 100)}%"></u></i></div>`; }).join("")}</div>`;
+}
+
 // ================= 🎮 Pro kurs: bosqichma-bosqich (o'yindagidek) =================
 // Har bob = level: 📖 mavzu matni → ✍️ yozma ish → 📝 test. Oldingisini tugatmaguncha keyingisi ochilmaydi.
-const GAME_KINDS = ["kurs5", "kurs6", "en4", "en5", "en6"];
+const GAME_KINDS = ["kurs5", "kurs6", "en4", "en5", "en6", "mt3", "mt4"];
+const MT_KINDS = ["mt3", "mt4"];
 const EN_KINDS = ["en4", "en5", "en6"];
 const STAGES = [["dars", "📖", "Mavzu matni", "O'qing va tushunib oling"], ["yozma", "✍️", "Yozma ish", "Savollarga o'z so'zingiz bilan javob bering"],
   ["test", "📝", "Test", "Bilimingizni sinang"], ["lugat", "🔤", "Vocabulary", "So'zlarni yodlang — viktorinani xatosiz ishlang"]];
@@ -4830,7 +5017,8 @@ function whereLabel() {
   if (r.v === "chapter" || r.v === "section") return (PAID.includes(r.k) ? "💎 " : "📚 ") + (r.k || "") + (r.b ? ` ${r.b}-bob` : "");
   if (String(r.v).startsWith("en_rc")) return "📘 Reading Challenge" + (r.t ? " " + r.t.replace("rc1-", "unit ").replace("-p", " · bosqich ") : "");
   if (String(r.v).startsWith("en_")) return "🇬🇧 Ingliz tili";
-  if (r.v === "home") return ({sci: "🏠 Tabiiy fan", en: "🇬🇧 Ingliz tili", pro: "💎 Pro kurs"})[store.get("sect", "sci")];
+  if (String(r.v).startsWith("mt_")) return "🧮 Matematika · kunlik mantiq";
+  if (r.v === "home") return ({sci: "🏠 Tabiiy fan", en: "🇬🇧 Ingliz tili", pro: "💎 Pro kurs", mt: "🧮 Matematika"})[store.get("sect", "sci")];
   return "📱 " + r.v;
 }
 let PING_AT = 0;
