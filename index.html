@@ -861,7 +861,7 @@
   .yf{display:block;margin:0 0 8px}.yf > span:first-child{display:block;font-size:12.5px;color:var(--hint);font-weight:700;margin-bottom:3px}
   .yf textarea,.yf input{width:100%;border:1.5px solid var(--line);background:rgba(255,255,255,.06);color:var(--text);border-radius:12px;padding:8px 10px;font:inherit}
   .yf textarea{min-height:52px;resize:vertical}
-  .ypick{display:flex;flex-wrap:wrap;gap:6px}.ypick.long{flex-direction:column}.ypick.long button{text-align:left;font-weight:600;padding:9px 11px;line-height:1.35}.ypick button{min-width:0;overflow-wrap:anywhere}.ypick button{flex:1;border:1px solid var(--line);background:var(--bg2);color:var(--text);border-radius:10px;padding:8px;font-weight:700;cursor:pointer}
+  .enrule .enh{margin:0 0 6px;font:800 19px/1.3 var(--display);color:var(--accent,#1E4FA8)}.enrule .entext{font-size:16.5px;line-height:1.7;margin:8px 0}.ypick{display:flex;flex-wrap:wrap;gap:6px}.ypick.long{flex-direction:column}.ypick.long button{text-align:left;font-weight:600;padding:9px 11px;line-height:1.35}.ypick button{min-width:0;overflow-wrap:anywhere}.ypick:not(.long) button{flex:1 1 auto;min-width:fit-content;overflow-wrap:normal;word-break:keep-all}.ypick button{flex:1;border:1px solid var(--line);background:var(--bg2);color:var(--text);border-radius:10px;padding:8px;font-weight:700;cursor:pointer}
   .ypick button.on{background:linear-gradient(135deg,#FF5FA2,#7C5CFF);color:#fff;border-color:transparent}
   .yf.ok input,.yf.ok textarea{border-color:#1F9D6B!important;background:rgba(61,220,132,.12)!important}
    .yf.mid input,.yf.mid textarea{border-color:#E0A21E!important;background:rgba(255,176,32,.13)!important}
@@ -4322,7 +4322,7 @@ function viewProLevel() {
     <div class="gstars">${l.list.length ? l.list.map(s => `<span class="${l.done[s] ? "on" : ""}">★</span>`).join("") : ""}</div>
     ${bobNz(k, b).map(nzCard).join("")}
     ${l.complete ? `<div class="gwin">👑 Bob to'liq yakunlandi! Keyingi bob ochildi.</div>` : ""}
-    <div class="gsteps">${STAGES.filter(([s]) => EN_KINDS.includes(k) ? s !== "yozma" || l.has.yozma : s !== "lugat").map(([s, ico, t, d]) => EN_KINDS.includes(k) && s === "dars" ? [s, ico, "Qoida va topshiriqlar", "Qoidani o'qing va topshiriqlarni bajaring (70%)"] : [s, ico, t, d]).map(([s, ico, t, d], i) => {
+    <div class="gsteps">${STAGES.filter(([s]) => EN_KINDS.includes(k) ? s !== "yozma" || l.has.yozma : s !== "lugat").map(([s, ico, t, d]) => EN_KINDS.includes(k) && s === "dars" ? (k === "en5" ? [s, ico, "Matn va topshiriqlar", "Matnni o'qing va topshiriqlarni bajaring (70%)"] : [s, ico, "Qoida va topshiriqlar", "Qoidani o'qing va topshiriqlarni bajaring (70%)"]) : [s, ico, t, d]).map(([s, ico, t, d], i) => {
       const has = l.has[s], st = !has ? "soon" : l.done[s] ? "done" : l.unlocked[s] ? "cur" : "lock";
       return `<button class="gstep ${st}" data-s="${s}"><span class="gn">${st === "done" ? "✓" : st === "lock" ? "🔒" : ico}</span>
         <span class="gt"><small>${i + 1}-bosqich</small><b>${t}</b><em>${st === "soon" ? "Ustoz hali joylamagan" : st === "lock" ? "Oldingi bosqichni bajaring" : st === "done" ? "Bajarildi ⭐" : d}</em></span>
@@ -4435,10 +4435,11 @@ async function viewProDars() {
   if (!d) { $app.innerHTML = `<div class="card"><div class="empty">${T("load_fail")}</div></div>`; return; }
   if (d.ex && d.ex.length) {             // 🇬🇧 qoida (sahifalar) + avtomatik tekshiriladigan topshiriqlar
     const name = ((DATA.chapters[k] || []).find(x => x[0] === b) || [])[1] || `Unit ${b}`;
-    viewYozma2(d, k, b, {st: "dars", pill: "📖 1-bosqich · Qoida va topshiriqlar", title: "✍️ Topshiriqlar",
+    const rd = d.mode === "read";
+    viewYozma2(d, k, b, {st: "dars", pill: rd ? "📖 1-bosqich · Matn va topshiriqlar" : "📖 1-bosqich · Qoida va topshiriqlar", title: "✍️ Topshiriqlar",
       pre: `<div class="titlebar" style="--c:#1E4FA8"><div class="badge">${b}</div><div><div class="meta">${esc(PRO[k].name)}</div><h1>${esc(name.replace(/^Unit \d+ · /, ""))}</h1></div></div>
-        <div class="card enrule">${(d.b || []).map(x => x.img ? `<img class="qimg rimg" src="${limg(k, b, x.img)}" alt="" loading="lazy">` : x.t ? `<p>${esc(x.t)}</p>` : "").join("")}
-        <p class="meta" style="margin:8px 0 0">📖 Qoidani diqqat bilan o'qing, keyin pastdagi topshiriqlarni bajaring. 70% to'plasangiz — 📝 test ochiladi.</p></div>`});
+        <div class="card enrule">${(d.b || []).map(x => x.img ? `<img class="qimg rimg" src="${limg(k, b, x.img)}" alt="" loading="lazy">` : x.h ? `<h3 class="enh">${esc(x.h)}</h3>` : x.t ? `<p${rd ? ' class="entext"' : ""}>${esc(x.t)}</p>` : "").join("")}
+        <p class="meta" style="margin:8px 0 0">📖 ${rd ? "Matnni diqqat bilan o'qing" : "Qoidani diqqat bilan o'qing"}, keyin pastdagi topshiriqlarni bajaring. 70% to'plasangiz — 📝 test ochiladi.</p></div>`});
     return;
   }
   const name = ((DATA.chapters[k] || []).find(x => x[0] === b) || [])[1] || "";
