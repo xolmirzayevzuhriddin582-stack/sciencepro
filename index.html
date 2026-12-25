@@ -1288,7 +1288,7 @@ const isTeacher = () => !!(DATA && myHash && (DATA.admins || []).includes(myHash
 const tsrc = t => t.premium ? `${DATA.api || ""}/p/${encodeURIComponent(AUTH)}/${t.code}/test.json` : t.src;
 let route = {v: "home"}, history_ = [];
 // Botdagi "🏆 Reytingni ko'rish" tugmasi: ?go=chapter&k=sinf5&b=4 yoki ?go=rating
-if (params.get("go") === "chapter" && params.get("k")) { history_ = [{v: "home"}]; route = {v: "chapter", k: params.get("k"), b: +params.get("b") || 0}; }
+if (params.get("go") === "chapter" && params.get("sk")) { history_ = [{v: "home"}]; route = {v: "chapter", k: params.get("sk"), b: +params.get("b") || 0}; }
 else if (params.get("go") === "rating") { history_ = [{v: "home"}]; route = {v: "rating"}; }
 else if (params.get("go") === "test" && params.get("c")) { history_ = [{v: "home"}]; route = {v: "intro", code: params.get("c")}; }
 let ratingKind = null;
