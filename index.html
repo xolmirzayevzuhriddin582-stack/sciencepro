@@ -5193,7 +5193,7 @@ function viewYozma2(d, k, b, O = {}) {
       <div class="rgoal ${done() ? "ok" : ""}" id="ygoal" style="margin-top:10px">${goal()}</div>
       <p class="meta" style="margin:8px 0 0">📊 «Tekshirish»ni bosing: <b style="color:#1F9D6B">yashil</b> — to'g'ri, <b style="color:#D9971E">sariq</b> — qisman, <b style="color:#D23B4C">qizil</b> — xato. Xatolarni tuzatib, xohlagancha qayta tekshiravering.</p></div>
     ${tasks.map(t => `<div class="card yt" data-t="${t.n}"><h3 class="ckq">${t.no || t.n}. ${esc(t.t)} <span class="ysc" id="ysc${t.n}"></span></h3>
-      ${(t.intro || []).map(x => `<p>${esc(x)}</p>`).join("")}
+      ${(t.intro || []).map(x => Array.isArray(x) ? `<div class="ltab"><table>${x.map((r, i) => `<tr>${r.map(c => i ? `<td>${esc(c)}</td>` : `<th>${esc(c)}</th>`).join("")}</tr>`).join("")}</table></div>` : `<p>${esc(x)}</p>`).join("")}
       ${t.img.map(im => `<img class="qimg" src="${limg(k, b, im)}" alt="" loading="lazy">`).join("")}
       ${t.parts.map(p => { const ks = ykeys(p); return `<div class="yp">${p.q || p.l ? `<p class="ypq"><b>${p.l})</b> ${esc(p.q)} <span class="ypts">[${p.pts}]</span></p>` : ""}
         ${p.f.map((lb, i) => fld(`${t.n}${p.l}${i}`, lb, ks[i])).join("")}</div>`; }).join("")}</div>`).join("")}
