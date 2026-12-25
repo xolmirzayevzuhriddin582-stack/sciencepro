@@ -1068,6 +1068,45 @@
 
   .wmk{position:fixed;inset:0;z-index:30;pointer-events:none;background-repeat:repeat}
   :root[data-theme="light"] .wmk{filter:brightness(.55)}
+
+  /* ===== 💻 Kompyuter rejimi ===== */
+  html.pc .wrap{max-width:1240px;padding-left:36px;padding-right:36px}
+  html.pc .ebar .in,html.pc .sheet .box{max-width:1240px}
+  html.pc .chaps,html.pc .mtlist,html.pc .prlist,html.pc .rclist,html.pc .gsteps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  html.pc .gsteps{grid-template-columns:repeat(3,minmax(0,1fr))}
+  html.pc .gstep{flex-direction:column;align-items:flex-start;text-align:left;min-height:170px}
+  html.pc .shero h1{font-size:52px}
+  html.pc .prohero h1{font-size:60px}
+  html.pc .exam{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);column-gap:22px;align-items:start}
+  html.pc .exam > .ehead,html.pc .exam > .qnum,html.pc .exam > .topic{grid-column:1 / -1}
+  html.pc .exam > .qcard{grid-column:1;margin-bottom:0}
+  html.pc .exam > .opts{grid-column:2;margin-top:0}
+  html.pc .exam .qimg{max-height:62vh;object-fit:contain}
+  html.pc .lesson,html.pc .ywrap{max-width:900px;margin-left:auto;margin-right:auto}
+  html.pc .facts{max-width:none}
+
+  /* ===== 🏆 MOCK EXAM ichi — premium: tim qora + xira oltin ===== */
+  html.mkmode,html.nzmode.mkmode{background:radial-gradient(90% 45% at 100% 0%,rgba(201,168,106,.10),transparent 70%),#050505 !important;background-attachment:fixed !important}
+  html.mkmode #snow,html.mkmode .garl,html.mkmode .orbs{display:none !important}
+  html.mkmode .card,html.mkmode .exam .qcard,html.nzmode.mkmode .card,html.nzmode.mkmode .exam .qcard{background:#0D0D0C !important;border:1px solid rgba(201,168,106,.16) !important;box-shadow:none !important}
+  html.mkmode .ehead,html.nzmode.mkmode .ehead{background:rgba(5,5,5,.94) !important;border-bottom:1px solid rgba(201,168,106,.45) !important}
+  html.mkmode .opt{background:#0D0D0C;border:2px solid rgba(242,239,232,.06)}
+  html.mkmode .opt.sel{background:rgba(201,168,106,.12);border-color:#C9A86A}
+  html.mkmode .opt.sel .L{background:#C9A86A;color:#050505}
+  html.mkmode .nzbadge{background:rgba(201,168,106,.16);color:#D9BE86;box-shadow:inset 0 0 0 1px rgba(201,168,106,.4)}
+  html.mkmode .intro.nz{border:1px solid rgba(201,168,106,.45);box-shadow:none}
+  html.mkmode .nzrule{border:1px solid rgba(201,168,106,.28);background:rgba(201,168,106,.05)}
+  html.mkmode .nzrule.lockd{border-color:rgba(230,120,110,.45);background:rgba(230,120,110,.05)}
+  html.mkmode .tip{background:rgba(242,239,232,.04) !important}
+  html.mkmode .timer{background:rgba(201,168,106,.12);color:#D9BE86}
+  html.mkmode .prog i{background:#C9A86A}
+  html.mkmode .ebar{background:rgba(5,5,5,.94);border-top:1px solid rgba(201,168,106,.25)}
+  html.mkmode .ebar .nx{background:#C9A86A;color:#050505}
+  html.mkmode .nzfin{background:#0D0D0C;border:1px solid rgba(201,168,106,.45)}
+  html.mkmode .nzseal{background:radial-gradient(circle at 35% 30%,#E8D3A6,#C9A86A 60%,#8C7240);box-shadow:0 0 0 6px rgba(201,168,106,.12)}
+  html.mkmode .nzbig{background:rgba(201,168,106,.07);border:1px solid rgba(201,168,106,.45)}
+  html.mkmode .nzbig b{color:#C9A86A}
+  html.mkmode .lvwarn{color:#D9BE86;background:rgba(201,168,106,.14)}
 </style>
 </head>
 <body>
@@ -1260,7 +1299,14 @@ function applyTheme() {
   const dark = man ? man === "dark" : tg && tg.colorScheme ? tg.colorScheme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
   document.documentElement.dataset.theme = dark ? "dark" : "light";
   document.documentElement.dataset.bg = store.get("bg", "grid");
+  pcMode();
 }
+// 💻 Kompyuter rejimi: keng ekranda ilova butun oynani egallaydi (avto — 1100 px dan keng oynalarda)
+function pcMode() {
+  const pref = store.get("pc", "auto");
+  document.documentElement.classList.toggle("pc", pref === "on" || (pref === "auto" && innerWidth >= 1100));
+}
+addEventListener("resize", () => pcMode());
 function paintChrome() {
   if (!tg || !tg.isVersionAtLeast || !tg.isVersionAtLeast("6.9")) return;
   const cs = getComputedStyle(document.documentElement);
@@ -1412,7 +1458,9 @@ function render() {
   $nav.querySelectorAll("[data-t]").forEach(el => el.textContent = T(el.dataset.t));
   const inExam = route.v === "exam" || route.v === "game" || route.v === "dnk";
   { const tz = (route.v === "exam" || route.v === "intro") && (DATA.open || []).find(x => x.code === route.code);
-    document.documentElement.classList.toggle("nzmode", !!(tz && isNz(tz) && (!route.practice || route.preview))); }
+    document.documentElement.classList.toggle("nzmode", !!(tz && isNz(tz) && (!route.practice || route.preview)));
+    const mk = ["exam", "intro", "review"].includes(route.v) && (DATA.open || []).find(x => x.code === route.code);
+    document.documentElement.classList.toggle("mkmode", !!(mk && mk.kind === "mockpro")); }
   ping();
   if (route.v !== "en_learn") EL = null;
   if (route.v !== "en_quiz") EQ = null;
@@ -1649,12 +1697,15 @@ function openMenu() {
   haptic("sel");
   const d = document.createElement("div"); d.className = "sdrawer";
   d.innerHTML = `<div class="shade"></div><nav class="panel"><header><b>Menyu</b><button class="sib" aria-label="Yopish">✕</button></header>
-    ${(isTeacher() ? [["staff", "📊", "Natija va onlaynlar"]] : []).concat(MENU).map(([k, i, t]) => `<button class="l" data-m="${k}"><span>${i}</span>${t}</button>`).join("")}</nav>`;
+    ${(isTeacher() ? [["staff", "📊", "Natija va onlaynlar"]] : []).concat(MENU).map(([k, i, t]) => `<button class="l" data-m="${k}"><span>${i}</span>${t}</button>`).join("")}
+    <button class="l" data-m="pc"><span>💻</span>Kompyuter rejimi: <b style="margin-left:4px">${{auto: "avto", on: "yoqilgan", off: "o'chiq"}[store.get("pc", "auto")]}</b></button></nav>`;
   document.body.appendChild(d);
   const close = () => d.remove();
   d.querySelector(".shade").onclick = close; d.querySelector("header button").onclick = close;
   d.querySelectorAll("[data-m]").forEach(b => b.onclick = () => {
     close(); const k = b.dataset.m;
+    if (k === "pc") { const nx = {auto: "on", on: "off", off: "auto"}[store.get("pc", "auto")]; store.set("pc", nx); pcMode(); render();
+      toast(nx === "on" ? "💻 Kompyuter rejimi yoqildi" : nx === "off" ? "📱 Telefon ko'rinishi" : "💻 Avto: keng oynada kompyuter rejimi"); return; }
     if (k === "home") { history_ = []; route = {v: "home"}; render(); }
     else if (k === "rating" || k === "me") { history_ = []; route = {v: k}; render(); }
     else goPage(k);
@@ -2338,7 +2389,7 @@ function viewIntro() {
       ${T("soon", {t: `<b>${hm(t.opens)}</b>`, d: dayTxt(t.opens)})}<br><b id="cd" style="font-size:22px"></b></div>
       <button class="btn" disabled style="opacity:.5">${T("start")}</button>`;
   else if (ws === "over" && !st) action = `<div class="tip">${T("over", {w: esc(winTxt(t))})}</div>`;
-  else action = `${isNz(t) ? `<div class="nzrule"><b>🎯 NAZORAT ISHI — haqiqiy imtihon sharoiti</b>
+  else action = `${isNz(t) ? `<div class="nzrule"><b>${t.kind === "mockpro" ? "🏆 MOCK EXAM" : "🎯 NAZORAT ISHI"} — haqiqiy imtihon sharoiti</b>
         <span>❗️ Faqat <b>1 marta</b> ishlanadi — birinchi natija hisoblanadi, qayta ishlash yo'q.</span>
         <span>⏱ Vaqt «Boshlash»ni bosgan paytingizdan sanaladi va <b>to'xtamaydi</b> — ilovadan chiqsangiz ham.</span>
         <span>📵 Tinch joyda, darslik va yordamsiz ishlang. Vaqt tugasa javoblar o'zi yuboriladi.</span>
@@ -2372,7 +2423,7 @@ function viewIntro() {
   }
   $app.innerHTML = `
     <div class="card intro ${isNz(t) ? "nz" : ""}" style="--c:${(SEC[t.kind] || SEC.mavzu).c}">
-      <span class="chip">${isNz(t) ? "🎯 Nazorat ishi · " : ""}${esc(secName(t.kind))}</span>
+      <span class="chip">${isNz(t) && t.kind !== "mockpro" ? "🎯 Nazorat ishi · " : ""}${esc(secName(t.kind))}</span>
       <h1>${esc(t.title)}</h1>
       ${t.author ? `<div class="author">✍️ ${T("author")}: ${esc(t.author)}</div>` : ""}
       <div class="facts">
@@ -2529,7 +2580,7 @@ function drawQ() {
   const hasImg = q.body.some(b => b.img);
   $app.innerHTML = `${t.strict && !EX.practice ? wmark() : ""}<div class="exam${t.strict && !EX.practice ? " strict" : ""}">
     <div class="ehead">${t.author ? `<div class="author">✍️ ${T("author")}: ${esc(t.author)}</div>` : ""}<div class="l1">
-      <div class="ttl">${EX.practice ? `<span class="chip" style="margin-right:6px">🔁 ${T("pr_title")}</span>` : ""}${isNz(t) && (!EX.practice || EX.preview) ? `<span class="nzbadge">${EX.preview ? "👨‍🏫 KO'RIB CHIQISH" : "🎯 NAZORAT ISHI"}</span>` : ""}${esc(t.title)}</div>
+      <div class="ttl">${EX.practice ? `<span class="chip" style="margin-right:6px">🔁 ${T("pr_title")}</span>` : ""}${isNz(t) && (!EX.practice || EX.preview) ? `<span class="nzbadge">${EX.preview ? "👨‍🏫 KO'RIB CHIQISH" : t.kind === "mockpro" ? "🏆 MOCK EXAM" : "🎯 NAZORAT ISHI"}</span>` : ""}${esc(t.title)}</div>
       ${t.minutes || t.closes ? `<div class="timer" id="timer">⏱</div>` : ""}
     </div><div class="prog"><i style="width:${100 * answered / n}%"></i></div></div>
     <div class="qnum"><b>${T("q_of", {i: di + 1, n})}</b>${st.lv ? `<span class="lvwarn">📵 ${st.lv}/3</span>` : ""}
