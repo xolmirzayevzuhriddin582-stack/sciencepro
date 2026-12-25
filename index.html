@@ -1060,6 +1060,14 @@
   :root.th-pro .chap .num,:root.th-pro .badge{background:linear-gradient(135deg,#C9A86A,#8C7240)!important;color:#1A1406!important}
   :root.th-pro .gpill{background:rgba(201,168,106,.16);color:#D9BE86}
   :root.th-pro .lesson h3{color:#C9A86A}
+
+  .exam.strict,.exam.strict *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+  .lvwarn{margin-left:8px;font-size:12px;font-weight:800;color:#F0A35E;background:rgba(240,163,94,.14);border-radius:999px;padding:3px 9px}
+  .nzrule.strict{border-color:rgba(201,168,106,.45)}
+  .nzrule.lockd{border-color:rgba(240,120,110,.45)}
+
+  .wmk{position:fixed;inset:0;z-index:30;pointer-events:none;background-repeat:repeat}
+  :root[data-theme="light"] .wmk{filter:brightness(.55)}
 </style>
 </head>
 <body>
@@ -2305,6 +2313,7 @@ async function refreshLive(tests) {
 }
 
 // ---------------- Test oldi ----------------
+const ELIG = {};
 function viewIntro() {
   const t = DATA.open.find(x => x.code === route.code);
   if (!t) { $app.innerHTML = `<div class="card"><div class="empty">${T("not_found")}</div></div>`; return; }
@@ -2316,11 +2325,11 @@ function viewIntro() {
   else if (t.premium && !DATA.api && !done) action = `<div class="tip">💎 Premium testlar bot yoqiq paytda ochiladi. Birozdan keyin qayta urinib ko'ring.</div>`;
   else if (isTeacher() && !done && (isNz(t) || ws === "soon")) action = `<div class="tip" style="background:rgba(61,220,132,.12)">👨‍🏫 <b>Ustoz rejimi.</b> Testni o'quvchilardan oldin ko'rib chiqishingiz mumkin — javoblar yuborilmaydi va reytingga tushmaydi.${ws === "soon" ? `<br>O'quvchilar uchun soat <b>${hm(t.opens)}</b> da ochiladi.` : ""}</div>
       <button class="btn" id="tview" style="background:linear-gradient(135deg,#3DDC84,#1F9D6B)">👨‍🏫 Testni ko'rib chiqish</button>`;
-  else if (done && isNz(t)) action = `<div class="nzbig" style="margin-top:14px">✅ Siz nazorat ishini topshirgansiz.<br>📢 Natija soat <b>${hm(t.closes)}</b> da e'lon qilinadi</div>
-      <div class="nztah">📊 <b>Test tahlili soat ${tahlilAt(t)} da</b> Telegram kanalimizda bo'ladi.${DATA.channel ? `<button class="btn" id="chan" style="margin-top:10px;background:#229ED9">📢 Kanalga o'tish</button>` : ""}</div>`;
+  else if (done && isNz(t)) action = `<div class="nzbig" style="margin-top:14px">✅ Siz ${t.kind === "mockpro" ? "Mock examni" : "nazorat ishini"} topshirgansiz.<br>📢 Natija soat <b>${hm(t.closes)}</b> da e'lon qilinadi</div>
+      <div class="nztah" ${t.kind === "mockpro" ? 'style="display:none"' : ""}>📊 <b>Test tahlili soat ${tahlilAt(t)} da</b> Telegram kanalimizda bo'ladi.${DATA.channel ? `<button class="btn" id="chan" style="margin-top:10px;background:#229ED9">📢 Kanalga o'tish</button>` : ""}</div>`;
   else if (done) action = `<div class="tip" style="background:color-mix(in srgb,var(--good) 14%,transparent)">${T(t.live ? "done_live" : "done_wait")}</div>
       <button class="btn" id="rv">🔍 ${T("rv_btn")}</button>
-      ${isNz(t) ? `<div class="nztah">📊 <b>Test tahlili soat ${tahlilAt(t)} da</b> Telegram kanalimizda bo'ladi.${DATA.channel ? `<button class="btn" id="chan" style="margin-top:10px;background:#229ED9">📢 Kanalga o'tish</button>` : ""}</div>` : ""}
+      ${isNz(t) && t.kind !== "mockpro" ? `<div class="nztah">📊 <b>Test tahlili soat ${tahlilAt(t)} da</b> Telegram kanalimizda bo'ladi.${DATA.channel ? `<button class="btn" id="chan" style="margin-top:10px;background:#229ED9">📢 Kanalga o'tish</button>` : ""}</div>` : ""}
       ${PAID.includes(t.kind) && !isNz(t) && DATA.api && AUTH ? `<button class="btn" id="retake" style="margin-top:10px;background:linear-gradient(120deg,#FF5FA2,#7C5CFF)">🏆 Qayta ishlab ballni oshirish</button>
       <div class="meta" style="text-align:center;margin-top:6px">Pro reytingda eng yaxshi natijangiz hisoblanadi</div>` : ""}
       ${DATA.api && AUTH && !PAID.includes(t.kind) ? `<button class="btn ghost" id="pr" style="margin-top:10px">🔁 ${T(store.get("px:" + t.code, null) ? "pr_resume" : "pr_btn")}</button>
@@ -2333,7 +2342,7 @@ function viewIntro() {
         <span>❗️ Faqat <b>1 marta</b> ishlanadi — birinchi natija hisoblanadi, qayta ishlash yo'q.</span>
         <span>⏱ Vaqt «Boshlash»ni bosgan paytingizdan sanaladi va <b>to'xtamaydi</b> — ilovadan chiqsangiz ham.</span>
         <span>📵 Tinch joyda, darslik va yordamsiz ishlang. Vaqt tugasa javoblar o'zi yuboriladi.</span>
-        <span>📢 Natija darhol ko'rsatilmaydi — soat <b>${hm(t.closes)}</b> da e'lon qilinadi. Tahlil — <b>${tahlilAt(t)}</b> da kanalda.</span></div>` : ""}<ul class="rules">
+        <span>📢 Natija darhol ko'rsatilmaydi — soat <b>${hm(t.closes)}</b> da e'lon qilinadi.${t.kind === "mockpro" ? "" : ` Tahlil — <b>${tahlilAt(t)}</b> da kanalda.`}</span></div>` : ""}<ul class="rules">
         ${winTxt(t) ? `<li>${T("r_window", {w: `<b>${esc(winTxt(t))}</b>`})} ${t.closes ? T("r_autosend", {t: `<b>${hm(t.closes)}</b>`}) : ""}</li>` : ""}
         ${t.minutes ? `<li>${T("r_minutes", {n: `<b>${t.minutes}</b>`})}</li>` : ""}
         <li>${T("r_free")}</li><li>${T("r_zoom")}</li>
@@ -2341,6 +2350,26 @@ function viewIntro() {
       </ul>
       ${!st && t.minutes && t.closes && Date.now() + t.minutes * 60000 > t.closes ? `<div class="tip">${T("warn_short", {t: fmtTime((t.closes - Date.now()) / 1000), n: t.minutes})}</div>` : ""}
       <button class="btn" id="go">${st ? T("resume") : T("start")}</button>`;
+  if (t.strict && !done && action.includes('id="go"')) action = `<div class="nzrule strict"><b>📵 ADOLATLI IMTIHON QOIDALARI</b>
+        <span>❗️ Faqat <b>1 marta</b> ishlanadi — qayta ishlash yo'q.</span>
+        <span>📵 Test davomida <b>ilovadan chiqmang</b>: boshqa ilova, brauzer, sun'iy intellekt (AI) yoki xabarlarga o'tish qayd etiladi.</span>
+        <span>⚠️ <b>3 marta</b> chiqsangiz, test o'sha zahoti <b>avtomatik topshiriladi</b>. Chiqishlar soni ustozga ko'rsatiladi.</span>
+        <span>🔀 Savollar tartibi har bir o'quvchida har xil.</span>
+        <span>🔏 Har bir sahifada <b>ismingiz va ID raqamingiz</b> yozilgan. <b>Skrinshot yoki rasmni tarqatgan o'quvchining natijasi bekor qilinadi.</b></span>
+        <span>⏱ Vaqt «Boshlash»dan sanaladi va to'xtamaydi.</span></div>` + action;
+  if (t.need && !done && !isTeacher() && action.includes('id="go"')) {
+    const e = ELIG[t.code];
+    if (e === undefined) {
+      action = `<div class="tip" style="text-align:center">⏳ Ruxsat tekshirilmoqda...</div>`;
+      ELIG[t.code] = null;
+      apiPost({t: "elig", c: t.code}).then(r => { ELIG[t.code] = r ? r : {ok: false, off: true}; if (route.v === "intro" && route.code === t.code) render(); });
+    } else if (e === null) action = `<div class="tip" style="text-align:center">⏳ Ruxsat tekshirilmoqda...</div>`;
+    else if (!e.ok) action = `<div class="nzrule lockd"><b>🔒 Bu imtihon hali yopiq</b>
+        ${e.off ? `<span>Bot bilan bog'lanib bo'lmadi. Ilovani bot ichidagi «📝 Testlar» tugmasi orqali qayta oching.</span>`
+          : `<span>Imtihonni faqat ${esc(t.need.split(":")[1].replace(/,/g, ", "))}-boblarni to'liq tugatganlar ishlay oladi (📖 mavzu → ✍️ yozma ish → 📝 test).</span>
+             <span>Tugatilmagan: ${e.miss.map(b => `<b>${b}-bob</b>`).join(", ")}</span>`}</div>
+        <button class="btn" disabled style="opacity:.5">🔒 ${T("start")}</button>`;
+  }
   $app.innerHTML = `
     <div class="card intro ${isNz(t) ? "nz" : ""}" style="--c:${(SEC[t.kind] || SEC.mavzu).c}">
       <span class="chip">${isNz(t) ? "🎯 Nazorat ishi · " : ""}${esc(secName(t.kind))}</span>
@@ -2465,10 +2494,18 @@ async function viewExam() {
     catch (e) { $app.innerHTML = `<div class="card"><div class="empty">${T("load_fail")}</div></div>`; return; }
     const key = (pr ? "px:" : "ex:") + t.code;
     const st = store.get(key, null) || {start: Date.now(), ans: {}, flag: {}, i: 0};
+    if (t.strict && !pr && st.ord && !sessionStorage.getItem("live:" + t.code)) { st.lv = (st.lv || 0) + 1; }   // ilova yopilib, qayta ochilgan
+    try { if (t.strict && !pr) sessionStorage.setItem("live:" + t.code, "1"); } catch (e) {}
+    if (t.strict && !pr && !st.ord) {          // 🔀 har o'quvchida savollar tartibi har xil (javoblar asl tartibda yuboriladi)
+      const o = test.questions.map((_, j) => j);
+      for (let j = o.length - 1; j > 0; j--) { const r = Math.floor(Math.random() * (j + 1)); [o[j], o[r]] = [o[r], o[j]]; }
+      st.ord = o; st.lv = 0; st.aw = 0;
+    }
     store.set(key, st);
     EX = {t, test, st, key, practice: pr, preview: !!route.preview, base: tsrc(t).replace(/test\.json$/, ""), warned: false};
   }
   drawQ();
+  if (EX.t.strict && !EX.practice && !EX.preview) { STRICT.on(); if ((EX.st.lv || 0) >= 3) { finish(true); return; } } else STRICT.off();
   if (EX.t.minutes || EX.t.closes) {
     const tick = () => {
       const left = (deadline(EX.t, EX.st.start) - Date.now()) / 1000;
@@ -2484,18 +2521,18 @@ async function viewExam() {
 function save() { store.set(EX.key || "ex:" + EX.t.code, EX.st); }
 
 function drawQ() {
-  const {t, test, st} = EX, n = test.questions.length, i = Math.min(st.i, n - 1), q = test.questions[i];
+  const {t, test, st} = EX, n = test.questions.length, di = Math.min(st.i, n - 1), i = st.ord ? st.ord[di] : di, q = test.questions[i];
   const answered = Object.keys(st.ans).length;
   const body = q.body.map(b => b.t ? `<div class="qtext">${safe(b.t)}</div>`
     : b.img ? `<img class="qimg" src="${esc(EX.base + b.img)}" alt="" loading="eager" data-zoom>`
     : b.table ? `<div class="tbl"><table>${b.table.map(r => `<tr>${r.map(c => `<td>${safe(c)}</td>`).join("")}</tr>`).join("")}</table></div>` : "").join("");
   const hasImg = q.body.some(b => b.img);
-  $app.innerHTML = `<div class="exam">
+  $app.innerHTML = `${t.strict && !EX.practice ? wmark() : ""}<div class="exam${t.strict && !EX.practice ? " strict" : ""}">
     <div class="ehead">${t.author ? `<div class="author">✍️ ${T("author")}: ${esc(t.author)}</div>` : ""}<div class="l1">
       <div class="ttl">${EX.practice ? `<span class="chip" style="margin-right:6px">🔁 ${T("pr_title")}</span>` : ""}${isNz(t) && (!EX.practice || EX.preview) ? `<span class="nzbadge">${EX.preview ? "👨‍🏫 KO'RIB CHIQISH" : "🎯 NAZORAT ISHI"}</span>` : ""}${esc(t.title)}</div>
       ${t.minutes || t.closes ? `<div class="timer" id="timer">⏱</div>` : ""}
     </div><div class="prog"><i style="width:${100 * answered / n}%"></i></div></div>
-    <div class="qnum"><b>${T("q_of", {i: i + 1, n})}</b>
+    <div class="qnum"><b>${T("q_of", {i: di + 1, n})}</b>${st.lv ? `<span class="lvwarn">📵 ${st.lv}/3</span>` : ""}
       <button class="flag ${st.flag[i] ? "on" : ""}" id="flag">${st.flag[i] ? T("flagged") : T("flag")}</button></div>
     ${q.topic ? `<div class="topic">${esc(q.topic)}</div>` : ""}
     <div class="qcard">${body}${hasImg ? `<div class="zoomhint">${T("zoomhint")}</div>` : ""}</div>
@@ -2503,9 +2540,9 @@ function drawQ() {
       <span class="L">${esc(o.l)}</span><span>${safe(o.h)}${o.img ? `<img src="${esc(EX.base + o.img)}" alt="" data-zoom>` : ""}</span></button>`).join("")}</div>
   </div>
   <div class="ebar"><div class="in">
-    <button class="pv" id="pv" ${i === 0 ? "disabled" : ""}>${T("prev")}</button>
+    <button class="pv" id="pv" ${di === 0 ? "disabled" : ""}>${T("prev")}</button>
     <button class="grid-btn" id="grid">▦ ${answered}/${n}</button>
-    ${i < n - 1 ? `<button class="nx" id="nx">${T("next")}</button>` : `<button class="nx fin" id="fin">${T("finish")}</button>`}
+    ${di < n - 1 ? `<button class="nx" id="nx">${T("next")}</button>` : `<button class="nx fin" id="fin">${T("finish")}</button>`}
   </div></div>`;
   $app.querySelectorAll(".opt").forEach(b => b.onclick = e => {
     if (e.target.matches("[data-zoom]")) return;
@@ -2519,7 +2556,7 @@ function drawQ() {
   const nx = document.getElementById("nx"); if (nx) nx.onclick = () => move(1);
   const fin = document.getElementById("fin"); if (fin) fin.onclick = () => finish(false);
   document.getElementById("grid").onclick = openGrid;
-  const nq = test.questions[i + 1];
+  const nq = test.questions[st.ord ? st.ord[di + 1] : i + 1];
   if (nq) nq.body.filter(b => b.img).forEach(b => { new Image().src = EX.base + b.img; });
   if (EX.t.minutes || EX.t.closes) { const left = (deadline(EX.t, st.start) - Date.now()) / 1000;
     const el = document.getElementById("timer"); if (el) { el.textContent = "⏱ " + fmtTime(left); el.classList.toggle("warn", left <= 300); } }
@@ -2536,8 +2573,8 @@ function openGrid() {
   s.innerHTML = `<div class="box"><h3>${T("grid_title")}</h3>
     <div class="legend"><span><i style="background:var(--accent)"></i>${T("lg_ans")}</span>
       <span><i style="border:2px solid var(--line)"></i>${T("lg_empty")}</span><span><i style="background:var(--mid);border-radius:50%"></i>${T("lg_flag")}</span></div>
-    <div class="cells">${Array.from({length: n}, (_, i) =>
-      `<button data-i="${i}" class="${st.ans[i] ? "a" : ""} ${st.flag[i] ? "f" : ""} ${i === st.i ? "cur" : ""}">${i + 1}</button>`).join("")}</div>
+    <div class="cells">${Array.from({length: n}, (_, i) => { const o = st.ord ? st.ord[i] : i;
+      return `<button data-i="${i}" class="${st.ans[o] ? "a" : ""} ${st.flag[o] ? "f" : ""} ${i === st.i ? "cur" : ""}">${i + 1}</button>`; }).join("")}</div>
     <button class="btn" id="gfin" style="background:var(--good);color:#fff">${T("finish")}</button></div>`;
   s.onclick = e => {
     const b = e.target.closest("[data-i]");
@@ -2548,6 +2585,38 @@ function openGrid() {
   document.body.appendChild(s); haptic("sel");
 }
 
+
+
+// 🔏 Shaxsiy suv belgisi: skrinshot tarqalsa — kimniki ekani ko'rinib turadi
+function wmark() {
+  const u = (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) || {};
+  const nm = (PROFILE && PROFILE.name) || [u.first_name, u.last_name].filter(Boolean).join(" ") || "O'quvchi";
+  const id = String(AUTH || "").split(".")[0] || u.id || "";
+  const txt = `${nm}${id ? " · ID " + id : ""} · ${new Date().toLocaleDateString("uz")}`.replace(/[<&"]/g, "");
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="440" height="230"><text x="220" y="120" text-anchor="middle" transform="rotate(-22 220 115)" font-family="Inter,Arial,sans-serif" font-size="15" font-weight="700" fill="rgba(201,168,106,0.17)">${txt}</text></svg>`;
+  return `<div class="wmk" style="background-image:url(&quot;data:image/svg+xml;utf8,${encodeURIComponent(svg).replace(/'/g, "%27")}&quot;)"></div>`;
+}
+// 📵 Adolatli imtihon: test paytida ilovadan chiqishni kuzatish (3 marta chiqsa — avtomatik topshiriladi)
+const STRICT = (() => {
+  let on = false, away = 0;
+  const leave = () => { if (!on || away) return; away = Date.now(); };
+  const back = () => {
+    if (!on || !away || !EX) return;
+    const sec = (Date.now() - away) / 1000; away = 0;
+    if (sec < 1.2) return;                                   // juda qisqa (bildirishnoma pardasi) — hisoblanmaydi
+    EX.st.lv = (EX.st.lv || 0) + 1; EX.st.aw = (EX.st.aw || 0) + sec; save(); haptic("warning");
+    if (EX.st.lv >= 3) { toast("📵 3-marta chiqdingiz — test avtomatik topshirildi"); finish(true); return; }
+    drawQ();
+    const m = `📵 Siz ilovadan chiqdingiz (${EX.st.lv}/3).\nBu ustozga ko'rsatiladi. Yana ${3 - EX.st.lv} marta chiqsangiz, test avtomatik topshiriladi.`;
+    try { tg && tg.showAlert && tg.isVersionAtLeast && tg.isVersionAtLeast("6.2") ? tg.showAlert(m) : toast(m); } catch (e) { toast(m); }
+  };
+  document.addEventListener("visibilitychange", () => document.hidden ? leave() : back());
+  addEventListener("pagehide", leave);
+  try { tg && tg.onEvent && (tg.onEvent("deactivated", leave), tg.onEvent("activated", back)); } catch (e) {}
+  const noCopy = e => { if (on) e.preventDefault(); };
+  ["copy", "cut", "contextmenu", "selectstart"].forEach(ev => document.addEventListener(ev, noCopy));
+  return {on: () => { on = true; away = 0; }, off: () => { on = false; away = 0; }};
+})();
 // Qayta ishlash (mashq): bot tekshiradi, lekin reytingga yozmaydi
 async function finishPractice(a, timeout) {
   const {t, test} = EX;
@@ -2590,7 +2659,9 @@ async function finish(timeout) {
   try { tg.disableClosingConfirmation(); } catch (e) {}
   if (isNz(t)) return finishNz(t, a, st, timeout);
   $app.innerHTML = `<div class="card" style="text-align:center;padding:40px 18px"><div class="spin"></div><p>${T("sending")}</p></div>`;
-  const res = await apiPost({c: t.code, a, s: st.start});
+  STRICT.off();
+  const fx = t.strict ? {lv: st.lv || 0, aw: Math.round(st.aw || 0)} : {};
+  const res = await apiPost({c: t.code, a, s: st.start, ...fx});
   if (res) {
     const msgs = (res.msgs || []).filter(Boolean);
     if (msgs.length && !/❗️|⛔️/.test(msgs.join(""))) {
@@ -2609,10 +2680,10 @@ async function finish(timeout) {
     return;
   }
   if (canSend()) {
-    tg.sendData(JSON.stringify({c: t.code, a, s: st.start}));
+    tg.sendData(JSON.stringify({c: t.code, a, s: st.start, ...fx}));
   } else {
     // Bot hozir javob bermayapti — javoblar qurilmada saqlanadi va ilova keyingi ochilganda o'zi yuboriladi
-    if (AUTH && DATA.api) store.set("pend:" + t.code, {c: t.code, a, s: st.start, at: Date.now()});
+    if (AUTH && DATA.api) store.set("pend:" + t.code, {c: t.code, a, s: st.start, at: Date.now(), ...fx});
     $app.innerHTML = `<div class="card"><h2 class="sec">${timeout ? T("time_up") : T("finished_t")}</h2>
       ${AUTH && DATA.api ? `<div class="tip">${T("pend_saved")}</div>` : ""}
       <p>${T("open_via")}</p>
@@ -2623,18 +2694,19 @@ async function finish(timeout) {
 // 🎯 Nazorat ishi: natija ko'rsatilmaydi — «Natija HH:MM da e'lon qilinadi». Bot/svet o'chiq bo'lsa ham shu ekran chiqadi,
 // javoblar telefonda saqlanadi va bot yoqilgach o'zi yuboriladi.
 async function finishNz(t, a, st, timeout) {
-  const payload = {c: t.code, a, s: st.start};
+  STRICT.off();
+  const payload = {c: t.code, a, s: st.start, ...(t.strict ? {lv: st.lv || 0, aw: Math.round(st.aw || 0)} : {})};
   if (AUTH && DATA.api) store.set("pend:" + t.code, {...payload, at: Date.now()});
   const screen = state => {
     $app.innerHTML = `<div class="nzfin">
       <div class="nzseal">✓</div>
-      <span class="nzbadge" style="margin:0 auto">🎯 NAZORAT ISHI</span>
-      <h2>${timeout ? "⏰ Vaqt tugadi" : "Nazorat ishi yakunlandi"}</h2>
+      <span class="nzbadge" style="margin:0 auto">${t.kind === "mockpro" ? "🏆 MOCK EXAM" : "🎯 NAZORAT ISHI"}</span>
+      <h2>${timeout ? "⏰ Vaqt tugadi" : t.kind === "mockpro" ? "Mock exam yakunlandi" : "Nazorat ishi yakunlandi"}</h2>
       <p class="nzsub">${esc(t.title)}</p>
       <div class="nzbig">📢 Natija soat <b>${hm(t.closes)}</b> da e'lon qilinadi</div>
       <p class="nzsub">Shaxsiy natijangiz va xatolaringiz tahlili botga keladi.</p>
       <div class="nzstat ${state}">${state === "ok" ? "✅ Javoblaringiz qabul qilindi" : state === "wait" ? "⏳ Javoblar yuborilmoqda..." : "💾 Javoblaringiz telefoningizda saqlandi — bot ulanishi bilan o'zi yuboriladi. Ilovani o'chirmang."}</div>
-      <div class="nztah" style="text-align:left">📊 <b>Test tahlili soat ${tahlilAt(t)} da</b> Telegram kanalimizda bo'ladi.
+      <div class="nztah" style="text-align:left;${t.kind === "mockpro" ? "display:none" : ""}">📊 <b>Test tahlili soat ${tahlilAt(t)} da</b> Telegram kanalimizda bo'ladi.
         ${DATA.channel ? `<button class="btn" id="chan" style="margin-top:10px;background:#229ED9">📢 Kanalga o'tish</button>` : ""}</div>
       <button class="btn ghost" id="rh" style="margin-top:12px">${T("to_home")}</button></div>`;
     const c = document.getElementById("chan"); if (c) c.onclick = () => { haptic("sel"); openChannel(); };
@@ -2650,7 +2722,7 @@ async function finishNz(t, a, st, timeout) {
 }
 
 function leaveExam() {
-  const code = route.code;
+  const code = route.code; STRICT.off();
   route = {v: "intro", code}; EX = null; render();
   if (store.get("ex:" + code, null) && !isDone(code)) toast(T("saved_running"));
 }
