@@ -5722,6 +5722,9 @@ async function load() {
   DATA.open = DATA.open || []; DATA.kinds = DATA.kinds || {}; DATA.students = DATA.students || {};
   const me = myHash && DATA.students[myHash];
   ME = me && me.tests && me.tests.length ? me : null;
+  try { const rs = (DATA.resets || {})[myHash] || {};          // 🔁 ustoz natijani bekor qilgan — qayta ishlashga ruxsat
+    for (const c in rs) if (store.get("rst:" + c, "") !== rs[c]) { store.del("done:" + c); store.del("ex:" + c); store.set("rst:" + c, rs[c]);
+      try { sessionStorage.removeItem("live:" + c); } catch (e) {} } } catch (e) {}
   PREM = me && me.prem || 0;
   PROFILE = me ? {name: me.name, notify: me.notify !== false, lang: me.lang || "uz"} : null;
   DRAFT = null;
