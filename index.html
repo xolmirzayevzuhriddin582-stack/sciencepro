@@ -1115,6 +1115,8 @@
   :root[data-theme="light"]:not(.th-mt):not(.th-pro):not(.th-space) .sbar .brand .lk-d{display:none}
   html.pc .sbar .brand img.lk{height:58px}
   .hlogo{border-radius:0 !important}
+.yans{margin:-4px 0 10px;padding:8px 12px;border-radius:10px;background:rgba(31,157,107,.12);border:1px solid rgba(31,157,107,.35);color:inherit;font-size:14px;line-height:1.4}
+.yans b{color:#1F9D6B;font-weight:700}
 </style>
 </head>
 <body>
@@ -5232,7 +5234,7 @@ async function viewProDars() {
   if (d.ex && d.ex.length) {             // 🇬🇧 qoida (sahifalar) + avtomatik tekshiriladigan topshiriqlar
     const name = ((DATA.chapters[k] || []).find(x => x[0] === b) || [])[1] || `Unit ${b}`;
     const rd = d.mode === "read";
-    viewYozma2(d, k, b, {st: "dars", pill: rd ? "📖 1-bosqich · Matn va topshiriqlar" : "📖 1-bosqich · Qoida va topshiriqlar", title: "✍️ Topshiriqlar",
+    viewYozma2(d, k, b, {st: "dars", reveal: true, pill: rd ? "📖 1-bosqich · Matn va topshiriqlar" : "📖 1-bosqich · Qoida va topshiriqlar", title: "✍️ Topshiriqlar",
       pre: `<div class="titlebar" style="--c:#1E4FA8"><div class="badge">${b}</div><div><div class="meta">${esc(PRO[k].name)}</div><h1>${esc(name.replace(/^Unit \d+ · /, ""))}</h1></div></div>
         <div class="card enrule">${(d.b || []).map(x => x.img ? `<img class="qimg rimg" src="${limg(k, b, x.img)}" alt="" loading="lazy">` : x.h ? `<h3 class="enh">${esc(x.h)}</h3>` : x.t ? `<p${rd ? ' class="entext"' : ""}>${esc(x.t)}</p>` : "").join("")}
         <p class="meta" style="margin:8px 0 0">📖 ${rd ? "Matnni diqqat bilan o'qing" : "Qoidani diqqat bilan o'qing"}, keyin pastdagi topshiriqlarni bajaring. 70% to'plasangiz — 📝 test ochiladi.</p></div>`});
@@ -5412,18 +5414,36 @@ function viewYozma2(d, k, b, O = {}) {
     <div class="ybar"><button class="scta wide pro" id="ysend">📊 Tekshirish</button></div>`;
   $app.querySelectorAll(".yt img, .enrule img").forEach(im => im.onclick = () => typeof openViewer === "function" && openViewer(im.src));
   const save = () => store.set(key, dr);
-  const unmark = id => { delete marks[id]; store.set(kM, marks); const l = $app.querySelector(`[data-f="${id}"]`); if (l) l.classList.remove("ok", "mid", "bad"); };
+  const unmark = id => { delete marks[id]; store.set(kM, marks); const l = $app.querySelector(`[data-f="${id}"]`); if (l) { l.classList.remove("ok", "mid", "bad"); const n = l.nextElementSibling; if (n && n.classList.contains("yans")) n.remove(); } };
   $app.querySelectorAll("[data-y]").forEach(el => el.oninput = () => { dr[el.dataset.y] = el.value; save(); unmark(el.dataset.y); });
   $app.querySelectorAll("[data-pk]").forEach(el => el.onclick = e => { e.preventDefault(); dr[el.dataset.pk] = el.dataset.v; save(); unmark(el.dataset.pk);
     el.parentElement.querySelectorAll("button").forEach(x => x.classList.toggle("on", x === el)); });
   document.getElementById("ytest").onclick = () => back();
   const ys = document.getElementById("ysend");
+  const ansText = c => {                 // 🇬🇧 to'g'ri javob matni (faqat ingliz tili topshiriqlarida ko'rsatiladi)
+    if (!c) return "";
+    if (c[0] === "txt") { const a = c[1].filter(x => !/^[—–-]$/.test(x.trim())); return a.length ? (a.some(x => x.trim().endsWith("?")) && a.some(x => !x.trim().endsWith("?")) ? a.join("  ") : a[0]) : "—"; }
+    if (c[0] === "pick") return String(c[1][c[2]] ?? "");
+    if (c[0] === "num") return String(c[1]).replace(".", ",");
+    if (c[0] === "set" || c[0] === "nums") return c[1].join(", ");
+    if (c[0] === "seq") return String(c[1]);
+    if (c[0] === "kw") return c[1].map(g => g[0]).join(", ");
+    return "";
+  };
+  const showAns = (id, c, x) => {
+    const l = $app.querySelector(`[data-f="${id}"]`); if (!l) return;
+    let el = l.nextElementSibling && l.nextElementSibling.classList.contains("yans") ? l.nextElementSibling : null;
+    const txt = x >= 1 ? "" : ansText(c);
+    if (!txt) { if (el) el.remove(); return; }
+    if (!el) { el = document.createElement("div"); el.className = "yans"; l.after(el); }
+    el.innerHTML = `✔️ To‘g‘ri javob: <b>${esc(txt)}</b>`;
+  };
   const grade = paint => {
     let sc = 0; const lines = [];
     tasks.forEach(t => {
       let ts = 0;
       t.parts.forEach(p => { const ks = ykeys(p);
-        const f = p.f.map((lb, i) => { const id = `${t.n}${p.l}${i}`, x = yfield(ks[i] || ["kw", [[""]]], dr[id]); if (paint) marks[id] = x; return x; });
+        const f = p.f.map((lb, i) => { const id = `${t.n}${p.l}${i}`, x = yfield(ks[i] || ["kw", [[""]]], dr[id]); if (paint) { marks[id] = x; if (O.reveal) showAns(id, ks[i], x); } return x; });
         ts += p.pts * f.reduce((a, x) => a + x, 0) / f.length;
         p.f.forEach((lb, i) => { const v = dr[`${t.n}${p.l}${i}`]; const kk = ks[i]; lines.push(`${t.no || t.n}${p.l}) ${lb}: ${kk && kk[0] === "pick" ? (kk[1][v] ?? "—") : (v || "—")}`); }); });
       ts = Math.round(ts * 2) / 2; sc += ts;
