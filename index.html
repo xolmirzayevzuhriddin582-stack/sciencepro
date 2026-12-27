@@ -5343,20 +5343,40 @@ function yfield(c, v) {
   if (t === "pick") return String(v) === String(c[2]) ? 1 : 0;
   if (t === "txt") {                     // 🇬🇧 matnli javob: bir nechta to'g'ri variant, so'zlar mosligi bo'yicha
     const raw = String(v ?? "").trim();
-    const nz = x => ynorm(x).replace(/[.,!?;:"“”«»()]/g, " ").replace(/\bi m\b/g, "im").replace(/\s+/g, " ").trim();
-    let best = 0;
-    for (const a of c[1]) {
-      if (/^[—–-]$/.test(a.trim())) { if (/^([—–-]|x|0|yoq|no)$/i.test(raw)) return 1; continue; }
-      const A = nz(a), V = nz(raw); if (!V) continue;
+    const NUM = {zero: 0, one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12};
+    const nz = x => ynorm(x).replace(/[.,!?;:"“”«»()]/g, " ")
+      .replace(/\b(do|does|did|is|are|was|were|has|have|had|could|would|should|must|need)nt\b/g, "$1 not")
+      .replace(/\bcant\b|\bcannot\b/g, "can not").replace(/\bwont\b/g, "will not").replace(/\bshant\b/g, "shall not")
+      .replace(/\bi ?m\b/g, "i am").replace(/\b(you|we|they)re\b/g, "$1 are").replace(/\b(he|she)s not\b/g, "$1 is not")
+      .replace(/\b(i|you|we|they|he|she|it)ll\b/g, "$1 will").replace(/\b(i|you|we|they)ve\b/g, "$1 have")
+      .replace(/\b(zero|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)\b/g, w => NUM[w])
+      .replace(/\s+/g, " ").trim();
+    const one = (a, r) => {              // bitta to'g'ri variant bilan solishtirish → 0 / .5 / 1
+      const A = nz(a), V = nz(r); if (!V) return 0;
       if (A === V) return 1;
       if (!A.includes(" ") && !V.includes(" ") && A.length >= 5 && yosa(A, V) <= (A.length >= 9 ? 2 : 1)) return 1;
       const at = A.split(" "), vt = V.split(" ");
-      if (at.length <= 2) continue;
+      if (at.length <= 2) return 0;
       const pool = [...vt]; let hit = 0;
       for (const w of at) { const j = pool.indexOf(w); if (j >= 0) { hit++; pool.splice(j, 1); } }
-      const r = hit / Math.max(at.length, vt.length);
-      best = Math.max(best, r >= .85 ? 1 : r >= .6 ? .5 : 0);
+      const q = hit / Math.max(at.length, vt.length);
+      return q >= .85 ? 1 : q >= .6 ? .5 : 0;
+    };
+    const alts = c[1].filter(a => !/^[—–-]$/.test(a.trim()));
+    if (alts.length !== c[1].length && /^([—–-]|x|0|yoq|no)$/i.test(raw)) return 1;
+    // «inkor + so'roq» kabi topshiriqlar: kalitda darak gap va so'roq gap birga — ikkalasi ham yozilishi kerak
+    const both = alts.length >= 2 && alts.some(a => a.trim().endsWith("?")) && alts.some(a => !a.trim().endsWith("?"));
+    if (both) {
+      const pieces = raw.split(/\n+|(?<=[.?!])\s+/).map(x => x.trim()).filter(Boolean);
+      const pairs = [];                  // har bir gap faqat bitta kalit gapga ishlatiladi (bitta gap ikkalasiga ham hisoblanmasin)
+      alts.forEach((a, i) => pieces.forEach((pc, j) => pairs.push([one(a, pc) + (a.trim().endsWith("?") === pc.endsWith("?") ? .01 : 0), i, j])));
+      pairs.sort((x, y) => y[0] - x[0]);
+      const ua = new Set(), up = new Set(); let sum = 0;
+      for (const [sc, i, j] of pairs) { if (ua.has(i) || up.has(j)) continue; ua.add(i); up.add(j); sum += Math.floor(sc * 2) / 2; }
+      return Math.floor(sum / alts.length * 2) / 2;
     }
+    let best = 0;
+    for (const a of alts) best = Math.max(best, one(a, raw));
     return best;
   }
   return 0;
