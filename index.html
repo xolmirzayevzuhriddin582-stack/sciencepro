@@ -991,6 +991,11 @@
   .nzcard .nzt{align-self:flex-start;background:#C62F3E;color:#fff;font-weight:900;font-size:11.5px;letter-spacing:1.5px;padding:4px 10px;border-radius:6px}
   .nzcard b{font:800 17px/1.25 var(--display)}.nzcard .nzm{font-size:12.5px;color:var(--hint)}
   .nzcard .nzs{margin-top:4px;font-weight:800;color:#FFD36E}.nzcard.done{border-color:#3DDC84}.nzcard.done .nzs{color:#3DDC84}.nzcard.over{opacity:.6}
+  .nzgrp{margin:18px 2px 0;font-size:11.5px;font-weight:900;letter-spacing:1.4px;text-transform:uppercase;color:#FFD36E}
+  .nzbtn{border:1.5px solid rgba(255,211,110,.7)!important;background:linear-gradient(135deg,rgba(255,211,110,.14),rgba(198,47,62,.14))!important}
+  .nzlink{display:block;width:100%;margin:12px 0 2px;padding:12px 14px;border-radius:14px;border:1.5px solid #FFD36E;background:rgba(255,211,110,.12);color:var(--text);font:700 13.5px/1.35 inherit;text-align:left;cursor:pointer}
+  .gnzn{display:flex;flex-direction:column;align-items:center;gap:2px;margin:-4px auto 20px;padding:9px 16px;max-width:82%;border-radius:999px;border:2px solid #FFD36E;background:linear-gradient(135deg,rgba(255,211,110,.22),rgba(198,47,62,.22));color:var(--text);font:800 13px/1.25 inherit;cursor:pointer;text-align:center}
+  .gnzn small{font-weight:700;font-size:11px;color:var(--hint)}.gnzn.done,.gnzn.fin{border-color:#3DDC84}.gnzn.open{box-shadow:0 0 0 4px rgba(198,47,62,.25)}
   .intro.nz{border:2px solid #FFD36E;box-shadow:0 0 0 4px rgba(255,211,110,.12)}
   .nzrule{display:grid;gap:7px;margin:14px 0 4px;padding:14px;border-radius:14px;border:1.5px dashed rgba(198,47,62,.7);background:rgba(198,47,62,.1);font-size:13.5px;line-height:1.4}
   .nzrule b:first-child{font-size:14.5px;letter-spacing:.3px}
@@ -1401,6 +1406,7 @@ const tsrc = t => t.premium ? `${DATA.api || ""}/p/${encodeURIComponent(AUTH)}/$
 let route = {v: "home"}, history_ = [];
 // Botdagi "🏆 Reytingni ko'rish" tugmasi: ?go=chapter&k=sinf5&b=4 yoki ?go=rating
 if (params.get("go") === "chapter" && params.get("sk")) { history_ = [{v: "home"}]; route = {v: "chapter", k: params.get("sk"), b: +params.get("b") || 0}; }
+else if (params.get("go") === "nz" && params.get("sk")) { history_ = [{v: "home"}]; route = {v: "pro_nz", k: params.get("sk")}; }
 else if (params.get("go") === "rating") { history_ = [{v: "home"}]; route = {v: "rating"}; }
 else if (params.get("go") === "test" && params.get("c")) { history_ = [{v: "home"}]; route = {v: "intro", code: params.get("c")}; }
 let ratingKind = null;
@@ -1480,7 +1486,7 @@ function render() {
   SNOW.set(!inExam); MUSIC.quiet(inExam);
   $nav.style.display = inExam ? "none" : "";
   [...$nav.children].forEach(b => b.classList.toggle("on", b.dataset.go === route.v ||
-    (b.dataset.go === "home" && ["section", "chapter", "intro", "kurslar", "natijalar", "testlar", "biz", "aloqa", "premium", "lab", "en_topics", "en_topic", "en_learn", "en_quiz", "en_rc", "en_rcu", "en_rcp", "en_jv", "pro_lugat", "rcrating", "prorating", "staff", "pro_dars", "pro_yozma"].includes(route.v))));
+    (b.dataset.go === "home" && ["section", "chapter", "intro", "kurslar", "natijalar", "testlar", "biz", "aloqa", "premium", "lab", "en_topics", "en_topic", "en_learn", "en_quiz", "en_rc", "en_rcu", "en_rcp", "en_jv", "pro_lugat", "rcrating", "prorating", "staff", "pro_dars", "pro_yozma", "pro_nz"].includes(route.v))));
   if (tg && tg.BackButton) (["home", "rating", "me"].includes(route.v) ? tg.BackButton.hide() : tg.BackButton.show());
   if (tg) { try { inExam ? tg.enableClosingConfirmation() : tg.disableClosingConfirmation(); } catch (e) {} }
   // Testning mavzuli foni (masalan, Quyosh sistemasi) — faqat shu test ochiq paytda
@@ -1489,7 +1495,7 @@ function render() {
   const pro = inPro(); document.documentElement.classList.toggle("th-pro", pro); document.documentElement.classList.toggle("th-mt", !pro && typeof inMt === "function" && inMt());
   if (route.v !== "natijalar") { const rb = document.getElementById("rbg"); if (rb) rb.remove(); clearInterval(window._rsl); }
   FX.set(route.v === "game" || route.v === "dnk" || (route.v === "natijalar" && (DATA.results_bg || []).length) || (route.v === "exam" && !(ct && ct.theme === "space")) ? "off" : (ct && ct.theme === "space") || pro ? "space" : "soft");
-  (({pro_map: viewProMap, pro_level: viewProLevel, pro_dars: viewProDars, pro_yozma: viewProYozma, pro_lock: viewProLock, pro_home: viewPro, mt_home: viewMath, mt_lock: viewMtLock, mg: viewMg, mg_play: viewMgPlay, mt_daily: viewMtDaily, mt_tree: viewMtTree, en_lock: viewEnLock, en_home: viewEnglish, lab: viewLab, premium: viewPremium, testlar: viewTests, biz: viewAbout, aloqa: viewContact, kurslar: viewCourses, natijalar: viewResults, dnk: viewDnk, game: viewGame, home: viewHome, section: viewSection, chapter: viewChapter, intro: viewIntro, exam: viewExam, review: viewReview, rating: viewRating, me: viewMe, en_topics: viewEnTopics, en_topic: viewEnTopic, en_learn: viewEnLearn, en_quiz: viewEnQuiz, en_rc: viewEnRC, en_rcu: viewEnRCU, en_rcp: viewEnRCP, en_jv: viewEnJV, pro_lugat: viewProLugat, rcrating: viewRcRating, staff: viewStaff, prorating: viewProRating})[enLocked() ? "en_lock" : proLocked() ? "pro_lock" : mtLocked() ? "mt_lock" : route.v === "home" && store.get("sect", "sci") === "en" ? "en_home"
+  (({pro_map: viewProMap, pro_nz: viewProNz, pro_level: viewProLevel, pro_dars: viewProDars, pro_yozma: viewProYozma, pro_lock: viewProLock, pro_home: viewPro, mt_home: viewMath, mt_lock: viewMtLock, mg: viewMg, mg_play: viewMgPlay, mt_daily: viewMtDaily, mt_tree: viewMtTree, en_lock: viewEnLock, en_home: viewEnglish, lab: viewLab, premium: viewPremium, testlar: viewTests, biz: viewAbout, aloqa: viewContact, kurslar: viewCourses, natijalar: viewResults, dnk: viewDnk, game: viewGame, home: viewHome, section: viewSection, chapter: viewChapter, intro: viewIntro, exam: viewExam, review: viewReview, rating: viewRating, me: viewMe, en_topics: viewEnTopics, en_topic: viewEnTopic, en_learn: viewEnLearn, en_quiz: viewEnQuiz, en_rc: viewEnRC, en_rcu: viewEnRCU, en_rcp: viewEnRCP, en_jv: viewEnJV, pro_lugat: viewProLugat, rcrating: viewRcRating, staff: viewStaff, prorating: viewProRating})[enLocked() ? "en_lock" : proLocked() ? "pro_lock" : mtLocked() ? "mt_lock" : route.v === "home" && store.get("sect", "sci") === "en" ? "en_home"
     : route.v === "home" && store.get("sect", "sci") === "pro" ? "pro_home"
     : route.v === "home" && store.get("sect", "sci") === "mt" ? "mt_home"
     : route.v === "section" && GAME_KINDS.includes(route.k) ? "pro_map" : route.v === "chapter" && GAME_KINDS.includes(route.k) ? "pro_level" : route.v] || viewEnglish)();
@@ -4435,7 +4441,7 @@ const PRO = {
 };
 const isPaidTest = code => { const t = DATA && DATA.open.find(x => x.code === code); return !!(t && PAID.includes(t.kind)); };
 const inPro = () => (route.v === "home" && store.get("sect", "sci") === "pro") ||
-  (["section", "chapter", "pro_dars", "pro_yozma"].includes(route.v) && PAID.includes(route.k)) || (route.v === "prorating" && route.g !== "en" && route.g !== "mt") ||
+  (["section", "chapter", "pro_dars", "pro_yozma", "pro_nz"].includes(route.v) && PAID.includes(route.k)) || (route.v === "prorating" && route.g !== "en" && route.g !== "mt") ||
   (["intro", "exam", "review"].includes(route.v) && isPaidTest(route.code));
 const proLocked = () => inPro() && !store.get("pro:ok", false) && !isTeacher();
 const inMt = () => (route.v === "home" && store.get("sect", "sci") === "mt") || String(route.v).startsWith("mt_") || String(route.v).startsWith("mg") ||
@@ -5063,6 +5069,23 @@ function nzCard(t) {
     <span class="nzs">${done ? `✅ Topshirildi — natija ${hm(t.closes)} da e'lon qilinadi` : ws === "soon" ? `⏳ Soat ${hm(t.opens)} da ochiladi` : ws === "over" ? "⛔ Vaqt tugagan" : "▶ Boshlash ›"}</span></button>`;
 }
 const bobFin = (k, b) => ((DATA.kinds[k] || {}).tests || []).filter(t => t.bob === b);
+// 🎯 Nazorat testlari bo'limi: bob sahifalaridan olib, bitta joyga yig'ilgan (ochiq + yakunlangan; 5-sinfda MOCK EXAM ham)
+const nzAfter = t => { const m = String(t.title).match(/(\d+)\s*[–-]\s*(\d+)-bob/); return m ? +m[2] : (t.bob || 0); };
+function nzList(k) {
+  const kinds = k === "kurs5" ? [k, "mockpro"] : [k], fit = t => t.kind !== "mockpro" || /5-sinf/.test(t.title);
+  const open = DATA.open.filter(t => kinds.includes(t.kind) && isNz(t) && fit(t)).map(t => ({...t, _o: 1}));
+  const fin = kinds.flatMap(x => ((DATA.kinds[x] || {}).tests || []).filter(t => t.nz).map(t => ({...t, kind: x}))).filter(fit);
+  return [...open, ...fin].sort((a, b) => nzAfter(a) - nzAfter(b) || (a.closes || 0) - (b.closes || 0));
+}
+function viewProNz() {
+  const k = route.k, L = nzList(k);
+  const label = t => { const a = nzAfter(t), m = String(t.title).match(/(\d+)\s*[–-]\s*(\d+)-bob/); return m ? `${m[1]}–${m[2]}-boblardan keyin` : a ? `${a}-bobdan keyin` : ""; };
+  $app.innerHTML = `<div class="titlebar"><div class="badge" style="font-size:22px">🎯</div><div><div class="meta">${esc(PRO[k].name)}</div><h1>Nazorat testlari</h1></div></div>
+    <p class="meta" style="margin:2px 2px 6px">Har bir nazorat ishi belgilangan vaqtda ochiladi va faqat 1 marta topshiriladi. Natija oraliq tugagach e'lon qilinadi.</p>
+    ${L.length ? L.map(t => `<div class="nzgrp">${esc(label(t))}</div>${t._o ? nzCard(t) : finishedCard(t)}`).join("") : `<div class="card"><div class="empty">Hozircha nazorat testi yo'q</div></div>`}`;
+  $app.querySelectorAll("[data-nz]").forEach(el => el.onclick = () => { haptic("sel"); go("intro", {code: el.dataset.nz}); });
+  bindCards();
+}
 function levelInfo(k, b) {
   const L = lessonsOf(k, b), P = progOf(k, b), open = bobTests(k, b), fin = bobFin(k, b);
   const has = {dars: !!L.dars, yozma: !!L.yozma, test: open.length + fin.length > 0, lugat: !!L.lugat};
@@ -5093,17 +5116,22 @@ function viewProMap() {
   $app.innerHTML = `<div class="titlebar"><div class="badge" style="font-size:22px">${P.ico}</div><h1>${esc(P.name)}</h1></div>
     <div class="gstat"><span>⭐ ${totalStars}${maxStars ? " / " + maxStars : ""}</span><span>🏁 ${L.filter(l => l.complete).length} / ${L.length} ${EN_KINDS.includes(k) ? "unit" : MT_KINDS.includes(k) ? "mavzu" : "bob"}</span>
       ${cur ? `<button class="scta pro" id="gcont">▶ Davom etish: ${EN_KINDS.includes(k) ? esc(cur.name || "Unit " + cur.b) : cur.b + (MT_KINDS.includes(k) ? "-mavzu" : "-bob")}</button>` : ""}</div>
+    ${GAME_KINDS.includes(k) && !EN_KINDS.includes(k) && !MT_KINDS.includes(k) ? (() => { const N = nzList(k), on = N.filter(t => t._o && state(t) !== "over");
+      return `<button class="prbtn nzbtn" id="gnz"><span>🎯</span><span class="pt"><b>Nazorat testlari</b><small>${N.length} ta${on.length ? ` · 🔴 ${on.length} tasi ochiq` : ""}</small></span><span class="pgo">›</span></button>`; })() : ""}
     <div class="gmap">${L.map((l, i) => {
       const st = l.locked ? "lock" : !l.list.length ? "soon" : l.complete ? "done" : l === cur ? "cur" : "open";
       return `<div class="gnode ${i % 2 ? "r" : "l"} ${st}">
         <button class="gball" data-b="${l.b}" ${st === "lock" || st === "soon" ? "data-x" : ""}>
           <span>${st === "lock" ? "🔒" : st === "done" ? "👑" : l.b}</span></button>
         <div class="glab"><b>${EN_KINDS.includes(k) ? esc(l.name || "Unit " + l.b) : `${l.b}-${MT_KINDS.includes(k) ? "mavzu" : "bob"}${l.name ? ": " + esc(l.name) : ""}`}</b>
-          <small>${st === "soon" ? "Tez orada" : st === "lock" ? (EN_KINDS.includes(k) ? "Oldingi unitni tugating" : MT_KINDS.includes(k) ? "Oldingi mavzuni tugating" : "Oldingi bobni tugating") : `${"★".repeat(l.stars)}${"☆".repeat(l.list.length - l.stars)}`}</small></div></div>`;
+          <small>${st === "soon" ? "Tez orada" : st === "lock" ? (EN_KINDS.includes(k) ? "Oldingi unitni tugating" : MT_KINDS.includes(k) ? "Oldingi mavzuni tugating" : "Oldingi bobni tugating") : `${"★".repeat(l.stars)}${"☆".repeat(l.list.length - l.stars)}`}</small></div></div>`
+        + (EN_KINDS.includes(k) || MT_KINDS.includes(k) ? "" : nzList(k).filter(t => nzAfter(t) === l.b).map(t => `<button class="gnzn ${t._o ? (isDone(t.code) ? "done" : state(t)) : "fin"}" data-gnz>🎯 ${esc(String(t.title).replace(/\s*\(\d+ ta\)\s*$/, ""))}<small>${t._o ? (isDone(t.code) ? "✅ Topshirildi" : state(t) === "soon" ? "⏳ " + esc(winTxt(t)) : state(t) === "over" ? "Vaqt tugagan" : "🔴 Hozir ochiq") : "Yakunlangan · natijalar"}</small></button>`).join(""));
     }).join("")}</div>
     <p class="meta" style="text-align:center;margin-top:18px">${EN_KINDS.includes(k) ? "Har unitda: 📖 matn va topshiriqlar → ✍️ yozma ish → 📝 test → 🔤 vocabulary. Hammasini bajarsangiz — keyingi unit ochiladi 👑" : MT_KINDS.includes(k) ? "Har mavzuda: 📖 tushuntirish va topshiriqlar → ✍️ yozma ish → 📝 test. Hammasini bajarsangiz — keyingi mavzu ochiladi 👑" : "Har bobda: 📖 mavzu → ✍️ yozma ish → 📝 test. Hammasini bajarsangiz — keyingi bob ochiladi 👑"}</p>
     ${EN_KINDS.includes(k) ? `<button class="prbtn" id="enr" style="margin-top:14px"><span>🏆</span><span class="pt"><b>Ingliz tili reytingi</b><small>Ball: 📖 10 · ✍️ yozma bali · 📝 test · 🔤 10</small></span><span class="pgo">›</span></button>` : ""}`;
   { const er = document.getElementById("enr"); if (er) er.onclick = () => { haptic("sel"); go("prorating", {g: "en"}); }; }
+  { const gz = document.getElementById("gnz"); if (gz) gz.onclick = () => { haptic("sel"); go("pro_nz", {k}); }; }
+  $app.querySelectorAll("[data-gnz]").forEach(el => el.onclick = () => { haptic("sel"); go("pro_nz", {k}); });
   $app.querySelectorAll(".gball").forEach(b => b.onclick = () => {
     if (b.hasAttribute("data-x")) { haptic("warning"); toast(b.closest(".gnode").classList.contains("soon") ? "Tez orada ochiladi ⏳" : "🔒 Avval oldingisini tugating"); return; }
     haptic("sel"); go("chapter", {k, b: +b.dataset.b});
@@ -5115,10 +5143,10 @@ function viewProMap() {
 function viewProLevel() {
   const {k, b} = route, l = levels(k).find(x => x.b === b) || {list: [], has: {}, done: {}, unlocked: {}, stars: 0};
   const name = ((DATA.chapters[k] || []).find(x => x[0] === b) || [])[1] || "";
-  const open = bobTests(k, b), fin = bobFin(k, b);
+  const open = bobTests(k, b), fin = bobFin(k, b).filter(t => !t.nz);
   $app.innerHTML = `<div class="titlebar"><div class="badge">${b}</div><div><div class="meta">${esc(PRO[k].name)}</div><h1>${esc(name || b + "-bob")}</h1></div></div>
     <div class="gstars">${l.list.length ? l.list.map(s => `<span class="${l.done[s] ? "on" : ""}">★</span>`).join("") : ""}</div>
-    ${bobNz(k, b).map(nzCard).join("")}
+    ${bobNz(k, b).length ? `<button class="nzlink" id="gonz">🎯 Bu bob bo'yicha nazorat ishi ochiq — Nazorat testlari bo'limida ›</button>` : ""}
     ${l.complete ? `<div class="gwin">👑 Bob to'liq yakunlandi! Keyingi bob ochildi.</div>` : ""}
     <div class="gsteps">${STAGES.filter(([s]) => EN_KINDS.includes(k) ? s !== "yozma" || l.has.yozma : s !== "lugat").map(([s, ico, t, d]) => EN_KINDS.includes(k) && s === "dars" ? (k === "en5" ? [s, ico, "Matn va topshiriqlar", "Matnni o'qing va topshiriqlarni bajaring (70%)"] : [s, ico, "Qoida va topshiriqlar", "Qoidani o'qing va topshiriqlarni bajaring (70%)"]) : [s, ico, t, d]).map(([s, ico, t, d], i) => {
       const has = l.has[s], st = !has ? "soon" : l.done[s] ? "done" : l.unlocked[s] ? "cur" : "lock";
@@ -5139,7 +5167,7 @@ function viewProLevel() {
       bindCards(); box.scrollIntoView({behavior: "smooth"});
     } else go("pro_" + s, {k, b});
   });
-  $app.querySelectorAll("[data-nz]").forEach(el => el.onclick = () => { haptic("sel"); go("intro", {code: el.dataset.nz}); });
+  { const g = document.getElementById("gonz"); if (g) g.onclick = () => { haptic("sel"); go("pro_nz", {k}); }; }
   if (l.unlocked.test && l.has.test && !l.done.test && !bobNz(k, b).length) $app.querySelector('[data-s="test"]').click();
 }
 
