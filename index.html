@@ -5509,6 +5509,16 @@ async function viewProYozma() {
   };
 }
 let SYNCING = false;
+async function restoreProg() {      // 🔄 yangi telefon yoki tozalangan kesh: o'tilgan bosqichlar serverdan qaytadi
+  const r = await apiPost({t: "myprog"}); if (!r) return false;
+  let ch = false; const p = store.get("pro:prog", {}), sent = store.get("pro:sent", {});
+  for (const key in (r.prog || {})) for (const st of r.prog[key]) {
+    if (!(p[key] || {})[st]) { p[key] = {...(p[key] || {}), [st]: Date.now()}; ch = true; }
+    sent[key] = {...(sent[key] || {}), [st]: 1}; }
+  if (ch) store.set("pro:prog", p); store.set("pro:sent", sent);
+  for (const c of (r.done || [])) if (!isDone(c)) { store.set("done:" + c, true); ch = true; }
+  return ch;
+}
 async function syncProg() {        // telefondagi bosqichlar botga yetib borguncha har safar qayta yuboriladi (reyting va ustoz paneli uchun)
   if (!AUTH || SYNCING) return; SYNCING = true;
   try {
@@ -5780,6 +5790,7 @@ async function load() {
   const running = DATA.open.find(t => store.get("ex:" + t.code, null) && !isDone(t.code));
   if (running) { route = {v: "intro", code: running.code}; history_ = [{v: "home"}]; }
   render();
+  restoreProg().then(ch => { if (ch && !["exam", "game", "dnk"].includes(route.v)) render(); });
   flushPending(); flushYozma(); syncProg();
   setInterval(async () => { if (!["exam", "game", "dnk"].includes(route.v)) { if (await load()) flushPending(); flushYozma(); syncProg(); } }, 120000);
 })();
