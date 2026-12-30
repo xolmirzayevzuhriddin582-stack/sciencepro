@@ -994,6 +994,23 @@
   .nzgrp{margin:18px 2px 0;font-size:11.5px;font-weight:900;letter-spacing:1.4px;text-transform:uppercase;color:#FFD36E}
   .nzbtn{border:1.5px solid rgba(255,211,110,.7)!important;background:linear-gradient(135deg,rgba(255,211,110,.14),rgba(198,47,62,.14))!important}
   .nzlink{display:block;width:100%;margin:12px 0 2px;padding:12px 14px;border-radius:14px;border:1.5px solid #FFD36E;background:rgba(255,211,110,.12);color:var(--text);font:700 13.5px/1.35 inherit;text-align:left;cursor:pointer}
+  .gemc{height:40px;padding:0 12px;border-radius:12px;border:1px solid rgba(16,86,63,.35);background:linear-gradient(135deg,rgba(16,86,63,.16),rgba(16,86,63,.06));color:var(--text);font:800 15px/1 inherit;display:inline-flex;align-items:center;gap:6px;cursor:pointer;flex:none}
+  .gemc b{font-variant-numeric:tabular-nums}.titlebar .gemc{margin-left:auto}
+  .bxh{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:4px 0 14px;padding:16px 18px;border-radius:16px;background:linear-gradient(135deg,#0B3B2E,#10563F);color:#fff}
+  .bxh small{display:block;font-size:12px;opacity:.75;font-weight:600;letter-spacing:.3px}.bxh b{font-size:28px;font-weight:800;line-height:1.1}
+  .bxh .gm{font-size:30px}
+  .bxc{border:1px solid var(--line,rgba(127,127,127,.2));border-radius:14px;padding:16px;margin-bottom:12px;background:var(--card,var(--bg2))}
+  .bxc h3{margin:0 0 4px;font-size:17px}.bxc .meta{margin-bottom:12px}
+  .bxst{font-weight:700;font-size:14px;padding:10px 12px;border-radius:10px;background:var(--bg2)}
+  .bxw{border-left:3px solid #E0A82E;padding:14px 16px;border-radius:12px;background:rgba(224,168,46,.10);margin:6px 0 16px}
+  .bxw b{display:block;margin-bottom:8px;font-size:16px}.bxw ul{margin:0;padding-left:18px}.bxw li{margin:6px 0;line-height:1.4}
+  .bxbar{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:10px 14px;margin:0 -2px 12px;border-radius:12px;background:var(--bg2);font-weight:700}
+  .bxbar .tm{font-variant-numeric:tabular-nums}.bxbar .tm.low{color:var(--bad)}
+  .bxq{border:1px solid var(--line,rgba(127,127,127,.2));border-radius:14px;padding:14px;margin-bottom:12px}
+  .bxq .qt{font-weight:700;line-height:1.45;margin-bottom:10px}.bxq .qt span{color:var(--hint);margin-right:6px}
+  .bxo{display:block;width:100%;text-align:left;border:1px solid var(--line,rgba(127,127,127,.25));background:transparent;color:var(--text);border-radius:10px;padding:11px 12px;margin:6px 0;font:600 15px/1.35 inherit;cursor:pointer}
+  .bxo b{display:inline-block;width:22px;color:var(--hint)}.bxo.on{border-color:#10563F;background:rgba(16,86,63,.14)}
+  .bxr{display:flex;justify-content:space-between;padding:10px 12px;border-radius:10px;margin:6px 0;background:var(--bg2);font-weight:600}
   .gnzn{display:flex;flex-direction:column;align-items:center;gap:2px;margin:-4px auto 20px;padding:9px 16px;max-width:82%;border-radius:999px;border:2px solid #FFD36E;background:linear-gradient(135deg,rgba(255,211,110,.22),rgba(198,47,62,.22));color:var(--text);font:800 13px/1.25 inherit;cursor:pointer;text-align:center}
   .gnzn small{font-weight:700;font-size:11px;color:var(--hint)}.gnzn.done,.gnzn.fin{border-color:#3DDC84}.gnzn.open{box-shadow:0 0 0 4px rgba(198,47,62,.25)}
   .intro.nz{border:2px solid #FFD36E;box-shadow:0 0 0 4px rgba(255,211,110,.12)}
@@ -1457,6 +1474,8 @@ function go(v, extra = {}, push = true) {
 let VIEWER = null;
 function back() {
   if (VIEWER) { VIEWER.close(); return; }     // kattalashtirilgan rasm ochiq bo'lsa — avval uni yopamiz
+  if (route.v === "bonus" && BX.run) { bxConfirmLeave().then(ok => { if (ok) { route = history_.pop() || {v: "home"}; render(); } }); return; }
+  if (route.v === "bonus" && (BX.warn || BX.res)) { BX.warn = BX.res = null; render(); return; }
   if (route.v === "exam") { leaveExam(); return; }
   if (route.v === "game" && G.phase === "play") { gameExit(); return; }
   if (route.v === "game") clearInterval(G.timer);
@@ -1467,6 +1486,7 @@ function back() {
 if (tg && tg.BackButton) tg.BackButton.onClick(back);
 $nav.onclick = e => {
   const b = e.target.closest("button"); if (!b) return;
+  if (BX.run) { bxConfirmLeave().then(ok => { if (ok) { history_ = []; route = {v: b.dataset.go}; render(); } }); return; }
   haptic("sel"); history_ = []; route = {v: b.dataset.go}; render(); window.scrollTo({top: 0});
 };
 
@@ -1486,7 +1506,7 @@ function render() {
   SNOW.set(!inExam); MUSIC.quiet(inExam);
   $nav.style.display = inExam ? "none" : "";
   [...$nav.children].forEach(b => b.classList.toggle("on", b.dataset.go === route.v ||
-    (b.dataset.go === "home" && ["section", "chapter", "intro", "kurslar", "natijalar", "testlar", "biz", "aloqa", "premium", "lab", "en_topics", "en_topic", "en_learn", "en_quiz", "en_rc", "en_rcu", "en_rcp", "en_jv", "pro_lugat", "rcrating", "prorating", "staff", "pro_dars", "pro_yozma", "pro_nz"].includes(route.v))));
+    (b.dataset.go === "home" && ["section", "chapter", "intro", "kurslar", "natijalar", "testlar", "biz", "aloqa", "premium", "lab", "en_topics", "en_topic", "en_learn", "en_quiz", "en_rc", "en_rcu", "en_rcp", "en_jv", "pro_lugat", "rcrating", "prorating", "staff", "pro_dars", "pro_yozma", "pro_nz", "bonus"].includes(route.v))));
   if (tg && tg.BackButton) (["home", "rating", "me"].includes(route.v) ? tg.BackButton.hide() : tg.BackButton.show());
   if (tg) { try { inExam ? tg.enableClosingConfirmation() : tg.disableClosingConfirmation(); } catch (e) {} }
   // Testning mavzuli foni (masalan, Quyosh sistemasi) — faqat shu test ochiq paytda
@@ -1495,7 +1515,7 @@ function render() {
   const pro = inPro(); document.documentElement.classList.toggle("th-pro", pro); document.documentElement.classList.toggle("th-mt", !pro && typeof inMt === "function" && inMt());
   if (route.v !== "natijalar") { const rb = document.getElementById("rbg"); if (rb) rb.remove(); clearInterval(window._rsl); }
   FX.set(route.v === "game" || route.v === "dnk" || (route.v === "natijalar" && (DATA.results_bg || []).length) || (route.v === "exam" && !(ct && ct.theme === "space")) ? "off" : (ct && ct.theme === "space") || pro ? "space" : "soft");
-  (({pro_map: viewProMap, pro_nz: viewProNz, pro_level: viewProLevel, pro_dars: viewProDars, pro_yozma: viewProYozma, pro_lock: viewProLock, pro_home: viewPro, mt_home: viewMath, mt_lock: viewMtLock, mg: viewMg, mg_play: viewMgPlay, mt_daily: viewMtDaily, mt_tree: viewMtTree, en_lock: viewEnLock, en_home: viewEnglish, lab: viewLab, premium: viewPremium, testlar: viewTests, biz: viewAbout, aloqa: viewContact, kurslar: viewCourses, natijalar: viewResults, dnk: viewDnk, game: viewGame, home: viewHome, section: viewSection, chapter: viewChapter, intro: viewIntro, exam: viewExam, review: viewReview, rating: viewRating, me: viewMe, en_topics: viewEnTopics, en_topic: viewEnTopic, en_learn: viewEnLearn, en_quiz: viewEnQuiz, en_rc: viewEnRC, en_rcu: viewEnRCU, en_rcp: viewEnRCP, en_jv: viewEnJV, pro_lugat: viewProLugat, rcrating: viewRcRating, staff: viewStaff, prorating: viewProRating})[enLocked() ? "en_lock" : proLocked() ? "pro_lock" : mtLocked() ? "mt_lock" : route.v === "home" && store.get("sect", "sci") === "en" ? "en_home"
+  (({bonus: viewBonus, pro_map: viewProMap, pro_nz: viewProNz, pro_level: viewProLevel, pro_dars: viewProDars, pro_yozma: viewProYozma, pro_lock: viewProLock, pro_home: viewPro, mt_home: viewMath, mt_lock: viewMtLock, mg: viewMg, mg_play: viewMgPlay, mt_daily: viewMtDaily, mt_tree: viewMtTree, en_lock: viewEnLock, en_home: viewEnglish, lab: viewLab, premium: viewPremium, testlar: viewTests, biz: viewAbout, aloqa: viewContact, kurslar: viewCourses, natijalar: viewResults, dnk: viewDnk, game: viewGame, home: viewHome, section: viewSection, chapter: viewChapter, intro: viewIntro, exam: viewExam, review: viewReview, rating: viewRating, me: viewMe, en_topics: viewEnTopics, en_topic: viewEnTopic, en_learn: viewEnLearn, en_quiz: viewEnQuiz, en_rc: viewEnRC, en_rcu: viewEnRCU, en_rcp: viewEnRCP, en_jv: viewEnJV, pro_lugat: viewProLugat, rcrating: viewRcRating, staff: viewStaff, prorating: viewProRating})[enLocked() ? "en_lock" : proLocked() ? "pro_lock" : mtLocked() ? "mt_lock" : route.v === "home" && store.get("sect", "sci") === "en" ? "en_home"
     : route.v === "home" && store.get("sect", "sci") === "pro" ? "pro_home"
     : route.v === "home" && store.get("sect", "sci") === "mt" ? "mt_home"
     : route.v === "section" && GAME_KINDS.includes(route.k) ? "pro_map" : route.v === "chapter" && GAME_KINDS.includes(route.k) ? "pro_level" : route.v] || viewEnglish)();
@@ -1644,7 +1664,7 @@ function viewHome() {
   const res = DATA.results || [];
   $app.innerHTML = `${garland()}
     <header class="sbar"><div class="brand">${lockup()}</div>
-      <span class="sbt">
+      <span class="sbt">${gemChip()}
         <button class="sib" id="th" aria-label="Tungi rejim">${document.documentElement.dataset.theme === "dark" ? "☀️" : "🌙"}</button>
         ${canFS() ? `<button class="sib" id="fs" aria-label="To'liq ekran">${tg.isFullscreen ? "🗗" : "⛶"}</button>` : ""}
         <button class="sib" id="mn" aria-label="Menyu">☰</button></span></header>
@@ -1663,6 +1683,7 @@ function viewHome() {
     ${DATA.banner ? `<img class="banner-img" src="${esc(DATA.banner)}" alt="" onerror="this.remove()">` : ""}
     <div class="shd"><h2>Bo'limlar</h2><p>Kerakli bo'limni tanlang</p></div>
     <div class="stiles">
+      ${stile("bonus", "🎁", "#10563F", "Bonus olish", "Mantiqiy savollar, 💎 olmos yig'ing")}
       ${stile("mock", "🧪", "var(--c-mock)", "Mock Exam", mockOpen ? `${mockOpen} ta imtihon ochiq` : "Imtihon formatida sinov")}
       ${stile("testlar", "📝", "var(--c-sinf5)", "Testlar", `${totalTests} ta ochiq test`)}
       ${stile("lab", "🔭", "#4F46E5", "Kosmik laboratoriya", "Yer, Oy, tutilishlar — o'zing harakatlantir")}
@@ -1710,7 +1731,7 @@ function goPage(k) {
   if (k === "game") return go("game");
   go(k);
 }
-const MENU = [["home", "🏠", "Bosh sahifa"], ["sci", "🔬", "Tabiiy fan"], ["en", "🇬🇧", "Ingliz tili (bepul)"], ["pro", "💎", "Pro kurs (pullik)"], ["mock", "🧪", "Mock Exam"], ["testlar", "📝", "Testlar"], ["lab", "🔭", "Kosmik laboratoriya"], ["kurslar", "🎓", "Kurslar"], ["natijalar", "🏆", "Natijalar"],
+const MENU = [["home", "🏠", "Bosh sahifa"], ["bonus", "🎁", "Bonus olish (💎 olmos)"], ["sci", "🔬", "Tabiiy fan"], ["en", "🇬🇧", "Ingliz tili (bepul)"], ["pro", "💎", "Pro kurs (pullik)"], ["mock", "🧪", "Mock Exam"], ["testlar", "📝", "Testlar"], ["lab", "🔭", "Kosmik laboratoriya"], ["kurslar", "🎓", "Kurslar"], ["natijalar", "🏆", "Natijalar"],
   ["rating", "🏅", "Reyting"], ["premium", "💎", "Premium"], ["biz", "🏫", "Maktabimiz"], ["aloqa", "💬", "Bog'lanish"], ["me", "👤", "Profil"]];
 function openMenu() {
   haptic("sel");
@@ -4176,7 +4197,7 @@ const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
 
 function enHeader(title) {
   return `${garland()}<header class="sbar"><div class="brand" title="${esc(title)}">${lockup()}</div>
-    <span class="sbt"><button class="sib" id="th" aria-label="Tungi rejim">${document.documentElement.dataset.theme === "dark" ? "☀️" : "🌙"}</button>
+    <span class="sbt">${gemChip()}<button class="sib" id="th" aria-label="Tungi rejim">${document.documentElement.dataset.theme === "dark" ? "☀️" : "🌙"}</button>
     <button class="sib" id="mn" aria-label="Menyu">☰</button></span></header>`;
 }
 const sectSwitch = () => {
@@ -5077,6 +5098,136 @@ function nzList(k) {
   const fin = kinds.flatMap(x => ((DATA.kinds[x] || {}).tests || []).filter(t => t.nz).map(t => ({...t, kind: x}))).filter(fit);
   return [...open, ...fin].sort((a, b) => nzAfter(a) - nzAfter(b) || (a.closes || 0) - (b.closes || 0));
 }
+// ---------------- 🎁 Bonus olish (+ yuqoridagi 💎 olmos belgisi)
+let GEMS = null;
+const gemChip = () => `<button class="gemc" data-gem aria-label="Olmoslar">💎 <b>${GEMS === null ? "…" : GEMS}</b></button>`;
+function setGems(n) { if (typeof n !== "number") return; GEMS = n; document.querySelectorAll(".gemc b").forEach(b => b.textContent = n); }
+document.addEventListener("click", e => { const g = e.target.closest("[data-gem]"); if (g && route.v !== "bonus" && !BX.run) { haptic("sel"); go("bonus"); } });
+// (mantiqiy savollar → 💎 olmos) ----------------
+const BX = {run: null, away: 0, timer: null, list: null, warn: null, res: null};
+function bxLeft() { return BX.run ? Math.max(0, Math.round((BX.run.end - Date.now()) / 1000)) : 0; }
+async function bxAbort(why) {
+  if (!BX.run) return;
+  const id = BX.run.id; BX.run = null; clearInterval(BX.timer);
+  try { tg.disableClosingConfirmation(); } catch (e) {}
+  store.set("bonus:run", null);
+  try { fetch(DATA.api + "/app", {method: "POST", keepalive: true, headers: {"Content-Type": "application/json"}, body: JSON.stringify({k: AUTH, t: "babort", id})}); } catch (e) {}
+  BX.list = null; haptic("error");
+  if (why === "away") {
+    const m = "📵 Siz ilovadan chiqdingiz.\nShartga ko'ra bu urinish bekor qilindi, olmos berilmaydi.";
+    try { tg && tg.showAlert && tg.isVersionAtLeast && tg.isVersionAtLeast("6.2") ? tg.showAlert(m) : toast(m, 4000); } catch (e) { toast(m, 4000); }
+  }
+  if (route.v === "bonus") render();
+}
+(() => {   // chiqib ketishni kuzatish
+  const leave = () => { if (BX.run && !BX.away) BX.away = Date.now(); };
+  const back = () => {
+    if (!BX.run || !BX.away) return;
+    const sec = (Date.now() - BX.away) / 1000; BX.away = 0;
+    if (sec >= 1.2) bxAbort("away");                 // juda qisqa (bildirishnoma pardasi) — hisoblanmaydi
+  };
+  document.addEventListener("visibilitychange", () => document.hidden ? leave() : back());
+  addEventListener("pagehide", () => { if (BX.run) bxAbort("close"); });
+  try { tg && tg.onEvent && (tg.onEvent("deactivated", leave), tg.onEvent("activated", back)); } catch (e) {}
+})();
+function bxCheckStale() {   // ilova yopilib qayta ochilgan bo'lsa — eski urinish bekor
+  const id = store.get("bonus:run", null);
+  if (id && !BX.run && AUTH) { store.set("bonus:run", null); apiPost({t: "babort", id}); }
+}
+async function bxConfirmLeave() {
+  if (!BX.run) return true;
+  const ok = await confirmBox("Hozir chiqsangiz, urinish bekor bo'ladi va olmos berilmaydi. Qayta ishlab bo'lmaydi.\n\nChiqasizmi?");
+  if (ok) await bxAbort("nav");
+  return ok;
+}
+function viewBonus() {
+  if (BX.run) return bxDrawRun();
+  if (BX.res) return bxDrawRes();
+  if (BX.warn) return bxDrawWarn();
+  const L = BX.list;
+  $app.innerHTML = `<div class="titlebar"><div class="badge" style="font-size:22px">🎁</div><div><div class="meta">Olmos yig'ing</div><h1>Bonus olish</h1></div>${gemChip()}</div>
+    <div class="bxh"><div><small>SIZNING OLMOSLARINGIZ</small><b>${L ? L.bal : "…"}</b></div><span class="gm">💎</span></div>
+    ${!L ? `<div class="card" style="text-align:center;padding:30px"><div class="spin"></div></div>`
+      : L.items.length ? L.items.map(b => `<div class="bxc"><h3>${esc(b.title)}</h3>
+        <div class="meta">${b.n} ta savol, har to'g'ri javob uchun ${b.reward} 💎<br>Vaqt: ${b.mins} daqiqa, faqat 1 marta</div>
+        ${b.st === "new" ? `<button class="btn" data-bx="${esc(b.id)}">Boshlash</button>`
+        : b.st === "done" ? `<div class="bxst">✅ ${b.correct}/${b.n} to'g'ri, +${b.gems} 💎</div>`
+        : b.st === "void" ? `<div class="bxst">📵 Bekor qilingan: ishlash vaqtida ilovadan chiqilgan</div>`
+        : `<div class="bxst">⏳ Ishlanmoqda</div>`}</div>`).join("")
+      : `<div class="card"><div class="empty">Hozircha bonus savollar yo'q</div></div>`}`;
+  if (!L) apiPost({t: "bonus"}).then(r => { BX.list = r || {items: [], bal: GEMS || 0}; if (r) setGems(r.bal); if (route.v === "bonus") render(); });
+  $app.querySelectorAll("[data-bx]").forEach(el => el.onclick = () => {
+    haptic("sel"); BX.warn = BX.list.items.find(b => b.id === el.dataset.bx); render(); window.scrollTo({top: 0}); });
+}
+function bxDrawWarn() {
+  const b = BX.warn;
+  $app.innerHTML = `<div class="titlebar"><div class="badge" style="font-size:22px">⚠️</div><div><div class="meta">Boshlashdan oldin o'qing</div><h1>${esc(b.title)}</h1></div></div>
+    <div class="bxw"><b>Diqqat! Shartlar</b><ul>
+      <li>${b.n} ta mantiqiy savol, har bir to'g'ri javob uchun <b style="display:inline">${b.reward} 💎</b> olmos.</li>
+      <li>Vaqt: <b style="display:inline">${b.mins} daqiqa</b>. Vaqt tugasa, javoblar o'zi topshiriladi.</li>
+      <li>Ishlash davomida <b style="display:inline">ilovadan chiqmang</b>: botga, boshqa ilovaga yoki chatga o'tsangiz, ilovani yopsangiz yoki kichraytirsangiz, urinish <b style="display:inline">bekor bo'ladi</b> va olmos berilmaydi.</li>
+      <li>Faqat <b style="display:inline">1 marta</b> ishlash mumkin. Bekor bo'lgan urinishni qayta boshlab bo'lmaydi.</li>
+      <li>Internet yaxshi joyda, xotirjam vaqtda boshlang.</li></ul></div>
+    <button class="btn" id="bxgo">Tushundim, boshlash</button>
+    <button class="btn ghost" id="bxno" style="margin-top:10px">Ortga</button>`;
+  document.getElementById("bxno").onclick = () => { haptic("sel"); BX.warn = null; render(); };
+  document.getElementById("bxgo").onclick = async () => {
+    haptic("sel");
+    const id = BX.warn.id;
+    $app.innerHTML = `<div class="card" style="text-align:center;padding:40px 18px"><div class="spin"></div><p>Yuklanmoqda…</p></div>`;
+    const r = await apiPost({t: "bstart", id});
+    BX.warn = null; BX.list = null;
+    if (!r) { toast("Internet bilan bog'lanib bo'lmadi. Qayta urinib ko'ring.", 3500); render(); return; }
+    BX.run = {id, title: r.title, reward: r.reward, q: r.q, a: r.q.map(() => null), end: Date.now() + r.left * 1000};
+    BX.away = 0; store.set("bonus:run", id);
+    try { tg.enableClosingConfirmation(); } catch (e) {}
+    BX.timer = setInterval(() => {
+      if (!BX.run) return clearInterval(BX.timer);
+      const el = document.getElementById("bxtm"), s = bxLeft();
+      if (el) { el.textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`; el.classList.toggle("low", s <= 60); }
+      if (s <= 0) bxSubmit();
+    }, 1000);
+    render(); window.scrollTo({top: 0});
+  };
+}
+function bxDrawRun() {
+  const R = BX.run, s = bxLeft(), n = R.a.filter(x => x !== null).length;
+  $app.innerHTML = `<div class="bxbar"><span>🎁 ${n}/${R.q.length} belgilandi</span><span class="tm${s <= 60 ? " low" : ""}" id="bxtm">${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}</span></div>
+    <div class="tip" style="margin-bottom:12px">📵 Ilovadan chiqsangiz, urinish bekor bo'ladi.</div>
+    ${R.q.map((q, i) => `<div class="bxq"><div class="qt"><span>${i + 1}.</span>${botHtml(q.q)}</div>
+      ${q.img ? `<img src="${esc(q.img)}" alt="" style="max-width:100%;border-radius:8px;margin-bottom:8px">` : ""}
+      ${q.o.map((o, j) => `<button class="bxo${R.a[i] === j ? " on" : ""}" data-q="${i}" data-o="${j}"><b>${"ABCDEF"[j]})</b>${esc(o)}</button>`).join("")}</div>`).join("")}
+    <button class="btn" id="bxsub">Yakunlash</button>`;
+  $app.querySelectorAll("[data-q]").forEach(el => el.onclick = () => {
+    haptic("sel"); R.a[+el.dataset.q] = +el.dataset.o;
+    el.parentElement.querySelectorAll(".bxo").forEach(b => b.classList.toggle("on", b === el));
+    const c = document.querySelector(".bxbar span"); if (c) c.textContent = `🎁 ${R.a.filter(x => x !== null).length}/${R.q.length} belgilandi`;
+  });
+  document.getElementById("bxsub").onclick = async () => {
+    const empty = R.a.filter(x => x === null).length;
+    if (empty && !(await confirmBox(`${empty} ta savol belgilanmagan. Shunday yakunlaysizmi?`))) return;
+    bxSubmit();
+  };
+}
+async function bxSubmit() {
+  const R = BX.run; if (!R || R.sending) return;
+  R.sending = true; clearInterval(BX.timer);
+  $app.innerHTML = `<div class="card" style="text-align:center;padding:40px 18px"><div class="spin"></div><p>${T("sending")}</p></div>`;
+  let r = null;
+  for (let i = 0; i < 3 && !r; i++) { r = await apiPost({t: "bsub", id: R.id, a: R.a}); if (!r) await new Promise(z => setTimeout(z, 1500)); }
+  if (!r) { R.sending = false; toast("Javob yetib bormadi. Internetni tekshirib, «Yakunlash»ni yana bosing.", 4000); render(); return; }
+  BX.run = null; store.set("bonus:run", null); BX.list = null;
+  try { tg.disableClosingConfirmation(); } catch (e) {}
+  BX.res = {...r, q: R.q}; setGems(r.bal); haptic(r.gems ? "success" : "warning"); render(); window.scrollTo({top: 0});
+}
+function bxDrawRes() {
+  const r = BX.res;
+  $app.innerHTML = `<div class="titlebar"><div class="badge" style="font-size:22px">${r.gems ? "💎" : "🎁"}</div><div><div class="meta">Natija</div><h1>${r.correct}/${r.n} to'g'ri</h1></div></div>
+    <div class="bxh"><div><small>OLINDI</small><b>+${r.gems} olmos</b></div><div style="text-align:right"><small>BALANS</small><b>${r.bal}</b></div></div>
+    ${r.res.map((ok, i) => `<div class="bxr"><span>${i + 1}-savol</span><span>${ok ? "✅ To'g'ri" : "❌ Noto'g'ri"}</span></div>`).join("")}
+    <button class="btn" id="bxok" style="margin-top:14px">Bonus bo'limiga qaytish</button>`;
+  document.getElementById("bxok").onclick = () => { haptic("sel"); BX.res = null; render(); };
+}
 function viewProNz() {
   const k = route.k, L = nzList(k);
   const label = t => { const a = nzAfter(t), m = String(t.title).match(/(\d+)\s*[–-]\s*(\d+)-bob/); return m ? `${m[1]}–${m[2]}-boblardan keyin` : a ? `${a}-bobdan keyin` : ""; };
@@ -5818,7 +5969,7 @@ async function load() {
   const running = DATA.open.find(t => store.get("ex:" + t.code, null) && !isDone(t.code));
   if (running) { route = {v: "intro", code: running.code}; history_ = [{v: "home"}]; }
   render();
-  restoreProg().then(ch => { if (ch && !["exam", "game", "dnk"].includes(route.v)) render(); });
+  bxCheckStale(); apiPost({t: "bonus"}).then(r => { if (r) setGems(r.bal); }); restoreProg().then(ch => { if (ch && !["exam", "game", "dnk"].includes(route.v)) render(); });
   flushPending(); flushYozma(); syncProg();
   setInterval(async () => { if (!["exam", "game", "dnk"].includes(route.v)) { if (await load()) flushPending(); flushYozma(); syncProg(); } }, 120000);
 })();
