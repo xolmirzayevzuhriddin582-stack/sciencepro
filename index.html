@@ -5142,6 +5142,17 @@ async function bxConfirmLeave() {
   if (ok) await bxAbort("nav");
   return ok;
 }
+async function bxDiag() {      // nima uchun ulanmadi — qisqa tafsilot (ustozga yuborish uchun)
+  if (!DATA || !DATA.api) return "Tafsilot: ilovada server manzili yo'q (api)";
+  if (!AUTH) return "Tafsilot: kirish kaliti yo'q (k)";
+  const host = String(DATA.api).replace(/^https?:\/\//, "");
+  const t = async (opt) => { const c = new AbortController(), tm = setTimeout(() => c.abort(), 10000);
+    try { const r = await fetch(DATA.api + "/app", {...opt, signal: c.signal}); clearTimeout(tm); return "HTTP " + r.status + " " + (await r.text()).slice(0, 80); }
+    catch (e) { clearTimeout(tm); return (e.name === "AbortError" ? "javob kelmadi (10 s)" : "tarmoq xatosi: " + e.message); } };
+  const g = await t({method: "GET"});
+  const p = await t({method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({k: AUTH, t: "bonus"})});
+  return `Tafsilot: ${host} | GET: ${g} | POST: ${p}`;
+}
 function viewBonus() {
   if (BX.run) return bxDrawRun();
   if (BX.res) return bxDrawRes();
@@ -5149,7 +5160,7 @@ function viewBonus() {
   const L = BX.list;
   $app.innerHTML = `<div class="titlebar"><div class="badge" style="font-size:22px">🎁</div><div><div class="meta">Olmos yig'ing</div><h1>Bonus olish</h1></div>${gemChip()}</div>
     <div class="bxh"><div><small>SIZNING OLMOSLARINGIZ</small><b>${L ? L.bal : GEMS !== null ? GEMS : "…"}</b></div><span class="gm">💎</span></div>
-    ${BX.err ? `<div class="card" style="text-align:center;padding:26px 18px"><p style="margin:0 0 14px">Server bilan bog'lanib bo'lmadi. Internetni tekshirib, qayta urinib ko'ring.</p><button class="btn" id="bxrt">Qayta urinish</button></div>`
+    ${BX.err ? `<div class="card" style="text-align:center;padding:26px 18px"><p style="margin:0 0 14px">Server bilan bog'lanib bo'lmadi. Internetni tekshirib, qayta urinib ko'ring.</p><button class="btn" id="bxrt">Qayta urinish</button>${BX.why ? `<p class="meta" style="margin:12px 0 0;word-break:break-all">${esc(BX.why)}</p>` : ""}</div>`
       : !L ? `<div class="card" style="text-align:center;padding:30px"><div class="spin"></div></div>`
       : L.items.length ? L.items.map(b => `<div class="bxc"><h3>${esc(b.title)}</h3>
         <div class="meta">${b.n} ta savol, har to'g'ri javob uchun ${b.reward} 💎<br>Vaqt: ${b.mins} daqiqa, faqat 1 marta</div>
@@ -5167,12 +5178,13 @@ function viewBonus() {
         r = await apiPost({t: "bonus"});
       }
       BX.loading = false;
-      if (r && Array.isArray(r.items)) { BX.list = r; BX.err = false; setGems(r.bal); } else BX.err = true;
+      if (r && Array.isArray(r.items)) { BX.list = r; BX.err = false; setGems(r.bal); }
+      else { BX.err = true; BX.why = await bxDiag(); }
       if (route.v === "bonus") render();
     })();
   }
   const rt = document.getElementById("bxrt");
-  if (rt) rt.onclick = () => { haptic("sel"); BX.err = false; BX.list = null; render(); };
+  if (rt) rt.onclick = () => { haptic("sel"); BX.err = false; BX.why = ""; BX.list = null; render(); };
   $app.querySelectorAll("[data-bx]").forEach(el => el.onclick = () => {
     haptic("sel"); BX.warn = BX.list.items.find(b => b.id === el.dataset.bx); render(); window.scrollTo({top: 0}); });
 }
