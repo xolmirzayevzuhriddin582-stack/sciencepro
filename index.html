@@ -1426,7 +1426,7 @@ const SEC = {
   ingliz:{c: "var(--c-ingliz)", d: "d_ingliz", icon: ICO('<path d="M4 5h11a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3H9l-4 3v-3a3 3 0 0 1-1-2.2V5Z"/><path d="M7.5 13l2-6 2 6M8.2 11h2.6"/><path d="M18 9h1.5A1.5 1.5 0 0 1 21 10.5V19l-2.5-2H14"/>')},
   enmock:{c: "#1E4FA8", d: "d_mock", icon: "🏆"},
   dnk:   {c: "var(--c-dnk)", d: "d_dnk", icon: ICO('<path d="M7 3c0 6 10 6 10 12s-10 6-10 6M17 3c0 6-10 6-10 12s10 6 10 6M8 7h8M8 17h8"/>')},
-  kurs5: {c: "#FF5FA2", d: "d_sinf", icon: "🌱"}, kurs6: {c: "#7C5CFF", d: "d_sinf", icon: "⚛️"}, mockpro: {c: "#FFB020", d: "d_mock", icon: "🏆"},
+  kurs5: {c: "#FF5FA2", d: "d_sinf", icon: "🌱"}, kurs6: {c: "#7C5CFF", d: "d_sinf", icon: "⚛️"}, mockpro: {c: "#FFB020", d: "d_mock", icon: "🏆"}, baza5: {c: "#C9A862", d: "d_sinf", icon: "📚"},
   mavzu: {c: "var(--c-mavzu)", d: "d_mavzu", icon: ICO('<path d="M4 5h16M4 12h16M4 19h10"/>')},
 };
 const HERO_ART = `<svg class="art" viewBox="0 0 400 300" preserveAspectRatio="xMaxYMin slice" fill="none"
@@ -4498,9 +4498,10 @@ function viewEnQuiz() {
 }
 
 // ================= 💎 Pro kurs (pullik bo'lim, kod bilan) =================
-const PAID = ["kurs5", "kurs6", "mockpro"];
+const PAID = ["kurs5", "kurs6", "mockpro", "baza5"];
 const PRO = {
   kurs5:   {name: "5-sinf Pro kurs", ico: "🌱", d: "Har bir bob bo'yicha chuqur testlar", g: "linear-gradient(135deg,#FF5FA2,#FF9A3D)"},
+  baza5:   {name: "Test bazasi: 5-sinf", ico: "📚", d: "Har bobdan 160 tadan test, kitob tartibida", g: "linear-gradient(135deg,#0B3B2E,#C9A862)"},
   kurs6:   {name: "6-sinf Pro kurs", ico: "⚛️", d: "Har bir bob bo'yicha chuqur testlar", g: "linear-gradient(135deg,#7C5CFF,#22D3EE)"},
   mockpro: {name: "MOCK PRO EXAM", ico: "🏆", d: "Imtihon formatidagi kuchaytirilgan sinov", g: "linear-gradient(135deg,#FFB020,#FF4D6D)"},
   en4:     {name: "4-sinf Ingliz tili", ico: "🧒", d: "Unitlar: qoida va topshiriqlar → test → vocabulary", g: "linear-gradient(135deg,#FF8A3D,#FF5FA2)"},
@@ -4551,7 +4552,7 @@ function viewProOffer() {
       <ul>${feats.map(f => `<li>${f}</li>`).join("")}</ul>
       <button class="btn pofb" data-plan="${p}">${bal !== null && bal >= P[p] ? `${P[p]} 💎 evaziga olish` : `${P[p]} 💎 kerak`}</button></div>`;
   const full = ["Pro kursning hamma bo'limlari", "Har juma MOCK PRO imtihoni", "Haftada 2 marta jonli dars: test tahlili va mavzu tushuntirish",
-    "«Test tahlili va mavzular»: yechish usullari, video", "Yopiq o'quvchilar guruhi"];
+    "«Test bazasi»: har bobdan 160 ta test, yechimlari bilan", "Yopiq o'quvchilar guruhi"];
   $app.innerHTML = `${enHeader("💎 Pro kurs")}${sectSwitch()}
     <section class="pohero"><span>SCIENCE PRO</span><h1>Pro kurs obuna bilan ochiladi</h1>
       <p>5 va 6-sinf Tabiiy fan: bob testlari, darslar, har haftalik mock imtihon va jonli darslar</p></section>
@@ -4687,9 +4688,7 @@ function viewPro() {
         <em>${n ? `${n} ta test · ${d} ta ishlangan` : k === "mockpro" ? "Imtihonlar tez orada" : `${chs(k)} ta bob · testlar tez orada`}</em></span>
         <span class="pgo">›</span>${n ? `<span class="pbar"><i style="width:${100 * d / n}%"></i></span>` : ""}</button>`;
     }).join("")}
-      <button class="ptile${subOn() && !proAccess("tahlil") ? " lk" : ""}" style="--g:linear-gradient(135deg,#0B3B2E,#C9A862)" data-pk="tahlil">${subOn() && !proAccess("tahlil") ? `<span class="plk">🔒</span>` : ""}
-        <span class="pico">📚</span><span class="pt"><b>Test tahlili va mavzular</b><small>Yechish usullari, mavzu tushuntirishlari, qiynalayotgan mavzular</small>
-        <em>5 va 6-sinf, tez orada</em></span><span class="pgo">›</span></button></div>
+</div>
     <div class="shd"><h2>Pro'da nimalar bor?</h2></div>
     <div class="pfeat">
       <div><span>📚</span><b>Har bir bob</b><p>Darslikning har bobi uchun alohida test.</p></div>
