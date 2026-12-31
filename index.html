@@ -1449,7 +1449,9 @@ let PREM_LOCAL = 0, MOCKP_LOCAL = 0;
 let DATA = null, ME = null, PROFILE = null, PREM = 0, MOCKP = 0, myHash = params.get("u") || "";
 const isPrem = () => PREM > Date.now();
 // 👨‍🏫 Ustoz (bot admini): bosqich shartlari, qulflar va kodsiz — hammasi ochiq, ko'rib chiqish uchun
-const isTeacher = () => !!(DATA && myHash && (DATA.admins || []).includes(myHash));
+const isAdminReal = () => !!(DATA && myHash && (DATA.admins || []).includes(myHash));
+// 👁 Ustoz «O'quvchi ko'rinishi»ni yoqsa — qulflar o'quvchidagidek ko'rinadi (tekshirish uchun)
+const isTeacher = () => isAdminReal() && !store.get("asStudent", false);
 // Premium testlar GitHub'da emas — bot (API) orqali, faqat premium o'quvchiga beriladi
 const tsrc = t => t.premium ? `${DATA.api || ""}/p/${encodeURIComponent(AUTH)}/${t.code}/test.json` : t.src;
 let route = {v: "home"}, history_ = [];
@@ -4258,7 +4260,19 @@ const sectSwitch = () => {
     <button role="tab" data-sect="mt" class="${s === "mt" ? "on" : ""}">🧮 Matematika <em class="paid">kodli</em></button>
     <button role="tab" data-sect="pro" class="${s === "pro" ? "on" : ""}">💎 Pro kurs <em class="paid">pullik</em></button></div>`;
 };
+function asStudentBar() {
+  document.querySelectorAll(".asst").forEach(b => b.onclick = () => { haptic("sel"); store.set("asStudent", true); toast("👁 O'quvchi ko'rinishi yoqildi", 2200); render(); });
+  let bar = document.getElementById("asbar");
+  if (isAdminReal() && store.get("asStudent", false)) {
+    if (!bar) { bar = document.createElement("button"); bar.id = "asbar";
+      bar.style.cssText = "position:fixed;left:50%;transform:translateX(-50%);bottom:84px;z-index:9999;border:0;border-radius:999px;padding:10px 16px;font:600 13px Inter,system-ui,sans-serif;background:#3DDC84;color:#063;box-shadow:0 8px 24px rgba(0,0,0,.4)";
+      bar.textContent = "👁 O'quvchi ko'rinishi: ustoz rejimiga qaytish";
+      bar.onclick = () => { haptic("sel"); store.set("asStudent", false); render(); };
+      document.body.appendChild(bar); }
+  } else if (bar) bar.remove();
+}
 function bindChrome() {
+  setTimeout(asStudentBar, 0);
   $app.querySelectorAll("[data-sect]").forEach(b => b.onclick = () => {
     if (store.get("sect", "sci") === b.dataset.sect) return;
     haptic("sel"); store.set("sect", b.dataset.sect); history_ = []; route = {v: "home"}; render(); window.scrollTo({top: 0});
@@ -4672,7 +4686,7 @@ function viewPro() {
     ${!AUTH ? `<div class="tip" style="margin:10px 0">⚠️ Ilova botga ulanmagan — o'tgan bosqichlaringiz va ballaringiz reytingga tushmaydi. Ilovani yopib, botdagi pastki <b>«📝 Testlar»</b> tugmasi orqali qayta kiring.</div>` : ""}
     <section class="prohero">
       <div class="orbs"><i></i><i></i><i></i></div>
-      <span class="paytag big">💎 PULLIK KURS</span>${isTeacher() ? ` <span class="paytag big" style="background:#3DDC84;color:#063">👨‍🏫 Ustoz rejimi — hammasi ochiq</span> <button class="paytag big" id="gostaff" style="border:0;cursor:pointer">📊 Natija va onlaynlar</button>` : ""}
+      <span class="paytag big">💎 PULLIK KURS</span>${isTeacher() ? ` <span class="paytag big" style="background:#3DDC84;color:#063">👨‍🏫 Ustoz rejimi — hammasi ochiq</span> <button class="paytag big" id="gostaff" style="border:0;cursor:pointer">📊 Natija va onlaynlar</button> <button class="paytag big asst" style="border:0;cursor:pointer">👁 O'quvchi ko'rinishi</button>` : ""}
       <h1><span class="shine">SCIENCE PRO</span><br>Premium kurs</h1>
       <p>Har bir bob bo'yicha alohida testlar, MOCK PRO EXAM va shaxsiy natijalar tahlili.</p>
       <div class="pstats"><div><b>${total}</b><small>ochiq test</small></div><div><b>${PAID.reduce((a, k) => a + done(k), 0)}</b><small>ishlangan</small></div><div><b>${chs("kurs5") + chs("kurs6")}</b><small>bob</small></div></div>
