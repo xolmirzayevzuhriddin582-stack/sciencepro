@@ -994,6 +994,21 @@
   .nzgrp{margin:18px 2px 0;font-size:11.5px;font-weight:900;letter-spacing:1.4px;text-transform:uppercase;color:#FFD36E}
   .nzbtn{border:1.5px solid rgba(255,211,110,.7)!important;background:linear-gradient(135deg,rgba(255,211,110,.14),rgba(198,47,62,.14))!important}
   .nzlink{display:block;width:100%;margin:12px 0 2px;padding:12px 14px;border-radius:14px;border:1.5px solid #FFD36E;background:rgba(255,211,110,.12);color:var(--text);font:700 13.5px/1.35 inherit;text-align:left;cursor:pointer}
+  .gfban{display:flex;align-items:center;gap:14px;width:100%;margin:14px 0 4px;padding:16px 18px;border-radius:16px;border:1px solid rgba(201,168,98,.6);
+    background:radial-gradient(120% 140% at 100% 0%,rgba(233,190,110,.28),transparent 55%),linear-gradient(135deg,#0B3B2E,#14513A);color:#fff;text-align:left;cursor:pointer;font:inherit}
+  .gfban .e{font-size:34px}.gfban b{display:block;font-size:17px}.gfban small{display:block;color:#E3CB8F;font-weight:600;margin-top:3px;font-size:13px}
+  .gfban .ar{margin-left:auto;font-size:22px;color:#E3CB8F}
+  .gfw{position:relative;width:min(84vw,340px);aspect-ratio:1;margin:8px auto 18px}
+  .gfw svg.wh{width:100%;height:100%;transition:transform 5.6s cubic-bezier(.12,.66,.1,1);filter:drop-shadow(0 10px 24px rgba(0,0,0,.35))}
+  .gfp{position:absolute;left:50%;top:-6px;transform:translateX(-50%);width:34px;height:42px;z-index:2;filter:drop-shadow(0 3px 4px rgba(0,0,0,.4))}
+  .gfres{text-align:center;padding:18px 16px;border-radius:16px;background:linear-gradient(135deg,#0B3B2E,#10563F);color:#fff;border:1px solid rgba(201,168,98,.5);margin-bottom:14px}
+  .gfres small{display:block;letter-spacing:2px;font-size:11px;font-weight:700;color:#E3CB8F;margin-bottom:6px}
+  .gfres b{display:block;font-size:24px;line-height:1.25}.gfres p{margin:8px 0 0;font-size:14px;opacity:.85;line-height:1.45}
+  .gfi{font-size:14px;line-height:1.5;color:var(--hint);text-align:center;margin:0 6px 14px}
+  .gfl{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
+  .gfl div{padding:10px 12px;border-radius:10px;background:var(--bg2);font-size:13px;font-weight:600}
+  .gftile{background:linear-gradient(135deg,#0B3B2E,#14513A)!important;color:#fff!important;border:1px solid rgba(201,168,98,.55)!important}
+  .gftile .sm{color:#E3CB8F!important}
   .gemc{height:40px;padding:0 12px;border-radius:12px;border:1px solid rgba(16,86,63,.35);background:linear-gradient(135deg,rgba(16,86,63,.16),rgba(16,86,63,.06));color:var(--text);font:800 15px/1 inherit;display:inline-flex;align-items:center;gap:6px;cursor:pointer;flex:none}
   .gemc b{font-variant-numeric:tabular-nums}.titlebar .gemc{margin-left:auto}
   .bxh{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:4px 0 14px;padding:16px 18px;border-radius:16px;background:linear-gradient(135deg,#0B3B2E,#10563F);color:#fff}
@@ -1423,6 +1438,7 @@ const tsrc = t => t.premium ? `${DATA.api || ""}/p/${encodeURIComponent(AUTH)}/$
 let route = {v: "home"}, history_ = [];
 // Botdagi "🏆 Reytingni ko'rish" tugmasi: ?go=chapter&k=sinf5&b=4 yoki ?go=rating
 if (params.get("go") === "chapter" && params.get("sk")) { history_ = [{v: "home"}]; route = {v: "chapter", k: params.get("sk"), b: +params.get("b") || 0}; }
+else if (params.get("go") === "gift") { history_ = [{v: "home"}]; route = {v: "gift"}; }
 else if (params.get("go") === "bonus") { history_ = [{v: "home"}]; route = {v: "bonus"}; }
 else if (params.get("go") === "nz" && params.get("sk")) { history_ = [{v: "home"}]; route = {v: "pro_nz", k: params.get("sk")}; }
 else if (params.get("go") === "rating") { history_ = [{v: "home"}]; route = {v: "rating"}; }
@@ -1468,6 +1484,7 @@ document.getElementById("photo").onchange = e => {
 // ---------------- Navigatsiya ----------------
 function go(v, extra = {}, push = true) {
   if (v === "bonus" && !BX.run) { BX.list = null; BX.err = false; }
+  if (v === "gift" && !GF.spinning && !(GF.st && GF.shown)) { GF.st = null; GF.err = false; }
   if (push) history_.push(route);
   route = {v, ...extra};
   render();
@@ -1478,6 +1495,7 @@ function back() {
   if (VIEWER) { VIEWER.close(); return; }     // kattalashtirilgan rasm ochiq bo'lsa — avval uni yopamiz
   if (route.v === "bonus" && BX.run) { bxConfirmLeave().then(ok => { if (ok) { route = history_.pop() || {v: "home"}; render(); } }); return; }
   if (route.v === "bonus" && (BX.warn || BX.res)) { BX.warn = BX.res = null; render(); return; }
+  if (route.v === "gift" && GF.spinning) return;
   if (route.v === "exam") { leaveExam(); return; }
   if (route.v === "game" && G.phase === "play") { gameExit(); return; }
   if (route.v === "game") clearInterval(G.timer);
@@ -1508,7 +1526,7 @@ function render() {
   SNOW.set(!inExam); MUSIC.quiet(inExam);
   $nav.style.display = inExam ? "none" : "";
   [...$nav.children].forEach(b => b.classList.toggle("on", b.dataset.go === route.v ||
-    (b.dataset.go === "home" && ["section", "chapter", "intro", "kurslar", "natijalar", "testlar", "biz", "aloqa", "premium", "lab", "en_topics", "en_topic", "en_learn", "en_quiz", "en_rc", "en_rcu", "en_rcp", "en_jv", "pro_lugat", "rcrating", "prorating", "staff", "pro_dars", "pro_yozma", "pro_nz", "bonus"].includes(route.v))));
+    (b.dataset.go === "home" && ["section", "chapter", "intro", "kurslar", "natijalar", "testlar", "biz", "aloqa", "premium", "lab", "en_topics", "en_topic", "en_learn", "en_quiz", "en_rc", "en_rcu", "en_rcp", "en_jv", "pro_lugat", "rcrating", "prorating", "staff", "pro_dars", "pro_yozma", "pro_nz", "bonus", "gift"].includes(route.v))));
   if (tg && tg.BackButton) (["home", "rating", "me"].includes(route.v) ? tg.BackButton.hide() : tg.BackButton.show());
   if (tg) { try { inExam ? tg.enableClosingConfirmation() : tg.disableClosingConfirmation(); } catch (e) {} }
   // Testning mavzuli foni (masalan, Quyosh sistemasi) — faqat shu test ochiq paytda
@@ -1517,7 +1535,7 @@ function render() {
   const pro = inPro(); document.documentElement.classList.toggle("th-pro", pro); document.documentElement.classList.toggle("th-mt", !pro && typeof inMt === "function" && inMt());
   if (route.v !== "natijalar") { const rb = document.getElementById("rbg"); if (rb) rb.remove(); clearInterval(window._rsl); }
   FX.set(route.v === "game" || route.v === "dnk" || (route.v === "natijalar" && (DATA.results_bg || []).length) || (route.v === "exam" && !(ct && ct.theme === "space")) ? "off" : (ct && ct.theme === "space") || pro ? "space" : "soft");
-  (({bonus: viewBonus, pro_map: viewProMap, pro_nz: viewProNz, pro_level: viewProLevel, pro_dars: viewProDars, pro_yozma: viewProYozma, pro_lock: viewProLock, pro_home: viewPro, mt_home: viewMath, mt_lock: viewMtLock, mg: viewMg, mg_play: viewMgPlay, mt_daily: viewMtDaily, mt_tree: viewMtTree, en_lock: viewEnLock, en_home: viewEnglish, lab: viewLab, premium: viewPremium, testlar: viewTests, biz: viewAbout, aloqa: viewContact, kurslar: viewCourses, natijalar: viewResults, dnk: viewDnk, game: viewGame, home: viewHome, section: viewSection, chapter: viewChapter, intro: viewIntro, exam: viewExam, review: viewReview, rating: viewRating, me: viewMe, en_topics: viewEnTopics, en_topic: viewEnTopic, en_learn: viewEnLearn, en_quiz: viewEnQuiz, en_rc: viewEnRC, en_rcu: viewEnRCU, en_rcp: viewEnRCP, en_jv: viewEnJV, pro_lugat: viewProLugat, rcrating: viewRcRating, staff: viewStaff, prorating: viewProRating})[enLocked() ? "en_lock" : proLocked() ? "pro_lock" : mtLocked() ? "mt_lock" : route.v === "home" && store.get("sect", "sci") === "en" ? "en_home"
+  (({gift: viewGift, bonus: viewBonus, pro_map: viewProMap, pro_nz: viewProNz, pro_level: viewProLevel, pro_dars: viewProDars, pro_yozma: viewProYozma, pro_lock: viewProLock, pro_home: viewPro, mt_home: viewMath, mt_lock: viewMtLock, mg: viewMg, mg_play: viewMgPlay, mt_daily: viewMtDaily, mt_tree: viewMtTree, en_lock: viewEnLock, en_home: viewEnglish, lab: viewLab, premium: viewPremium, testlar: viewTests, biz: viewAbout, aloqa: viewContact, kurslar: viewCourses, natijalar: viewResults, dnk: viewDnk, game: viewGame, home: viewHome, section: viewSection, chapter: viewChapter, intro: viewIntro, exam: viewExam, review: viewReview, rating: viewRating, me: viewMe, en_topics: viewEnTopics, en_topic: viewEnTopic, en_learn: viewEnLearn, en_quiz: viewEnQuiz, en_rc: viewEnRC, en_rcu: viewEnRCU, en_rcp: viewEnRCP, en_jv: viewEnJV, pro_lugat: viewProLugat, rcrating: viewRcRating, staff: viewStaff, prorating: viewProRating})[enLocked() ? "en_lock" : proLocked() ? "pro_lock" : mtLocked() ? "mt_lock" : route.v === "home" && store.get("sect", "sci") === "en" ? "en_home"
     : route.v === "home" && store.get("sect", "sci") === "pro" ? "pro_home"
     : route.v === "home" && store.get("sect", "sci") === "mt" ? "mt_home"
     : route.v === "section" && GAME_KINDS.includes(route.k) ? "pro_map" : route.v === "chapter" && GAME_KINDS.includes(route.k) ? "pro_level" : route.v] || viewEnglish)();
@@ -5100,6 +5118,85 @@ function nzList(k) {
   const fin = kinds.flatMap(x => ((DATA.kinds[x] || {}).tests || []).filter(t => t.nz).map(t => ({...t, kind: x}))).filter(fit);
   return [...open, ...fin].sort((a, b) => nzAfter(a) - nzAfter(b) || (a.closes || 0) - (b.closes || 0));
 }
+// ---------------- 🎄 Yangi yil sovg'asi barabani ----------------
+const GF = {st: null, err: false, loading: false, spinning: false, res: null, why: "", shown: false};
+const GF_SHORT = {g30: "30 💎", g40: "40 💎", g50: "50 💎", g60: "60 💎", g70: "70 💎", g100: "100 💎", p7: "7 kun|obuna", p15: "15 kun|obuna", p30: "1 oy|obuna", mock: "Mock|chipta"};
+function gfWheel(order) {
+  const n = order.length, R = 150, cx = 160, cy = 160, seg = 360 / n;
+  const pt = (a, r) => [cx + r * Math.sin(a * Math.PI / 180), cy - r * Math.cos(a * Math.PI / 180)];
+  let g = "";
+  order.forEach((k, i) => {
+    const a0 = i * seg - seg / 2, a1 = a0 + seg, [x0, y0] = pt(a0, R), [x1, y1] = pt(a1, R);
+    const fill = k === "g100" || k === "p30" ? "#A9822F" : k.startsWith("p") || k === "mock" ? (i % 2 ? "#6B4E1A" : "#7A5A1E") : (i % 2 ? "#0E3A29" : "#145238");
+    g += `<path d="M${cx} ${cy} L${x0.toFixed(1)} ${y0.toFixed(1)} A${R} ${R} 0 0 1 ${x1.toFixed(1)} ${y1.toFixed(1)}Z" fill="${fill}" stroke="#C9A862" stroke-width="1.4"/>`;
+    const lines = GF_SHORT[k].split("|"), [tx, ty] = pt(i * seg, R * 0.64);
+    g += `<g transform="rotate(${i * seg} ${tx.toFixed(1)} ${ty.toFixed(1)})">` + lines.map((t, j) =>
+      `<text x="${tx.toFixed(1)}" y="${(ty + (j - (lines.length - 1) / 2) * 15 + 5).toFixed(1)}" text-anchor="middle" font-size="${lines.length > 1 ? 13 : 16}" font-weight="800" fill="#F4E6B8" font-family="Inter,system-ui">${t}</text>`).join("") + `</g>`;
+  });
+  let bulbs = "";
+  for (let i = 0; i < 30; i++) { const [x, y] = pt(i * 12, R + 7); bulbs += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2.6" fill="${i % 2 ? "#F7E2A0" : "#FFF6D8"}"/>`; }
+  return `<svg class="wh" id="gfwh" viewBox="0 0 320 320"><defs><linearGradient id="gfr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F3DC98"/><stop offset=".5" stop-color="#B8913F"/><stop offset="1" stop-color="#E9CE80"/></linearGradient></defs>
+    <circle cx="160" cy="160" r="${R + 12}" fill="url(#gfr)"/><circle cx="160" cy="160" r="${R + 2}" fill="#0B2E21"/>${g}${bulbs}
+    <circle cx="160" cy="160" r="30" fill="#0B2E21" stroke="url(#gfr)" stroke-width="4"/>
+    <text x="160" y="166" text-anchor="middle" font-family="Cardo,Georgia,serif" font-size="18" fill="#F1DFA9">S|P</text></svg>`;
+}
+function gfDesc(k) {
+  if (!k) return "";
+  if (k.startsWith("g")) return `Hisobingizga ${k.slice(1)} olmos qo'shildi. Olmoslar ilova tepasida ko'rinadi.`;
+  if (k.startsWith("p")) return `Obuna ochildi${GF.res && GF.res.until ? ": " + GF.res.until + " gacha" : ""}. To'liq ishlashi uchun ilovani yopib qayta oching.`;
+  return "Mock imtihonda 1 marta bepul qatnashish chiptasi sizniki. Mock e'lon qilinganda ustoz hisobga oladi.";
+}
+function viewGift() {
+  const S = GF.st;
+  $app.innerHTML = `<div class="titlebar"><div class="badge" style="font-size:22px">🎄</div><div><div class="meta">2027-yil</div><h1>Yangi yil sovg'asi</h1></div>${gemChip()}</div>
+    ${GF.err ? `<div class="card" style="text-align:center;padding:26px 18px"><p style="margin:0 0 14px">Server bilan bog'lanib bo'lmadi. Qayta urinib ko'ring yoki botda /sovga deb yozing.</p><button class="btn" id="gfrt">Qayta urinish</button>${GF.why ? `<p class="meta" style="margin:12px 0 0;word-break:break-all">${esc(GF.why)}</p>` : ""}</div>`
+    : !S ? `<div class="card" style="text-align:center;padding:30px"><div class="spin"></div></div>`
+    : `${S.done && !GF.spinning ? `<div class="gfres"><small>SIZNING SOVG'ANGIZ</small><b>🎁 ${esc(S.labels[S.done])}</b><p>${gfDesc(S.done)}</p></div>` : ""}
+      <div class="gfw"><svg class="gfp" viewBox="0 0 34 42"><path d="M17 42 L3 10 A15 15 0 1 1 31 10Z" fill="#E9CE80" stroke="#7A5A1E" stroke-width="1.5"/><circle cx="17" cy="14" r="5" fill="#0B2E21"/></svg>${gfWheel(S.order)}</div>
+      ${S.done ? "" : !S.open ? `<div class="card"><div class="empty">Sovg'a muddati tugagan</div></div>`
+        : `<p class="gfi">Barabanni aylantiring va sovg'a yuting. Har bir o'quvchi faqat <b>1 marta</b> aylantira oladi.</p><button class="btn" id="gfgo"${GF.spinning ? " disabled" : ""}>${GF.spinning ? "Aylanmoqda…" : "🎄 Aylantirish"}</button>${GF.spinning ? "" : `<button class="btn ghost" id="gflt" style="margin-top:10px">Keyinroq</button>`}`}
+      ${S.done && !GF.spinning ? `<button class="btn" id="gfok" style="margin-top:4px">Ilovaga o'tish</button>` : ""}
+      <div class="sec" style="margin-top:18px"><h2>Barabandagi sovg'alar</h2></div>
+      <div class="gfl">${S.order.map(k => `<div>${k.startsWith("g") ? "💎" : k === "mock" ? "🎟" : "⭐️"} ${esc(S.labels[k])}</div>`).join("")}</div>`}`;
+  const wh = document.getElementById("gfwh");
+  if (wh && S && S.done && !GF.spinning) { wh.style.transition = "none"; wh.style.transform = `rotate(${GF.ang != null ? GF.ang : -S.order.indexOf(S.done) * 360 / S.order.length}deg)`; }
+  const rt = document.getElementById("gfrt");
+  if (rt) rt.onclick = () => { haptic("sel"); GF.err = false; GF.why = ""; GF.st = null; render(); };
+  const toHome = () => { haptic("sel"); history_ = []; route = {v: "home"}; render(); window.scrollTo({top: 0}); };
+  const lt = document.getElementById("gflt"); if (lt) lt.onclick = toHome;
+  const ok = document.getElementById("gfok"); if (ok) ok.onclick = toHome;
+  const go_ = document.getElementById("gfgo");
+  if (go_) go_.onclick = gfSpin;
+  if (!S && !GF.err && !GF.loading) {
+    GF.loading = true;
+    (async () => {
+      let r = null;
+      for (let i = 0; i < 3 && !(r && Array.isArray(r.order)); i++) {
+        if (i) { if (!(await load())) await new Promise(z => setTimeout(z, 2000)); }
+        r = await apiPost({t: "gift"});
+      }
+      GF.loading = false;
+      if (r && Array.isArray(r.order)) { GF.st = r; setGems(r.bal); } else { GF.err = true; GF.why = await bxDiag(); }
+      if (route.v === "gift") render();
+    })();
+  }
+}
+async function gfSpin() {
+  if (GF.spinning) return;
+  GF.spinning = true; haptic("sel"); render();
+  const r = await apiPost({t: "gspin"});
+  if (!r || (!r.ok && r.error !== "done")) {
+    GF.spinning = false; toast(r && r.error === "closed" ? "Sovg'a muddati tugagan" : r && r.error === "noname" ? "Avval botda ro'yxatdan o'ting" : "Server bilan bog'lanib bo'lmadi. Botda /sovga deb yozib ko'ring.", 3800); render(); return;
+  }
+  GF.res = r;
+  const wh = document.getElementById("gfwh"), target = 360 * 7 - r.idx * 360 / GF.st.order.length;
+  GF.ang = target;
+  if (wh) { void wh.getBoundingClientRect(); wh.style.transform = `rotate(${target}deg)`; }
+  setTimeout(() => {
+    GF.spinning = false; GF.st.done = r.prize; if (typeof r.bal === "number") setGems(r.bal);
+    haptic("success"); if (route.v === "gift") { render(); window.scrollTo({top: 0, behavior: "smooth"}); }
+  }, wh ? 5900 : 0);
+}
 // ---------------- 🎁 Bonus olish (+ yuqoridagi 💎 olmos belgisi)
 let GEMS = null;
 const gemChip = () => `<button class="gemc" data-gem aria-label="Olmoslar">💎 <b>${GEMS === null ? "…" : GEMS}</b></button>`;
@@ -5998,7 +6095,12 @@ async function load() {
   const running = DATA.open.find(t => store.get("ex:" + t.code, null) && !isDone(t.code));
   if (running) { route = {v: "intro", code: running.code}; history_ = [{v: "home"}]; }
   render();
-  bxCheckStale(); apiPost({t: "bonus"}).then(r => { if (r && typeof r.bal === "number") setGems(r.bal); }); restoreProg().then(ch => { if (ch && !["exam", "game", "dnk"].includes(route.v)) render(); });
+  bxCheckStale(); apiPost({t: "bonus"}).then(r => { if (r && typeof r.bal === "number") setGems(r.bal); });
+    apiPost({t: "gift"}).then(r => {        // 🎄 Yangi yil sovg'asi: ilovaga kirishi bilan baraban chiqadi (sovg'a olinmagan bo'lsa)
+      if (r && Array.isArray(r.order) && r.open && r.reg !== false && !r.done && !GF.shown && route.v === "home" && !BX.run) {
+        GF.shown = true; GF.st = r; GF.err = false; history_ = [{v: "home"}]; route = {v: "gift"}; render(); window.scrollTo({top: 0});
+      }
+    }); restoreProg().then(ch => { if (ch && !["exam", "game", "dnk"].includes(route.v)) render(); });
   flushPending(); flushYozma(); syncProg();
   setInterval(async () => { if (GEMS === null) apiPost({t: "bonus"}).then(r => { if (r && typeof r.bal === "number") setGems(r.bal); });
     if (!["exam", "game", "dnk"].includes(route.v)) { if (await load()) flushPending(); flushYozma(); syncProg(); } }, 120000);
