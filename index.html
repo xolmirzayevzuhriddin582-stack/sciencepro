@@ -4567,7 +4567,7 @@ function viewProOffer() {
       <div class="pofa"><span>${ico}</span><div><b>${title}</b><small>${sub}</small></div><em>${P[p]} 💎</em></div>
       <ul>${feats.map(f => `<li>${f}</li>`).join("")}</ul>
       <button class="btn pofb" data-plan="${p}">${bal !== null && bal >= P[p] ? `${P[p]} 💎 evaziga olish` : `${P[p]} 💎 kerak`}</button></div>`;
-  const full = ["Pro kursning hamma bo'limlari", "Har juma MOCK PRO imtihoni", "Haftada 2 marta jonli dars: test tahlili va mavzu tushuntirish",
+  const full = ["Pro kursning hamma bo'limlari", "Har shanba MOCK PRO imtihoni", "Haftada 2 marta jonli dars: test tahlili va mavzu tushuntirish",
     "«Test bazasi»: har bobdan 160 ta test, yechimlari bilan", "Yopiq o'quvchilar guruhi"];
   $app.innerHTML = `${enHeader("💎 Pro kurs")}${sectSwitch()}
     <section class="pohero"><span>SCIENCE PRO</span><h1>Pro kurs obuna bilan ochiladi</h1>
@@ -4575,7 +4575,7 @@ function viewProOffer() {
     <div class="bxh"><div><small>SIZNING OLMOSLARINGIZ</small><b>${bal === null ? "…" : bal}</b></div><div style="text-align:right"><small>1 OLMOS</small><b style="font-size:18px">${som(gp)}</b></div></div>
     ${card("m30", "⭐️", "1 oylik obuna", "30 kun, hamma narsa ochiq", full, true)}
     ${card("d15", "⭐️", "15 kunlik obuna", "15 kun, hamma narsa ochiq", full)}
-    ${card("mock", "🏆", "Mock imtihon chiptasi", "7 kun, faqat MOCK PRO bo'limi", ["Faqat MOCK PRO bo'limi ochiladi", "Juma kungi mock imtihonda qatnashish", "Natija va reyting"])}
+    ${card("mock", "🏆", "Mock imtihon chiptasi", "1 ta MOCK PRO imtihoni, muddatsiz", ["Bitta MOCK PRO imtihonida qatnashish", "Muddati yo'q: mock e'lon qilinganda ishlatasiz", "Natija va reyting"])}
     <button class="btn ghost" id="pobuy" style="margin-top:4px">💳 Olmos sotib olish</button>
     <p class="meta" style="text-align:center;margin:12px 6px 0">Olmos yig'ish: har bir testda qatnashish va «Bonus olish» bo'limi</p>
     <div id="pook" class="cok" hidden></div>`;
@@ -4591,7 +4591,7 @@ function viewProOffer() {
     if (r && r.ok) {
       setGems(r.bal);
       if (r.prem) { PREM = PREM_LOCAL = r.prem; } if (r.mockp) { MOCKP = MOCKP_LOCAL = r.mockp; }
-      haptic("success"); toast(`✅ ${nm} faollashdi: ${r.until} gacha`, 3500);
+      haptic("success"); toast(p === "mock" ? "🏆 Mock chiptasi olindi: bitta MOCK PRO imtihoni, muddatsiz" : `✅ ${nm} faollashdi: ${r.until} gacha`, 3500);
       if (r.link) { try { tg.openTelegramLink(r.link); } catch (e) {} }
       history_ = []; store.set("sect", "pro"); route = {v: "home"}; render(); window.scrollTo({top: 0});
     } else { b.disabled = false; toast(r && r.error === "few" ? "Olmos yetarli emas" : "Server bilan bog'lanib bo'lmadi. Botda /obuna deb yozing.", 3500); }
@@ -5256,7 +5256,7 @@ function gfDesc(k) {
   if (!k) return "";
   if (k.startsWith("g")) return `Hisobingizga ${k.slice(1)} olmos qo'shildi. Olmoslar ilova tepasida ko'rinadi.`;
   if (k.startsWith("p")) return `Obuna ochildi${GF.res && GF.res.until ? ": " + GF.res.until + " gacha" : ""}. To'liq ishlashi uchun ilovani yopib qayta oching.`;
-  return "Pro kursdagi MOCK PRO bo'limi 7 kunga ochildi. Har juma mock imtihon bo'ladi.";
+  return "Bitta MOCK PRO imtihonida qatnashasiz. Chipta muddatsiz: mock e'lon qilinganda ishlatasiz.";
 }
 function viewGift() {
   const S = GF.st;
