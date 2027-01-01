@@ -1554,7 +1554,7 @@ function render() {
   const pro = inPro(); document.documentElement.classList.toggle("th-pro", pro); document.documentElement.classList.toggle("th-mt", !pro && typeof inMt === "function" && inMt());
   if (route.v !== "natijalar") { const rb = document.getElementById("rbg"); if (rb) rb.remove(); clearInterval(window._rsl); }
   FX.set(route.v === "game" || route.v === "dnk" || (route.v === "natijalar" && (DATA.results_bg || []).length) || (route.v === "exam" && !(ct && ct.theme === "space")) ? "off" : (ct && ct.theme === "space") || pro ? "space" : "soft");
-  (({pro_offer: viewProOffer, pro_tahlil: viewProTahlil, gift: viewGift, bonus: viewBonus, pro_map: viewProMap, pro_nz: viewProNz, pro_level: viewProLevel, pro_dars: viewProDars, pro_yozma: viewProYozma, pro_lock: viewProLock, pro_home: viewPro, mt_home: viewMath, mt_lock: viewMtLock, mg: viewMg, mg_play: viewMgPlay, mt_daily: viewMtDaily, mt_tree: viewMtTree, en_lock: viewEnLock, en_home: viewEnglish, lab: viewLab, premium: viewPremium, testlar: viewTests, biz: viewAbout, aloqa: viewContact, kurslar: viewCourses, natijalar: viewResults, dnk: viewDnk, game: viewGame, home: viewHome, section: viewSection, chapter: viewChapter, intro: viewIntro, exam: viewExam, review: viewReview, rating: viewRating, me: viewMe, en_topics: viewEnTopics, en_topic: viewEnTopic, en_learn: viewEnLearn, en_quiz: viewEnQuiz, en_rc: viewEnRC, en_rcu: viewEnRCU, en_rcp: viewEnRCP, en_jv: viewEnJV, pro_lugat: viewProLugat, rcrating: viewRcRating, staff: viewStaff, prorating: viewProRating})[enLocked() ? "en_lock" : proLocked() ? "pro_lock" : mtLocked() ? "mt_lock" : route.v === "home" && store.get("sect", "sci") === "en" ? "en_home"
+  (({pro_offer: viewProOffer, pro_tahlil: viewProTahlil, gift: viewGift, bonus: viewBonus, pro_map: viewProMap, pro_nz: viewProNz, pro_level: viewProLevel, pro_dars: viewProDars, pro_yozma: viewProYozma, pro_lock: viewProLock, baza_soon: viewBazaSoon, pro_home: viewPro, mt_home: viewMath, mt_lock: viewMtLock, mg: viewMg, mg_play: viewMgPlay, mt_daily: viewMtDaily, mt_tree: viewMtTree, en_lock: viewEnLock, en_home: viewEnglish, lab: viewLab, premium: viewPremium, testlar: viewTests, biz: viewAbout, aloqa: viewContact, kurslar: viewCourses, natijalar: viewResults, dnk: viewDnk, game: viewGame, home: viewHome, section: viewSection, chapter: viewChapter, intro: viewIntro, exam: viewExam, review: viewReview, rating: viewRating, me: viewMe, en_topics: viewEnTopics, en_topic: viewEnTopic, en_learn: viewEnLearn, en_quiz: viewEnQuiz, en_rc: viewEnRC, en_rcu: viewEnRCU, en_rcp: viewEnRCP, en_jv: viewEnJV, pro_lugat: viewProLugat, rcrating: viewRcRating, staff: viewStaff, prorating: viewProRating})[enLocked() ? "en_lock" : proLocked() ? "pro_lock" : bazaSoon() ? "baza_soon" : mtLocked() ? "mt_lock" : route.v === "home" && store.get("sect", "sci") === "en" ? "en_home"
     : route.v === "home" && store.get("sect", "sci") === "pro" ? "pro_home"
     : route.v === "home" && store.get("sect", "sci") === "mt" ? "mt_home"
     : route.v === "section" && GAME_KINDS.includes(route.k) ? "pro_map" : route.v === "chapter" && GAME_KINDS.includes(route.k) ? "pro_level" : route.v] || viewEnglish)();
@@ -4536,6 +4536,8 @@ const mockOn = () => MOCKP > Date.now();
 const proKindNow = () => (["section", "chapter", "pro_dars", "pro_yozma", "pro_nz"].includes(route.v) && PAID.includes(route.k)) ? route.k
   : (["intro", "exam", "review"].includes(route.v) && isPaidTest(route.code)) ? (DATA.open.find(t => t.code === route.code) || {}).kind
   : route.v === "pro_tahlil" ? "tahlil" : null;
+// 📚 Test bazasi ochilish vaqti (ustoz /baza bilan belgilaydi) — undan oldin obunachilarga ham yopiq
+const bazaSoon = () => proKindNow() === "baza5" && !isTeacher() && (DATA.bazafrom || 0) > Date.now();
 const proAccess = k => isTeacher() || isPrem() || (k === "mockpro" && mockOn());
 const proLocked = () => subOn() ? (inPro() && !isTeacher() && !isPrem() && (!mockOn() || (proKindNow() && proKindNow() !== "mockpro")))
   : (inPro() && !store.get("pro:ok", false) && !isTeacher());
@@ -4609,6 +4611,17 @@ function viewProTahlil() {
   $app.innerHTML = `<div class="titlebar"><div class="badge" style="font-size:22px">📚</div><div><div class="meta">Pro kurs</div><h1>Test tahlili va mavzular</h1></div></div>
     <div class="card" style="text-align:center;padding:26px 18px"><div style="font-size:40px">📚</div>
       <h2 style="margin:8px 0">Tez orada</h2><p class="meta" style="line-height:1.55">Bu yerga 5 va 6-sinfning barcha testlari yuklanadi: har bir testni yechish usuli, ketma-ket yechish yo'li, mavzuning batafsil tushuntirishi va video darslar.</p></div>`;
+}
+function viewBazaSoon() {
+  const d = new Date(DATA.bazafrom), oy = ["yanvar","fevral","mart","aprel","may","iyun","iyul","avgust","sentyabr","oktyabr","noyabr","dekabr"][d.getMonth()];
+  const hm = String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0");
+  $app.innerHTML = `${enHeader("📚 Test bazasi")}${sectSwitch()}
+    <div class="card enfin prolock"><div class="big">📚</div><h2>Test bazasi</h2>
+      <span class="paytag">TEZ ORADA</span>
+      <p><b>${d.getDate()}-${oy}</b> kuni${hm !== "00:00" ? " soat " + hm + " da" : ""} ochiladi.</p>
+      <p style="opacity:.75">Har bobdan 160 ta test, kitob tartibida. Reja bo'yicha ishlaymiz: yopiq guruhdagi e'lonni kuzatib boring.</p>
+    </div>`;
+  bindChrome();
 }
 function viewProLock() {
   if (subOn()) return viewProOffer();
